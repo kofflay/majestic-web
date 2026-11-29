@@ -17,6 +17,6 @@ test('lead form clearly identifies its demo-only behavior', () => {
 });
 
 test('release bootstrap sets the isolated service default port', async () => {
-  const script = await readFile(new URL('../scripts/prepare-release.mjs', import.meta.url), 'utf8');
+  const script = await readFile(new URL('../prepare-release.mjs', import.meta.url), 'utf8');
   assert.match(script, /process\.env\.PORT \|\|= '3100'/);
 });
