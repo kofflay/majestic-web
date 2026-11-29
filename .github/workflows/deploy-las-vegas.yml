@@ -81,7 +81,7 @@ jobs:
           rm -rf "$release"
           mkdir -p "$release/.next/static"
           cp -a .next/standalone/. "$release/"
-          node scripts/prepare-release.mjs "$release/server.js"
+          node prepare-release.mjs "$release/server.js"
           if [ -d .next/static ]; then
             cp -a .next/static/. "$release/.next/static/"
           fi
