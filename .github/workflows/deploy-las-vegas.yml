@@ -167,6 +167,25 @@ jobs:
           ssh "${ssh_opts[@]}" "$DEPLOY_USER@$DEPLOY_HOST" \
             sudo -n /usr/local/sbin/las-vegas-deploy "$GITHUB_SHA"
 
+          ssh "${ssh_opts[@]}" "$DEPLOY_USER@$DEPLOY_HOST" 'set +e
+            echo "=== LAS VEGAS SERVICE UNITS ==="
+            systemctl list-units --all --type=service --no-legend | grep -Ei "las|vegas" || true
+            echo "=== LAS VEGAS UNIT FILES ==="
+            systemctl list-unit-files --type=service --no-legend | grep -Ei "las|vegas" || true
+            echo "=== LISTENING TCP PORTS ==="
+            ss -ltnp || true
+            echo "=== NODE PROCESSES ==="
+            ps -eo pid,ppid,user,args | grep -E "[n]ode|[n]ext" || true
+            echo "=== RELEASE LAYOUT ==="
+            readlink -f /var/lib/las-vegas-deploy/current || true
+            find /var/lib/las-vegas-deploy -maxdepth 4 -type f -name server.js -printf "%p %s bytes\\n" 2>/dev/null || true
+            echo "=== SERVICE UNIT DETAILS AND JOURNALS ==="
+            for unit in $(systemctl list-units --all --type=service --no-legend | awk "{print \\$1}" | grep -Ei "las|vegas"); do
+              systemctl show "$unit" -p FragmentPath -p ExecStart -p WorkingDirectory -p Environment -p ActiveState -p SubState
+              journalctl -u "$unit" -n 60 --no-pager || true
+            done
+          '
+
           if ! curl --fail --silent --show-error --location \
               --retry 8 --retry-delay 2 --retry-all-errors --max-time 25 \
               "$DEPLOY_BASE_URL/las-vegas/start" -o /dev/null; then
