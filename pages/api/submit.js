@@ -272,8 +272,8 @@ export default async function handler(req, res) {
 
   const employeeOnlyTypes = new Set(['report', 'transfer', 'resignation', 'weapon-request', 'leave', 'promotion']);
   const userRoles = Array.isArray(user.roles) ? user.roles.map(String) : [];
-  const STAFF_ROLE_ID = '1563222369655459941';
-  const HIGH_RANK_ROLE_ID = '1563222369655459941';
+  const STAFF_ROLE_ID = '1562471975941574676';
+  const HIGH_RANK_ROLE_ID = '1562471950117240832';
   if (employeeOnlyTypes.has(type) && !userRoles.includes(STAFF_ROLE_ID)) {
     return res.status(403).json({ error: 'Для подачи этой формы требуется роль сотрудника LSPD' });
   }
