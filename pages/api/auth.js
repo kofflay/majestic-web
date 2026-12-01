@@ -5,7 +5,7 @@ import { fetchUserGuildRoles } from '../../lib/security';
 import { kv } from '../../lib/redis.js';
 import { getDiscordAvatarUrl } from '../../lib/avatar';
 
-const GUILD_ID = '1561638801032486952'; // Основной сервер FIB
+const GUILD_ID = '1562471778297839758'; // Сервер, из которого берутся роли доступа
 const OAUTH_COOKIE_PATH = '/api/auth';
 const CALLBACK_LOCK_TTL_SECONDS = 10 * 60;
 
