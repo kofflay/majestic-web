@@ -335,19 +335,19 @@ export default async function handler(req, res) {
     webhookUrl = getTransferWebhook(targetDepartment);
     if (!webhookUrl) return rejectSubmission(res, user, type, formData, leaveType, 500, 'Вебхук не настроен');
     roleMentions = getRoleMentions(targetDepartment);
-  } else if (type === 'highrank') { webhookUrl = webhooks.highrank; roleMentions = '<@&1514608894700159142> <@&1514690313233371226>'; }
-  else if (type === 'resignation') { webhookUrl = webhooks.resignation; roleMentions = '<@&1563222369655459941>'; }
-  else if (type === 'reinstatement') { webhookUrl = webhooks.reinstatement; roleMentions = '<@&1514690313233371226> <@&1514608894679191598>'; }
-  else if (type === 'transfer-to-lspd') { webhookUrl = webhooks['transfer-to-lspd']; roleMentions = '<@&1514690313233371226> <@&1514608894700159142>'; }
-  else if (type === 'hiring') { webhookUrl = webhooks.hiring; roleMentions = '<@&1514608894666735724> <@&1514608894679191598> <@&1541129110623879249>'; }
-  else if (type === 'weapon-request') { webhookUrl = webhooks['weapon-request']; roleMentions = '<@&1514690313233371226> <@&1514608894700159142>'; }
+  } else if (type === 'highrank') { webhookUrl = webhooks.highrank; roleMentions = '<@&1562471930592890921> <@&1577407855617773658>'; }
+  else if (type === 'resignation') { webhookUrl = webhooks.resignation; roleMentions = '<@&1562471950117240832>'; }
+  else if (type === 'reinstatement') { webhookUrl = webhooks.reinstatement; roleMentions = '<@&1577449792165126298>'; }
+  else if (type === 'transfer-to-lspd') { webhookUrl = webhooks['transfer-to-lspd']; roleMentions = '<@&1577407855617773658>'; }
+  else if (type === 'hiring') { webhookUrl = webhooks.hiring; roleMentions = '<@&1577449792165126298> <@&1562471963413446731>'; }
+  else if (type === 'weapon-request') { webhookUrl = webhooks['weapon-request']; roleMentions = '<@&1577407855617773658>'; }
   else if (type === 'premium') { webhookUrl = webhooks.premium; roleMentions = ''; }
-  else if (type === 'complaint') { webhookUrl = webhooks.complaintPrivate; roleMentions = '<@&1514608894679191592>'; }
+  else if (type === 'complaint') { webhookUrl = webhooks.complaintPrivate; roleMentions = '<@&1562471959311290382>'; }
   else if (type === 'leave') {
     webhookUrl = webhooks.leave;
     roleMentions = getRoleMentions(department);
     threadId = leaveType === 'ooc' ? '1577457431158726707' : '1577457461063979161';
-  } else { webhookUrl = webhooks.promotion; roleMentions = '<@&1563222369655459941>'; }
+  } else { webhookUrl = webhooks.promotion; roleMentions = '<@&1562471950117240832>'; }
   if (!webhookUrl) return rejectSubmission(res, user, type, formData, leaveType, 500, 'Вебхук не настроен');
 
   if (!isWhitelisted) {
