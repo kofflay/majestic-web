@@ -346,7 +346,7 @@ export default async function handler(req, res) {
   else if (type === 'leave') {
     webhookUrl = webhooks.leave;
     roleMentions = getRoleMentions(department);
-    threadId = leaveType === 'ooc' ? '1541113530743390288' : '1541113565505781891';
+    threadId = leaveType === 'ooc' ? '1577457431158726707' : '1577457461063979161';
   } else { webhookUrl = webhooks.promotion; roleMentions = '<@&1563222369655459941>'; }
   if (!webhookUrl) return rejectSubmission(res, user, type, formData, leaveType, 500, 'Вебхук не настроен');
 
