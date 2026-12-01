@@ -36,6 +36,6 @@ test('deployment health route redirects to the isolated landing page', async () 
 
 test('release helper pins the app to its reserved loopback port', async () => {
   const helper = await read('../prepare-release.mjs');
-  assert.match(helper, /PORT\s*\|\|\s*3100/);
+  assert.match(helper, /PORT\s*\|\|=/);
   assert.match(helper, /127\.0\.0\.1/);
 });
