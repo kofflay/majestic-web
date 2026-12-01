@@ -203,7 +203,6 @@ export default async function handler(req, res) {
 
     // Один снимок ролей для админки, /hub и криминальных проверок.
     const previousGuildRoles = await kv.get(`user:guild_roles:${user.id}`).catch(() => null);
-    const legacyLspdRoles = await kv.get(`user:roles:${user.id}`).catch(() => null);
     const roleSnapshot = Array.isArray(userGuildIds)
       ? await fetchUserGuildRoles(tokenData.access_token, userGuildIds)
       : { guildRoles: {}, failedGuilds: [] };
@@ -213,15 +212,6 @@ export default async function handler(req, res) {
         : {}),
       ...roleSnapshot.guildRoles,
     };
-    // Keep the last known LSPD role snapshot if Discord transiently fails during OAuth.
-    if (
-      !Array.isArray(guildRoles[GUILD_ID]) &&
-      Array.isArray(legacyLspdRoles) &&
-      Array.isArray(userGuildIds) &&
-      userGuildIds.includes(GUILD_ID)
-    ) {
-      guildRoles[GUILD_ID] = legacyLspdRoles;
-    }
     const userRoles = Array.isArray(guildRoles[GUILD_ID]) ? guildRoles[GUILD_ID] : [];
 
     if (roleSnapshot.rateLimited && roleSnapshot.retryAfterSeconds > 0) {
