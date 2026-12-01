@@ -137,12 +137,12 @@ export default function Header({ user }) {
           <button
             className="brand"
             onClick={() => navigate('/start')}
-            aria-label="Federal Investigation Bureau — на главную"
+            aria-label="LSPD — на главную"
           >
             <img
               className="brand__logo"
               src="/logo.svg"
-              alt="Federal Investigation Bureau"
+              alt="Los-Santos Police Department"
             />
           </button>
 
