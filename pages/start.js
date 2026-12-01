@@ -44,7 +44,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="site-page-shell landing-page fib-landing reference-start">
+    <div className="site-page-shell landing-page lspd-landing reference-start">
       <div className="reference-start__backdrop" aria-hidden="true" />
       <div className="reference-start__content">
         <Header user={user} />
@@ -52,8 +52,8 @@ export default function Home() {
           <section className="reference-hero">
             <div className="reference-hero__inner">
               <div className="reference-kicker"><span>MAJESTIC ROLE PLAY -</span> <strong>MEMPHIS</strong></div>
-              <h1>Federal<br />Investigation Bureau</h1>
-              <p>Федеральное бюро расследований штата San Andreas. Защита граждан,<br className="reference-desktop-break" /> борьба с преступностью и поддержание правопорядка.</p>
+              <h1>Los-Santos<br />Police Department</h1>
+              <p>Департамент полиции Лос-Сантоса штата San Andreas. Защита граждан,<br className="reference-desktop-break" /> борьба с преступностью и поддержание правопорядка.</p>
               {error && <div className="landing-error" role="alert">{error}</div>}
             </div>
           </section>
@@ -61,26 +61,26 @@ export default function Home() {
           <section className="reference-mission">
             <div className="reference-section-heading"><span>НАША МИССИЯ</span></div>
             <div className="reference-mission__copy">
-              <p>Федеральное бюро расследований под управлением семьи <span className="suspect-family-popover" tabIndex={0}>
+              <p>Департамент полиции Лос-Сантоса под управлением семьи <span className="suspect-family-popover" tabIndex={0}>
                   <strong>Suspect</strong>
                   <span className="suspect-family-popover__card" role="tooltip">
                     <span className="suspect-family-popover__avatar">S</span>
                     <span className="suspect-family-popover__body">
                       <strong className="suspect-family-popover__title">Suspect FamQ</strong>
                       <span className="suspect-family-popover__description">Одна из сильнейших государственных семей на текущий момент.</span>
-                      <span className="suspect-family-popover__description">Создатели семьи — Lance и Etnaise. Глава семьи Nyash в настоящее время занимает пост директора FIB на 19 сервере Memphis.</span>
+                      <span className="suspect-family-popover__description">Создатели семьи — Lance и Etnaise. Глава семьи Nyash в настоящее время занимает руководящую должность в LSPD на 19 сервере Memphis.</span>
                       <span className="suspect-family-popover__founded">Основана 13.03.2026</span>
                       <a className="suspect-family-popover__link" href="https://discord.gg/V4khxBQqxy" target="_blank" rel="noopener noreferrer">Discord-сервер семьи</a>
                     </span>
                   </span>
-                </span> стремится защищать американский народ и отстаивать Конституцию Соединенных Штатов. Мы работаем над предотвращением террористических атак, борьбой с организованной преступностью и коррупцией на всех уровнях.</p>
+                </span> стремится защищать жителей Лос-Сантоса и обеспечивать соблюдение законов штата San Andreas. Мы работаем над предотвращением террористических атак, борьбой с организованной преступностью и коррупцией на всех уровнях.</p>
               <p>Наши агенты обладают высочайшей квалификацией и готовы служить закону в любое время суток, обеспечивая безопасность граждан штата San Andreas.</p>
             </div>
           </section>
 
           <section className="landing-command reference-command" aria-labelledby="landing-command-title">
             <h2 id="landing-command-title">Руководство</h2>
-            <p>Высшее командование Федерального бюро расследований</p>
+            <p>Высшее руководство департамента полиции Лос-Сантоса</p>
             <div className="landing-command__grid">
               {staff.map((member) => <StaffCard key={member.id} member={member} isAdminView={false} />)}
             </div>
