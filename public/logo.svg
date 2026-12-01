@@ -1,6 +1,6 @@
 <svg width="1107" height="295" viewBox="0 0 1107 295" fill="none" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="logoGold" x1="0" y1="0" x2="1107" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#8c6b39"/><stop offset="1" stop-color="#b18b4f"/></linearGradient></defs>
 <path d="M22.1692 176.764C24.9559 161.902 26.3492 154.471 30.1647 148.906C33.5288 143.999 38.1942 140.127 43.637 137.724C49.8101 135 57.3708 135 72.4922 135H1045.31C1066.48 135 1077.07 135 1084.53 139.339C1091.08 143.146 1096.06 149.15 1098.59 156.283C1101.48 164.415 1099.53 174.822 1095.63 195.636L1084.83 253.236C1082.04 268.098 1080.65 275.529 1076.84 281.095C1073.47 286.001 1068.81 289.873 1063.36 292.276C1057.19 295 1049.63 295 1034.51 295H61.6922C40.5158 295 29.9276 295 22.4678 290.661C15.9236 286.854 10.9409 280.85 8.40548 273.717C5.51531 265.585 7.4666 255.178 11.3692 234.364L22.1692 176.764Z" fill="url(#logoGold)"/>
-<text x="553.5" y="112" fill="white" font-family="Arial,sans-serif" font-size="116" font-weight="900" text-anchor="middle" letter-spacing="2">LSPD</text>
-<text x="553.5" y="236" fill="white" font-family="Arial,sans-serif" font-size="54" font-weight="900" text-anchor="middle" letter-spacing="1">LOS SANTOS POLICE DEPARTMENT</text>
+<text x="553.5" y="112" fill="white" font-family="Arial,sans-serif" font-size="116" font-weight="900" text-anchor="middle" letter-spacing="2">Los-Santos</text>
+<text x="553.5" y="236" fill="white" font-family="Arial,sans-serif" font-size="54" font-weight="900" text-anchor="middle" letter-spacing="1">Police Department</text>
 </svg>
