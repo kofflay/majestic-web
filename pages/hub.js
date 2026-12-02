@@ -13,7 +13,7 @@ const CATEGORIES = [
     items: [
       { id: 'promotion', title: 'Запрос на повышение', description: 'Подать запрос на повышение', code: 'REP-01' },
       { id: 'report', title: 'Отчёт о повышении', description: 'Отчёт для своего отдела', code: 'REP-02' },
-      { id: 'high-rank-report', title: 'Отчёт на повышение (Хай Ранги)', description: 'Повышение для старшего состава', code: 'REP-03' },
+      { id: 'high-rank-report', gateType: 'highrank', title: 'Отчёт на повышение (Хай Ранги)', description: 'Повышение для старшего состава', code: 'REP-03' },
     ]
   },
   {
@@ -36,8 +36,8 @@ const CATEGORIES = [
     id: 'penalties',
     title: 'Взыскания',
     items: [
-      { id: 'recovery', title: 'Отработка взыскания', description: 'Подать заявку на отработку warn', code: 'PEN-01' },
-      { id: 'appeal', title: 'Обжалование наказания', description: 'Обжаловать выговор', code: 'PEN-02' },
+      { id: 'recovery', gateType: 'recovery', title: 'Отработка взыскания', description: 'Подать заявку на отработку warn', code: 'PEN-01' },
+      { id: 'appeal', gateType: 'appeal', title: 'Обжалование наказания', description: 'Обжаловать выговор', code: 'PEN-02' },
     ]
   }
 ];
@@ -46,7 +46,7 @@ export default function HubPage() {
   const router = useRouter();
   const [user, setUser] = useState(null);
   const [hasAccess, setHasAccess] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true);\n  const [submissionForms, setSubmissionForms] = useState({});
 
   useEffect(() => {
     fetch('/api/me').then(r => r.json()).then(d => {
@@ -57,7 +57,7 @@ export default function HubPage() {
       }
       setLoading(false);
     }).catch(() => setLoading(false));
-  }, []);
+    fetch('/api/submission-status').then(r => r.json()).then(data => {\n      if (data.forms) setSubmissionForms(data.forms);\n    }).catch(() => {});\n  }, []);
 
   if (loading || !user) return <GlobalLoader />;
 
@@ -124,19 +124,19 @@ export default function HubPage() {
               {category.items.map((form, index) => (
                 <div 
                   key={form.id}
-                  onClick={() => router.push(`/forms/${form.id}`)}
+                  onClick={() => { if (submissionForms[form.gateType || form.id] !== false) router.push(`/forms/${form.id}`); }}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     padding: '22px 28px',
                     borderBottom: index !== category.items.length - 1 ? '1px solid rgba(148, 163, 184, 0.05)' : 'none',
-                    cursor: 'pointer',
+                    cursor: submissionForms[form.gateType || form.id] === false ? 'not-allowed' : 'pointer',\n                    opacity: submissionForms[form.gateType || form.id] === false ? .55 : 1,
                     transition: 'all 0.15s ease',
                     position: 'relative'
                   }}
                   onMouseEnter={e => {
-                    e.currentTarget.style.background = 'rgba(63, 131, 248, 0.1)';
+                    if (submissionForms[form.gateType || form.id] === false) return;\n                    e.currentTarget.style.background = 'rgba(63, 131, 248, 0.1)';
                     e.currentTarget.querySelector('.terminal-arrow').style.opacity = '1';
                     e.currentTarget.querySelector('.terminal-arrow').style.transform = 'translateX(0)';
                     e.currentTarget.querySelector('.terminal-status').style.color = '#fff';
@@ -189,14 +189,14 @@ export default function HubPage() {
                     className="terminal-status"
                     style={{ 
                       fontSize: '13px', 
-                      color: '#6b7280',
+                      color: submissionForms[form.gateType || form.id] === false ? '#ff7b88' : '#6b7280',
                       border: '1px solid rgba(148, 163, 184, 0.2)',
                       padding: '4px 8px',
                       borderRadius: '3px',
                       transition: 'all 0.15s ease'
                     }}
                   >
-                    [EXECUTE]
+                    {submissionForms[form.gateType || form.id] === false ? '[CLOSED]' : '[EXECUTE]'}
                   </div>
 
                 </div>
