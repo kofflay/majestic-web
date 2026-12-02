@@ -120,7 +120,7 @@ export default function AdminHub() {
             onClick={() => router.push(tool.path)}
             style={{
               background: 'rgba(20, 21, 23, .88)',
-              border: '1px solid rgba(197, 163, 106, .24)',
+              border: '1px solid rgba(91,155,255,.24)',
               borderRadius: '4px',
               padding: '24px',
               cursor: 'pointer',
@@ -131,15 +131,15 @@ export default function AdminHub() {
               overflow: 'hidden'
             }}
             onMouseEnter={e => {
-              e.currentTarget.style.background = 'rgba(197, 163, 106, 0.10)';
-              e.currentTarget.style.borderColor = tool.isRestricted ? 'rgba(166, 75, 82, 0.55)' : 'rgba(197, 163, 106, 0.58)';
+              e.currentTarget.style.background = 'rgba(91,155,255,.10)';
+              e.currentTarget.style.borderColor = tool.isRestricted ? 'rgba(166, 75, 82, 0.55)' : 'rgba(91,155,255,.58)';
               e.currentTarget.style.transform = 'translateY(-2px)';
               e.currentTarget.querySelector('.arrow').style.opacity = '1';
               e.currentTarget.querySelector('.arrow').style.transform = 'translateX(0)';
             }}
             onMouseLeave={e => {
               e.currentTarget.style.background = 'rgba(20, 21, 23, .88)';
-              e.currentTarget.style.borderColor = 'rgba(197, 163, 106, .24)';
+              e.currentTarget.style.borderColor = 'rgba(91,155,255,.24)';
               e.currentTarget.style.transform = 'translateY(0)';
               e.currentTarget.querySelector('.arrow').style.opacity = '0.3';
               e.currentTarget.querySelector('.arrow').style.transform = 'translateX(-5px)';

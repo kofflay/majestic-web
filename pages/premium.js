@@ -76,7 +76,7 @@ export default function PremiumForm() {
   return (
     <FormShell user={user} title="Премия" icon="🎯" accent="#5b9bff">
       {participants.length > 0 && (
-        <div style={{ marginBottom:'20px', padding:'15px', background:'rgba(255,215,0,0.05)', borderRadius:'10px', border:'1px solid rgba(255,215,0,0.2)' }}>
+        <div style={{ marginBottom:'20px', padding:'15px', background:'rgba(91,155,255,.07)', borderRadius:'10px', border:'1px solid rgba(91,155,255,0.2)' }}>
           <div style={{ fontSize:'13px', color:'#5b9bff', marginBottom:'10px', fontWeight:600 }}>Участники ({participants.length}):</div>
           {participants.map((p, i) => (
             <div key={i} style={{ fontSize:'13px', color:'#8b8ba7', marginBottom:'5px' }}>

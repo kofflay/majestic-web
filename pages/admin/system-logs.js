@@ -17,7 +17,7 @@ function formatDate(value) {
   return Number.isNaN(date.getTime()) ? 'Неизвестная дата' : date.toLocaleString('ru-RU');
 }
 
-const levelColors = { error: '#ff7b8b', warn: '#f2c879', info: '#83b8ff' };
+const levelColors = { error: '#ff7b8b', warn: '#e8b45f', info: '#83b8ff' };
 
 export default function SystemLogsPage() {
   const router = useRouter();
