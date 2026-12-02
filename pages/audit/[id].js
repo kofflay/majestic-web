@@ -21,7 +21,7 @@ import {
 import { getDepartment } from '../../lib/departments';
 
 const panel = {
-  background: 'rgba(20,21,23,.88)',
+  background: 'rgba(13,18,28,.92)',
   border: '1px solid rgba(63,111,214,.22)',
   borderRadius: 6,
   padding: 22,
