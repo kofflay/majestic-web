@@ -2902,16 +2902,16 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
   background: linear-gradient(145deg, rgba(15, 23, 35, .96), rgba(8, 13, 21, .96));
 }
 .hr-audit-card--compact {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
   flex-wrap: wrap;
-  min-height: 68px;
-  padding: 17px 22px !important;
+  min-height: 72px;
+  padding: 18px 22px !important;
   margin-bottom: 0;
   border: 0 !important;
-  border-bottom: 1px solid rgba(148, 163, 184, .11);
   border-radius: 0 !important;
   background: transparent !important;
   overflow: visible !important;
@@ -2919,7 +2919,18 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
   cursor: pointer;
   transition: background .16s ease;
 }
-.hr-audit-card--compact:last-child { border-bottom: 0 !important; }
+/* Разделительная полоса между заявками */
+.hr-audit-card--compact::after {
+  content: '';
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(63, 111, 214, 0) 0%, rgba(91, 155, 255, .32) 18%, rgba(91, 155, 255, .32) 82%, rgba(63, 111, 214, 0) 100%);
+  pointer-events: none;
+}
+.hr-audit-card--compact:last-child::after { display: none; }
 .hr-audit-card--compact:hover {
   background: rgba(63, 111, 214, .1) !important;
 }
