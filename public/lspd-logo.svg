@@ -2,7 +2,7 @@
   <title id="title">Los-Santos Police Department</title>
   <desc id="desc">Текстовый логотип Los-Santos Police Department в фирменной сине-стальной палитре.</desc>
   <g text-anchor="middle" font-family="Space Grotesk, Inter, Arial, sans-serif">
-    <text x="800" y="220" fill="#eef2f8" font-size="152" font-weight="700" letter-spacing="-7">Los-Santos</text>
-    <text x="800" y="310" fill="#5b9bff" font-size="42" font-weight="700" letter-spacing="18">POLICE DEPARTMENT</text>
+    <text x="800" y="220" fill="#eef2f8" font-size="132" font-weight="700" letter-spacing="-7">Los-Santos</text>
+    <text x="800" y="310" fill="#5b9bff" font-size="48" font-weight="700" letter-spacing="18">POLICE DEPARTMENT</text>
   </g>
 </svg>
