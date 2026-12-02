@@ -2622,7 +2622,7 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
   padding: 22px;
   border: 1px solid rgba(63,111,214,.22);
   border-radius: 6;
-  background: rgba(20,21,23,.88);
+  background: rgba(13,18,28,.92);
   color: #9aabc0;
   font-size: 15px;
 }
@@ -2631,7 +2631,7 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
   padding: 52px 28px;
   border: 1px solid rgba(63,111,214,.26);
   border-radius: 8;
-  background: rgba(20,21,23,.88);
+  background: rgba(13,18,28,.92);
   text-align: center;
 }
 .audit-notfound__icon {
@@ -2678,7 +2678,7 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
   margin-bottom: 14px;
   border: 1px solid rgba(63,111,214,.26);
   border-radius: 8;
-  background: linear-gradient(180deg, rgba(63,111,214,.11), rgba(20,21,23,.9));
+  background: linear-gradient(180deg, rgba(63,111,214,.11), rgba(13,18,28,.94));
 }
 .audit-item-head__main { min-width: 0; }
 .audit-item-head__eyebrow {
@@ -2759,7 +2759,7 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
   margin-bottom: 14px;
   border: 1px solid rgba(63,111,214,.22);
   border-radius: 7;
-  background: rgba(20,21,23,.88);
+  background: rgba(13,18,28,.92);
 }
 .audit-item-section--side { background: rgba(14,19,29,.92); }
 .audit-item-section__title {
