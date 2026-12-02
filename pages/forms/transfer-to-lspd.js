@@ -50,7 +50,7 @@ export default function TransferToFIBForm() {
   const lbl = { display:'block', marginBottom:'8px', color:'#8b8ba7', fontSize:'13px', fontWeight:500 };
 
   return (
-    <FormShell user={user} title="Перевод в FIB" icon="🏛️" accent="#00BCD4">
+    <FormShell user={user} title="Перевод в LSPD" icon="🏛️" accent="#00BCD4">
       <form onSubmit={handleSubmit}>
         <div style={{ marginBottom:'20px' }}>
           <label style={lbl}>Имя Фамилия + Статик *</label>
