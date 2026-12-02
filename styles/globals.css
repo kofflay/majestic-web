@@ -2010,7 +2010,7 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
 .form-loading, .profile-loading, .landing-loading,
 .staff-page__loading, [class*="loading-state"] {
   background: #080a0e;
-  color: #b7a783;
+  color: #9fb2ca;
 }
 .form-loading__spinner, .profile-history__loader {
   border-color: rgba(63,111,214,.18);
@@ -2167,7 +2167,7 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
   border-color: rgba(63,111,214,.23) !important;
 }
 .hr-audit-sidebar-caption,.hr-audit-nav-group-title,.hr-audit-main-eyebrow,
-.hr-audit-filters-head,.hr-audit-sort-control { color: #b9aa8b !important; }
+.hr-audit-filters-head,.hr-audit-sort-control { color: #9fb2ca !important; }
 .hr-audit-nav-item { color: #d0c8b9 !important; }
 .hr-audit-nav-item:hover {
   background: rgba(63,111,214,.08) !important;
@@ -2199,7 +2199,7 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
 .hr-audit-empty-icon { border-color: rgba(63,111,214,.28) !important; background: rgba(63,111,214,.1) !important; color: #5b9bff !important; }
 .hr-audit-card-summary:hover,.hr-audit-card-summary:focus-visible { background: rgba(63,111,214,.07) !important; }
 .hr-audit-card-summary:focus-visible { box-shadow: inset 0 0 0 2px rgba(63,111,214,.45) !important; }
-.hr-audit-card-chevron { border-color: rgba(63,111,214,.22) !important; color: #c9b88f !important; }
+.hr-audit-card-chevron { border-color: rgba(63,111,214,.22) !important; color: #9fb2ca !important; }
 .hr-audit-card-chevron.is-open { color: #5b9bff !important; }
 .hr-audit-card-details { border-top-color: rgba(63,111,214,.2) !important; }
 .hr-audit-search-field input,.hr-audit-filters input[type="date"],
@@ -2217,7 +2217,7 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
 .hr-audit-filter-section { border-color: rgba(63,111,214,.16) !important; }
 .hr-audit-filters [style*="max-height: 168px"] { background: rgba(12,13,13,.5) !important; border-color: rgba(63,111,214,.18) !important; }
 .hr-audit-filters label { color: #d2c9b8 !important; }
-.hr-audit-reset-filters { border-color: rgba(63,111,214,.28) !important; color: #cbbb9a !important; }
+.hr-audit-reset-filters { border-color: rgba(63,111,214,.28) !important; color: #9fb2ca !important; }
 .hr-audit-reset-filters:not(:disabled):hover { border-color: rgba(166,75,82,.55) !important; color: #e3a2a5 !important; background: rgba(166,75,82,.1) !important; }
 .hr-audit-history-entry:not(:last-child)::before { background: rgba(63,111,214,.26) !important; }
 .hr-audit-history-entry::after { border-color: #2f6fd6 !important; background: #191a19 !important; box-shadow: 0 0 0 3px rgba(63,111,214,.08) !important; }
@@ -2231,7 +2231,7 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
 .profile-request-modal__back,.profile-request-modal__eyebrow { color: #5b9bff !important; }
 .profile-request-modal__header { background: linear-gradient(110deg, rgba(63,111,214,.12), transparent 70%) !important; border-color: rgba(63,111,214,.2) !important; }
 .profile-request-section,.profile-request-modal__field { border-color: rgba(63,111,214,.16) !important; }
-.profile-request-section__heading { color: #c9b88f !important; }
+.profile-request-section__heading { color: #9fb2ca !important; }
 .profile-request-timeline__item:not(:last-child)::after { background: rgba(63,111,214,.26) !important; }
 .profile-request-timeline__marker { border-color: rgba(63,111,214,.4) !important; background: #10141c !important; color: #5b9bff !important; }
 .profile-request-timeline__item.is-current .profile-request-timeline__marker { border-color: #5b9bff !important; color: #5b9bff !important; }
@@ -2782,7 +2782,7 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
   border: 1px solid rgba(232,180,95,.32);
   border-radius: 5;
   background: rgba(232,180,95,.08);
-  color: #e8c583;
+  color: #e6bd7e;
   font-size: 14px;
 }
 .audit-delivery-note {
@@ -2791,7 +2791,7 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
   border: 1px solid rgba(232,180,95,.26);
   border-radius: 5;
   background: rgba(232,180,95,.06);
-  color: #d9b87e;
+  color: #dfb47a;
   font-size: 14px;
   line-height: 1.5;
 }
