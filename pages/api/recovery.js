@@ -32,7 +32,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    if (!(await canSubmitDuringGate(user.id))) {
+    if (!(await canSubmitDuringGate(user.id, 'recovery'))) {
       return rejectRecovery(res, user, 423, 'Приём новых заявок временно приостановлен. Попробуйте позже.');
     }
   } catch (error) {
