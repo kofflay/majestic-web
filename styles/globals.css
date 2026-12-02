@@ -1498,7 +1498,7 @@ select option { background: #0b0f16 !important; color: var(--text) !important; }
 .hr-audit-sidebar{width:258px;flex:0 0 258px;box-sizing:border-box;padding:12px;background:rgba(9,14,22,.78);border:1px solid rgba(148,163,184,.16);border-radius:8px;transition:width .18s ease,flex-basis .18s ease}
 .hr-audit-sidebar.is-collapsed{width:62px;flex-basis:62px}
 .hr-audit-sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 3px 12px}
-.hr-audit-sidebar-caption,.hr-audit-nav-group-title,.hr-audit-main-eyebrow{color:#71849a;font:10px 'DM Mono',monospace;letter-spacing:1.1px}
+.hr-audit-sidebar-caption,.hr-audit-nav-group-title,.hr-audit-main-eyebrow{color:#8093a9;font:11.5px 'DM Mono',monospace;letter-spacing:1.1px}
 .hr-audit-collapse{width:28px;height:28px;flex:0 0 28px;border:1px solid rgba(148,163,184,.2);border-radius:5px;background:#101a25;color:#a9bacb;cursor:pointer;font-size:18px;line-height:1}
 .hr-audit-collapse:hover{border-color:rgba(71,215,176,.55);color:#67dfbd}
 .hr-audit-nav-group{display:grid;gap:3px;margin-top:13px}
@@ -1508,10 +1508,10 @@ select option { background: #0b0f16 !important; color: var(--text) !important; }
 .hr-audit-nav-item.is-active{background:linear-gradient(100deg,rgba(39,185,149,.17),rgba(39,185,149,.055));border-color:rgba(71,215,176,.3);color:#79e2c4}
 .hr-audit-nav-icon{display:inline-flex;align-items:center;justify-content:center;width:20px;flex:0 0 20px;color:#7e9aab;font-size:15px}
 .hr-audit-nav-item.is-active .hr-audit-nav-icon{color:#55d8b4}
-.hr-audit-nav-label{flex:1;min-width:0;line-height:1.35}
-.hr-audit-nav-count{color:#8da0b3;font:10px 'DM Mono',monospace}
+.hr-audit-nav-label{flex:1;min-width:0;line-height:1.4;font-size:14.5px}
+.hr-audit-nav-count{color:#8da0b3;font:11.5px 'DM Mono',monospace}
 .hr-audit-nav-soon{color:#708092;font:8px 'DM Mono',monospace;letter-spacing:.4px}
-.hr-audit-sidebar-note{margin:14px 5px 2px;padding-top:11px;border-top:1px solid rgba(148,163,184,.12);color:#718094;font-size:10px;line-height:1.5}
+.hr-audit-sidebar-note{margin:14px 5px 2px;padding-top:11px;border-top:1px solid rgba(148,163,184,.12);color:#7f8ea2;font-size:11.5px;line-height:1.55}
 .hr-audit-main{flex:1;min-width:0}
 .hr-audit-main-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 3px 12px}
 .hr-audit-main-heading h2{margin:4px 0 0;color:#e8eef6;font-size:19px;font-weight:650}
@@ -1557,13 +1557,13 @@ select option { background: #0b0f16 !important; color: var(--text) !important; }
 /* HR audit: simple sorting and action timeline */
 .hr-audit-list-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 12px 4px}
 .hr-audit-list-toolbar>div{margin:0!important}
-.hr-audit-sort-control{display:flex;align-items:center;gap:9px;color:#8294a9;font:9px 'DM Mono',monospace;letter-spacing:.08em}
-.hr-audit-sort-control select{min-height:36px;padding:7px 30px 7px 10px;border:1px solid rgba(71,215,176,.25);border-radius:5px;background:#0b121c;color:#dce8f4;font:12px Arial,sans-serif;cursor:pointer}
+.hr-audit-sort-control{display:flex;align-items:center;gap:9px;color:#93a4b8;font:11px 'DM Mono',monospace;letter-spacing:.08em}
+.hr-audit-sort-control select{min-height:38px;padding:8px 30px 8px 11px;border:1px solid rgba(91,155,255,.32);border-radius:5px;background:#0b121c;color:#e4edf8;font:13.5px Arial,sans-serif;cursor:pointer}
 .hr-audit-history-timeline{display:grid;gap:0;padding:2px 0}
-.hr-audit-history-entry{position:relative;display:block;min-width:0;padding:0 0 13px 19px!important;color:#aeb8c7!important;font-size:13px!important;line-height:1.55}
+.hr-audit-history-entry{position:relative;display:block;min-width:0;padding:0 0 15px 21px!important;color:#b6c1d1!important;font-size:14.5px!important;line-height:1.6}
 .hr-audit-history-entry:not(:last-child)::before{position:absolute;content:'';left:5px;top:10px;bottom:-2px;width:1px;background:rgba(71,215,176,.22)}
 .hr-audit-history-entry::after{position:absolute;content:'';left:1px;top:5px;width:9px;height:9px;border:2px solid #48c9a8;border-radius:50%;background:#101a25;box-shadow:0 0 0 3px rgba(71,215,176,.07)}
-.hr-audit-history-entry strong{color:#e5e7eb;font-size:13px}
+.hr-audit-history-entry strong{color:#eaf0f8;font-size:14.5px}
 @media(max-width:600px){.hr-audit-list-toolbar{align-items:flex-start;flex-direction:column;gap:9px}.hr-audit-sort-control{width:100%;justify-content:space-between}.hr-audit-sort-control select{flex:1;max-width:220px}}
 
 
