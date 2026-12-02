@@ -29,7 +29,7 @@ const panel = {
   color: '#e5e7eb'
 };
 const label = { color: '#c3bda8', fontSize: 12.5, letterSpacing: 1.1, fontFamily: "'DM Mono', monospace", marginBottom: 7, lineHeight: 1.4 };
-const value = { color: '#f3f4f6', fontSize: 14, lineHeight: 1.6, whiteWhiteSpace: 'pre-wrap', overflowWrap: 'anywhere' };
+const value = { color: '#f3f6fb', fontSize: 16, lineHeight: 1.65, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' };
 
 const button = (color) => ({
   border: `1px solid ${color}`,
