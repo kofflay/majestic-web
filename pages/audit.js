@@ -8,7 +8,7 @@ import { DEPARTMENTS, getDepartment } from '../lib/departments';
 
 const panel = {
   background: 'rgba(20,21,23,.88)',
-  border: '1px solid rgba(197,163,106,.22)',
+  border: '1px solid rgba(63,111,214,.22)',
   borderRadius: 6,
   padding: 22,
   marginBottom: 16,
@@ -16,11 +16,11 @@ const panel = {
 };
 const label = { color: '#b6aa91', fontSize: 11, letterSpacing: 1, fontFamily: "'DM Mono', monospace", marginBottom: 6 };
 const value = { color: '#f3f4f6', fontSize: 14, lineHeight: 1.6, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' };
-const filterInputStyle = { width: '100%', boxSizing: 'border-box', padding: '9px 8px', background: '#151515', border: '1px solid rgba(197,163,106,.3)', borderRadius: 4, color: '#fff', fontSize: 12, fontFamily: 'inherit', colorScheme: 'dark' };
+const filterInputStyle = { width: '100%', boxSizing: 'border-box', padding: '9px 8px', background: '#151515', border: '1px solid rgba(63,111,214,.3)', borderRadius: 4, color: '#fff', fontSize: 12, fontFamily: 'inherit', colorScheme: 'dark' };
 function FilterGroup({ title, options, selected, onToggle }) {
   return <div style={{ minWidth: 0 }}>
     <div style={label}>{title}</div>
-    <div style={{ maxHeight: 168, minHeight: 42, overflowY: 'auto', display: 'grid', alignContent: 'start', gap: 9, padding: '5px 7px', border: '1px solid rgba(197,163,106,.16)', borderRadius: 5, background: 'rgba(10,11,12,.5)' }}>
+    <div style={{ maxHeight: 168, minHeight: 42, overflowY: 'auto', display: 'grid', alignContent: 'start', gap: 9, padding: '5px 7px', border: '1px solid rgba(63,111,214,.16)', borderRadius: 5, background: 'rgba(10,11,12,.5)' }}>
       {options.length ? options.map(option => <label key={option.value} style={{ display: 'flex', alignItems: 'flex-start', minWidth: 0, gap: 9, color: '#cbd5e1', fontSize: 12, lineHeight: 1.45, cursor: 'pointer' }}>
         <input className="hr-audit-filter-checkbox" type="checkbox" checked={selected.includes(option.value)} onChange={() => onToggle(option.value)} />
         <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{option.label}</span>
@@ -74,7 +74,7 @@ const FORM_CATEGORY_GROUPS = [
     { id: 'highrank', label: 'Отчёты High-Rank', icon: '◆' },
     { id: 'promotion', label: 'Запросы на повышение', icon: '↑' },
     { id: 'transfer', label: 'Перевод между отделами', icon: '⇄' },
-    { id: 'transfer-to-lspd', label: 'Перевод в FIB', icon: '＋' },
+    { id: 'transfer-to-lspd', label: 'Перевод в LSPD', icon: '＋' },
     { id: 'hiring', label: 'Трудоустройство', icon: '＋' },
     { id: 'reinstatement', label: 'Восстановление', icon: '↺' },
     { id: 'resignation', label: 'Увольнение', icon: '−' }
@@ -125,10 +125,10 @@ function getActionSummary(item) {
     highrank: { title: 'Отчёт High-Rank', text: 'Проверяется отчёт руководящего состава. При одобрении автоматически создаётся отдельный запрос на повышение.' },
     promotion: { title: 'Запрос на повышение', text: 'Проверяется запрос на повышение. Одобрение фиксируется в кадровом аудите; новый запрос автоматически не создаётся.' },
     transfer: { title: 'Перевод между отделами', text: 'Проверяется перевод сотрудника из текущего отдела в выбранный. Одобрение фиксирует решение кадрового аудита и не создаёт запрос на повышение.' },
-    'transfer-to-lspd': { title: 'Перевод в FIB', text: 'Проверяются подтверждение одобрения перевода и доказательство текущего ранга. Одобрение фиксирует кадровое решение без создания запроса на повышение.' },
-    hiring: { title: 'Трудоустройство в FIB', text: 'Проверяются анкетные данные, опыт, знание законов и приложенные документы. Одобрение фиксирует решение о трудоустройстве.' },
+    'transfer-to-lspd': { title: 'Перевод в LSPD', text: 'Проверяются подтверждение одобрения перевода и доказательство текущего ранга. Одобрение фиксирует кадровое решение без создания запроса на повышение.' },
+    hiring: { title: 'Трудоустройство в LSPD', text: 'Проверяются анкетные данные, опыт, знание законов и приложенные документы. Одобрение фиксирует решение о трудоустройстве.' },
     resignation: { title: 'Увольнение', text: 'Проверяется заявление сотрудника и приложенный скриншот планшета. Одобрение фиксирует решение об увольнении.' },
-    reinstatement: { title: 'Восстановление в FIB', text: 'Проверяются ранг на момент увольнения, подтверждение ранга и сведения о взысканиях. Одобрение фиксирует решение о восстановлении.' }
+    reinstatement: { title: 'Восстановление в LSPD', text: 'Проверяются ранг на момент увольнения, подтверждение ранга и сведения о взысканиях. Одобрение фиксирует решение о восстановлении.' }
   };
   const summary = summaries[item.type] || { title: item.title || 'Кадровая заявка', text: 'Проверьте данные и подтверждения, затем зафиксируйте решение кадрового аудита.' };
   const details = item.type === 'transfer'
@@ -255,13 +255,13 @@ export default function HrAuditPage() {
     finally { setBusy(''); }
   };
 
-  const status = item => item.status === 'pending' ? ['ОЖИДАЕТ', '#dfc58f'] : item.status === 'accepted' ? ['ОДОБРЕНО', '#81c784'] : ['ОТКЛОНЕНО', '#ff7b88'];
+  const status = item => item.status === 'pending' ? ['ОЖИДАЕТ', '##5b9bff'] : item.status === 'accepted' ? ['ОДОБРЕНО', '#81c784'] : ['ОТКЛОНЕНО', '#ff7b88'];
   const counts = items.reduce((acc, item) => ({ ...acc, [item.status]: (acc[item.status] || 0) + 1 }), {});
   const normalizedSearch = search.trim().toLocaleLowerCase('ru-RU');
   const TYPE_LABELS = {
     report: 'Отчёт о повышении', highrank: 'Отчёт High-Rank', promotion: 'Запрос на повышение',
-    transfer: 'Перевод между отделами', 'transfer-to-lspd': 'Перевод в FIB', hiring: 'Трудоустройство в FIB',
-    resignation: 'Увольнение', reinstatement: 'Восстановление в FIB'
+    transfer: 'Перевод между отделами', 'transfer-to-lspd': 'Перевод в LSPD', hiring: 'Трудоустройство в LSPD',
+    resignation: 'Увольнение', reinstatement: 'Восстановление в LSPD'
   };
   const uniqueValues = values => Array.from(new Set(values.filter(value => value !== null && value !== undefined && String(value).trim() !== '').map(String)));
   const departmentOptions = uniqueValues([
@@ -312,7 +312,7 @@ export default function HrAuditPage() {
         {error && <div role="alert" style={{ ...panel, borderColor: 'rgba(220,53,69,.5)', color: '#ff9aa4' }}>{error}</div>}
         <div style={{ ...panel, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(120px,1fr))', gap: 12 }}>
           <div><div style={label}>ВСЕГО</div><div style={{ ...value, fontSize: 23, fontWeight: 800 }}>{items.length}</div></div>
-          <div><div style={label}>ОЖИДАЮТ</div><div style={{ ...value, fontSize: 23, fontWeight: 800, color: '#dfc58f' }}>{counts.pending || 0}</div></div>
+          <div><div style={label}>ОЖИДАЮТ</div><div style={{ ...value, fontSize: 23, fontWeight: 800, color: '##5b9bff' }}>{counts.pending || 0}</div></div>
           <div><div style={label}>ОДОБРЕНО</div><div style={{ ...value, fontSize: 23, fontWeight: 800, color: '#81c784' }}>{counts.accepted || 0}</div></div>
           <div><div style={label}>ОТКЛОНЕНО</div><div style={{ ...value, fontSize: 23, fontWeight: 800, color: '#ff7b88' }}>{counts.rejected || 0}</div></div>
         </div>
@@ -373,7 +373,7 @@ export default function HrAuditPage() {
               <h2 style={{ margin: 0, fontSize: 20, color: '#fff' }}>{TYPE_LABELS[item.type] || item.title || 'Заявка'} · №{item.number}</h2>
               <span style={{ color: statusColor, border: `1px solid ${statusColor}`, borderRadius: 4, padding: '5px 9px', fontSize: 11, fontWeight: 700 }}>{statusText}</span>
             </div>
-            <div style={{ border: '1px solid rgba(197,163,106,.24)', borderRadius: 6, padding: 14, marginBottom: 18, background: 'rgba(197,163,106,.055)' }}>
+            <div style={{ border: '1px solid rgba(63,111,214,.24)', borderRadius: 6, padding: 14, marginBottom: 18, background: 'rgba(63,111,214,.055)' }}>
               <div style={{ ...label, color: '#d7bd8c' }}>ЧТО ИМЕННО РАССМАТРИВАЕТСЯ</div>
               <div style={{ ...value, fontWeight: 700, marginBottom: 5 }}>{getActionSummary(item).title}</div>
               <div style={{ ...value, color: '#cbd5e1', fontSize: 13 }}>{getActionSummary(item).text}</div>
@@ -398,16 +398,16 @@ export default function HrAuditPage() {
                 ? !['fullName', 'rankRange'].includes(key)
                  : item.type === 'promotion' ? !['fullName', 'rankRange'].includes(key) : !['fullName'].includes(key)).map(([key, val]) => <div key={key}><div style={label}>{FIELD_LABELS[key] || key}</div><div style={value}>{renderFieldContent(key, val)}</div></div>)}
             </div>
-            {item.status === 'pending' ? <div style={{ marginTop: 22, borderTop: '1px solid rgba(197,163,106,.16)', paddingTop: 18 }}>
+            {item.status === 'pending' ? <div style={{ marginTop: 22, borderTop: '1px solid rgba(63,111,214,.16)', paddingTop: 18 }}>
               <label style={{ ...label, display: 'block' }}>ПРИЧИНА ОТКАЗА (ОБЯЗАТЕЛЬНО ПРИ ОТКЛОНЕНИИ)</label>
-              <textarea value={reasons[item.id] || ''} onChange={e => setReasons(prev => ({ ...prev, [item.id]: e.target.value }))} maxLength={1000} rows={3} placeholder="Укажи причину, если отклоняешь заявку…" style={{ width: '100%', boxSizing: 'border-box', margin: '8px 0 14px', padding: 12, resize: 'vertical', background: '#151515', border: '1px solid rgba(197,163,106,.3)', borderRadius: 4, color: '#fff', font: '14px inherit' }} />
-              {item.deliveryPending && <div style={{ marginBottom: 12, color: '#dfc58f' }}>{item.deliveryUnconfirmed ? 'Ответ Discord не подтверждён. Сначала вручную проверь канал, чтобы исключить дубликат.' : 'Доставка в Discord не подтверждена. Можно повторить отправку.'}</div>}
+              <textarea value={reasons[item.id] || ''} onChange={e => setReasons(prev => ({ ...prev, [item.id]: e.target.value }))} maxLength={1000} rows={3} placeholder="Укажи причину, если отклоняешь заявку…" style={{ width: '100%', boxSizing: 'border-box', margin: '8px 0 14px', padding: 12, resize: 'vertical', background: '#151515', border: '1px solid rgba(63,111,214,.3)', borderRadius: 4, color: '#fff', font: '14px inherit' }} />
+              {item.deliveryPending && <div style={{ marginBottom: 12, color: '##5b9bff' }}>{item.deliveryUnconfirmed ? 'Ответ Discord не подтверждён. Сначала вручную проверь канал, чтобы исключить дубликат.' : 'Доставка в Discord не подтверждена. Можно повторить отправку.'}</div>}
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                 {item.deliveryPending && !item.deliveryUnconfirmed && <button disabled={busy === item.id} onClick={() => retryDelivery(item)} style={{ ...button('green'), opacity: busy === item.id ? .5 : 1 }}>ПОВТОРИТЬ ОТПРАВКУ</button>}
                 <button disabled={busy === item.id || item.deliveryPending} onClick={() => decide(item, 'accepted')} style={{ ...button('green'), opacity: busy === item.id ? .5 : 1 }}>ОДОБРИТЬ</button>
                 <button disabled={busy === item.id || item.deliveryPending} onClick={() => decide(item, 'rejected')} style={{ ...button('red'), opacity: busy === item.id ? .5 : 1 }}>ОТКЛОНИТЬ</button>
               </div>
-            </div> : <div style={{ marginTop: 18, paddingTop: 14, borderTop: '1px solid rgba(197,163,106,.16)' }}>
+            </div> : <div style={{ marginTop: 18, paddingTop: 14, borderTop: '1px solid rgba(63,111,214,.16)' }}>
               <div style={label}>РЕШЕНИЕ</div><div style={value}>{item.reviewer?.username} · {item.reviewer?.id} · {item.resolvedAt ? new Date(item.resolvedAt).toLocaleString('ru-RU') : ''}</div>
               {item.reason && <><div style={{ ...label, marginTop: 12 }}>ПРИЧИНА</div><div style={value}>{item.reason}</div></>}
               {item.promotionRequest?.id && <div style={{ marginTop: 12 }}>
@@ -417,15 +417,15 @@ export default function HrAuditPage() {
                 </a>
               </div>}
               {item.status === 'accepted' && item.auditDeliveryState === 'failed' && !item.auditMessageId && !item.auditDeliveryUnconfirmed && <div style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                <span style={{ color: '#dfc58f' }}>Решение сохранено, но Discord отклонил кадровую карточку. Можно безопасно повторить публикацию.</span>
+                <span style={{ color: '##5b9bff' }}>Решение сохранено, но Discord отклонил кадровую карточку. Можно безопасно повторить публикацию.</span>
                 <button disabled={busy === item.id} onClick={() => retryPersonnelAudit(item)} style={{ ...button('green'), opacity: busy === item.id ? .5 : 1 }}>ПОВТОРИТЬ ПУБЛИКАЦИЮ В КАДРОВЫЙ АУДИТ</button>
               </div>}
               {item.notificationPending && <div style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                <span style={{ color: '#dfc58f' }}>{item.auditDeliveryUnconfirmed ? 'Кадровый канал мог принять сообщение, но подтверждение не получено. Проверьте канал вручную; повтор заблокирован во избежание дубликата.' : 'Уведомление кадрового аудита ожидает отправки или подтверждения.'}</span>
+                <span style={{ color: '##5b9bff' }}>{item.auditDeliveryUnconfirmed ? 'Кадровый канал мог принять сообщение, но подтверждение не получено. Проверьте канал вручную; повтор заблокирован во избежание дубликата.' : 'Уведомление кадрового аудита ожидает отправки или подтверждения.'}</span>
                 {!item.auditDeliveryUnconfirmed && <button disabled={busy === item.id} onClick={() => retryNotification(item)} style={{ ...button('green'), opacity: busy === item.id ? .5 : 1 }}>ПОВТОРИТЬ УВЕДОМЛЕНИЕ</button>}
               </div>}
             </div>}
-            {Array.isArray(item.history) && item.history.length > 0 && <div style={{ marginTop: 18, paddingTop: 14, borderTop: '1px solid rgba(197,163,106,.16)' }}>
+            {Array.isArray(item.history) && item.history.length > 0 && <div style={{ marginTop: 18, paddingTop: 14, borderTop: '1px solid rgba(63,111,214,.16)' }}>
               <div style={{ ...label, marginBottom: 10 }}>ИСТОРИЯ ДЕЙСТВИЙ</div>
               <div className="hr-audit-history-timeline">
                 {item.history.slice().reverse().map((entry, index) => <div className="hr-audit-history-entry" key={`${item.id}-history-${index}`} style={{ ...value, fontSize: 12, color: '#aeb8c7' }}>

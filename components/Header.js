@@ -342,12 +342,12 @@ export default function Header({ user }) {
           flex: 0 0 42px;
           width: 42px;
           height: 42px;
-          border: 1px solid rgba(197, 163, 106, .58);
+          border: 1px solid rgba(63,111,214, .58);
           border-radius: 12px;
-          background: radial-gradient(circle at 30% 20%, rgba(197, 163, 106, .2), rgba(18, 17, 15, .94) 72%);
-          color: #dfc58f;
+          background: radial-gradient(circle at 30% 20%, rgba(63,111,214, .2), rgba(18, 17, 15, .94) 72%);
+          color: ##5b9bff;
           font-size: 19px;
-          box-shadow: 0 0 28px rgba(197, 163, 106, .13);
+          box-shadow: 0 0 28px rgba(63,111,214, .13);
         }
 
         .brand__text {
@@ -408,8 +408,8 @@ export default function Header({ user }) {
           left: 0;
           height: 2px;
           border-radius: 2px;
-          background: #c5a36a;
-          box-shadow: 0 0 12px rgba(197, 163, 106, .28);
+          background: ##2f6fd6;
+          box-shadow: 0 0 12px rgba(63,111,214, .28);
           content: '';
           transform: scaleX(0);
           transform-origin: center;
@@ -516,10 +516,10 @@ export default function Header({ user }) {
           justify-content: center;
           min-height: 36px;
           padding: 0 14px;
-          border: 1px solid rgba(197, 163, 106, .38);
+          border: 1px solid rgba(63,111,214, .38);
           border-radius: 6px;
-          background: rgba(197, 163, 106, .10);
-          color: #dfc58f;
+          background: rgba(63,111,214, .10);
+          color: ##5b9bff;
           font-size: 12px;
           font-weight: 600;
           text-decoration: none;
@@ -529,7 +529,7 @@ export default function Header({ user }) {
         .profile-link:hover,
         .profile-link[aria-current="page"] {
           border-color: rgba(223, 197, 143, .72);
-          background: rgba(197, 163, 106, .18);
+          background: rgba(63,111,214, .18);
           color: #fff;
         }
 
@@ -543,7 +543,7 @@ export default function Header({ user }) {
           overflow: hidden;
           border: 1px solid rgba(92, 150, 231, .52);
           border-radius: 50%;
-          background: rgba(197, 163, 106, .12);
+          background: rgba(63,111,214, .12);
           color: #a9caff;
           cursor: pointer;
           font-size: 19px;
@@ -551,8 +551,8 @@ export default function Header({ user }) {
         }
 
         .profile-avatar-button:hover {
-          border-color: #dfc58f;
-          box-shadow: 0 0 0 3px rgba(197, 163, 106, .13), 0 0 20px rgba(197, 163, 106, .16);
+          border-color: ##5b9bff;
+          box-shadow: 0 0 0 3px rgba(63,111,214, .13), 0 0 20px rgba(63,111,214, .16);
           transform: translateY(-1px);
         }
 
@@ -579,8 +579,8 @@ export default function Header({ user }) {
         }
 
         .header-login:hover {
-          background: linear-gradient(135deg, #dfc58f, #b18a4e);
-          box-shadow: 0 7px 22px rgba(197, 163, 106, .22);
+          background: linear-gradient(135deg, ##5b9bff, ##1f4a94);
+          box-shadow: 0 7px 22px rgba(63,111,214, .22);
           transform: translateY(-1px);
         }
 
@@ -617,7 +617,7 @@ export default function Header({ user }) {
         }
 
         .mobile-menu-toggle:hover {
-          color: #dfc58f;
+          color: ##5b9bff;
         }
 
         .mobile-menu-toggle__icon {
