@@ -11,7 +11,7 @@ export default function PageLayout({ user, children }) {
         <span className="lspd-atmosphere__grid" />
         <span className="lspd-atmosphere__glow lspd-atmosphere__glow--gold" />
         <span className="lspd-atmosphere__glow lspd-atmosphere__glow--red" />
-        <span className=.lspd-atmosphere__seal">LSPD</span>
+        <span className="lspd-atmosphere__seal">LSPD</span>
       </div>
       <Header user={user} />
       <main className="site-page-content">{children}</main>
