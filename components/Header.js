@@ -332,7 +332,7 @@ export default function Header({ user }) {
 
         .brand__logo {
           display: block;
-          width: min(260px, 100%);
+          width: min(300px, 100%);
           height: auto;
         }
 
@@ -762,7 +762,7 @@ export default function Header({ user }) {
           }
 
           .brand__logo {
-            width: 142px;
+            width: 165px;
           }
 
           .brand__mark {
