@@ -179,7 +179,44 @@ export default function HrAuditItemPage() {
   const itemTitle = item ? getAuditItemTitle(item) : '';
   const isPending = item?.status === 'pending';
 
-  const visibleFields = item ? getVisibleAuditFields(item) : [];
+  // Единый список данных заявки: базовые поля + реально задействованные поля формы.
+  // Дубли (отдел, диапазон рангов) показываем один раз.
+  const mergedFields = item
+    ? (() => {
+      const rows = [];
+      const taken = new Set();
+      const push = (key, title, content) => {
+        if (taken.has(key)) return;
+        taken.add(key);
+        rows.push({ key, title, content });
+      };
+
+      push('__type', 'ТИП ЗАЯВКИ', itemTitle);
+      if (item.submittedAt) {
+        push('__submitted', 'ОТПРАВЛЕНО', formatAuditDate(item.submittedAt));
+      }
+
+      for (const { key, value: fieldValue } of getVisibleAuditFields(item)) {
+        push(key, FIELD_LABELS[key] || key, renderFieldContent(key, fieldValue));
+      }
+
+      // Отделы, которых нет в схеме формы, но они заполнены.
+      if (item.data?.department && !taken.has('department')) {
+        push('department', 'ОТДЕЛ', displayFieldValue('department', item.data.department, getDepartment));
+      }
+      if (item.data?.currentDepartment && !taken.has('currentDepartment')) {
+        push('currentDepartment', 'ТЕКУЩИЙ ОТДЕЛ', displayFieldValue('currentDepartment', item.data.currentDepartment, getDepartment));
+      }
+      if (item.data?.targetDepartment && !taken.has('targetDepartment')) {
+        push('targetDepartment', 'НОВЫЙ ОТДЕЛ', displayFieldValue('targetDepartment', item.data.targetDepartment, getDepartment));
+      }
+      if (item.data?.rankRange && !taken.has('rankRange')) {
+        push('rankRange', 'ДИАПАЗОН РАНГОВ', displayFieldValue('rankRange', item.data.rankRange, getDepartment));
+      }
+
+      return rows;
+    })()
+    : [];
 
   return (
     <PageLayout user={user}>
@@ -254,29 +291,16 @@ export default function HrAuditItemPage() {
               <div className="audit-item-section">
                 <h3 className="audit-item-section__title">Данные заявки</h3>
                 <p className="audit-item-section__lead">{summary?.text}</p>
-                <div style={fieldGridStyle}>
-                  <FieldBlock title="ТИП ЗАЯВКИ">{itemTitle}</FieldBlock>
-                  {item.type === 'highrank' && <FieldBlock title="ДИАПАЗОН РАНГОВ">{displayFieldValue('rankRange', item.data?.rankRange, getDepartment)}</FieldBlock>}
-                  {item.type === 'promotion' && <FieldBlock title="ДИАПАЗОН РАНГОВ">{displayFieldValue('rankRange', item.data?.rankRange, getDepartment)}</FieldBlock>}
-                  {item.data?.department && <FieldBlock title="ОТДЕЛ">{displayFieldValue('department', item.data.department, getDepartment)}</FieldBlock>}
-                  {item.data?.currentDepartment && <FieldBlock title="ТЕКУЩИЙ ОТДЕЛ">{displayFieldValue('currentDepartment', item.data.currentDepartment, getDepartment)}</FieldBlock>}
-                  {item.data?.targetDepartment && <FieldBlock title="НОВЫЙ ОТДЕЛ">{displayFieldValue('targetDepartment', item.data.targetDepartment, getDepartment)}</FieldBlock>}
-                  <FieldBlock title="ОТПРАВЛЕНО">{formatAuditDate(item.submittedAt)}</FieldBlock>
-                </div>
-              </div>
-
-              {visibleFields.length > 0 && (
-                <div className="audit-item-section">
-                  <h3 className="audit-item-section__title">Поля формы</h3>
+                {mergedFields.length > 0 && (
                   <div style={fieldGridStyle}>
-                    {visibleFields.map(({ key, value: fieldValue }) => (
-                      <FieldBlock key={key} title={FIELD_LABELS[key] || key}>
-                        {renderFieldContent(key, fieldValue)}
+                    {mergedFields.map(({ key, title, content }) => (
+                      <FieldBlock key={key} title={title}>
+                        {content}
                       </FieldBlock>
                     ))}
                   </div>
-                </div>
-              )}
+                )}
+              </div>
             </section>
 
             {/* Правая колонка — решение и действия */}
