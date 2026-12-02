@@ -1,4 +1,5 @@
 import { verifySessionToken } from '../../../lib/discord';
+import { AUDIT_FORM_SCHEMAS } from '../../../lib/hr-audit-shared';
 import { hasHrAuditAccess } from '../../../lib/hr-audit-access';
 import { kv } from '../../../lib/redis.js';
 import { getDepartment, getReportWebhook, getTransferWebhook } from '../../../lib/departments';
@@ -753,7 +754,21 @@ async function sendDecision(item, reviewer, decision, reason) {
         dbExamples: 'Примеры DB', dbServers: 'Серверы DB', dbKnowledge: 'Знания DB', dbLawKnowledge: 'Знание законов DB',
         swatShooting: 'Стрельба SWAT', swatRollback: 'Откат SWAT'
       };
-      const submittedFields = Object.entries(reportData).map(([key, rawValue]) => {
+      // Показываем только поля, которые реально задействованы в заявке этого типа
+      // (схемы форм — единый источник правды вместе с сайтом), плюс условные панели DB/SWAT.
+      const schema = AUDIT_FORM_SCHEMAS[item.type];
+      const submittedEntries = schema
+        ? schema.fields
+            .filter(key => {
+              const value = reportData[key];
+              if (value === null || value === undefined || String(value).trim() === '') return false;
+              const condition = schema.conditional?.[key];
+              if (condition && !condition(reportData)) return false;
+              return true;
+            })
+            .map(key => [key, reportData[key]])
+        : Object.entries(reportData).filter(([key, rawValue]) => key !== 'fullName' && rawValue !== null && rawValue !== undefined && String(rawValue).trim() !== '');
+      const submittedFields = submittedEntries.map(([key, rawValue]) => {
         let value = rawValue;
         if (['department', 'currentDepartment', 'targetDepartment'].includes(key)) value = getDepartment(rawValue)?.name || rawValue;
         if (['isInstructor', 'wasWarned'].includes(key)) value = rawValue === 'yes' ? 'Да' : rawValue === 'no' ? 'Нет' : rawValue;
