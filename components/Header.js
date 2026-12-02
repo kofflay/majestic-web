@@ -321,6 +321,7 @@ export default function Header({ user }) {
         .brand {
           grid-column: 1;
           justify-self: start;
+          width: 100%;
           display: flex;
           align-items: center;
           gap: 12px;
@@ -332,7 +333,8 @@ export default function Header({ user }) {
 
         .brand__logo {
           display: block;
-          width: min(350px, 100%);
+          width: 100%;
+          max-width: 420px;
           height: auto;
         }
 
@@ -762,7 +764,8 @@ export default function Header({ user }) {
           }
 
           .brand__logo {
-            width: 190px;
+            width: 100%;
+            max-width: 220px;
           }
 
           .brand__mark {
