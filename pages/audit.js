@@ -253,23 +253,26 @@ export default function HrAuditPage() {
             </select>
           </label>
         </div>
-        {loading ? <div style={panel}>Загрузка реестра…</div> : items.length === 0 && error ? <div style={{ ...panel, textAlign: 'center', color: '#9ca3af' }}>Не удалось получить список заявок. Проверьте соединение и перезагрузите страницу.</div> : activeCategory !== 'all' && !connectedCategories.includes(activeCategory) ? <div className="hr-audit-empty"><div className="hr-audit-empty-icon">⌁</div><h3>Раздел готовится к подключению</h3><p>Навигация для этой категории уже создана. Интеграция формы и её обработка будут добавлены отдельно.</p><span>ПОКА НЕТ ПОДКЛЮЧЁННЫХ ЗАЯВЛЕНИЙ</span></div> : items.length === 0 ? <div style={{ ...panel, textAlign: 'center', color: '#9ca3af' }}>Заявок пока нет. Новые кадровые заявления появятся здесь.</div> : visibleItems.length === 0 ? <div style={{ ...panel, textAlign: 'center', color: '#9ca3af' }}>По заданным условиям заявки не найдены.</div> : sortedVisibleItems.map(item => {
-          const [statusText, statusColor] = status(item);
-          const statusMeta = auditStatusMeta(item);
-          return (
-            <Link key={item.id} href={`/audit/${encodeURIComponent(item.id)}`} className="hr-audit-card hr-audit-card--compact" id={`audit-item-${item.id}`}>
-              <span className="hr-audit-card-summary-main">
-                <strong>{TYPE_LABELS[item.type] || item.title || 'Заявка'} · №{item.number}</strong>
-                <span>{item.data?.fullName || item.submitter?.username || 'Заявитель не указан'}</span>
-              </span>
-              <span className="hr-audit-card-summary-meta">
-                <span>{item.submittedAt ? new Date(item.submittedAt).toLocaleDateString('ru-RU') : 'Дата не указана'}</span>
-                <span className="hr-audit-card-status" style={{ color: statusMeta.color, borderColor: statusMeta.color }}>{statusMeta.text}</span>
-                <span className="hr-audit-card-open">Открыть →</span>
-              </span>
-            </Link>
-          );
-        })}
+        : (
+          <div className="hr-audit-cards">
+            {sortedVisibleItems.map(item => {
+              const statusMeta = auditStatusMeta(item);
+              return (
+                <Link key={item.id} href={`/audit/${encodeURIComponent(item.id)}`} className="hr-audit-card hr-audit-card--compact" id={`audit-item-${item.id}`}>
+                  <span className="hr-audit-card-summary-main">
+                    <strong>{TYPE_LABELS[item.type] || item.title || 'Заявка'} · №{item.number}</strong>
+                    <span>{item.data?.fullName || item.submitter?.username || 'Заявитель не указан'}</span>
+                  </span>
+                  <span className="hr-audit-card-summary-meta">
+                    <span>{item.submittedAt ? new Date(item.submittedAt).toLocaleDateString('ru-RU') : 'Дата не указана'}</span>
+                    <span className="hr-audit-card-status" style={{ color: statusMeta.color, borderColor: statusMeta.color }}>{statusMeta.text}</span>
+                    <span className="hr-audit-card-open">Открыть →</span>
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        )}
           </div>
           <aside className="hr-audit-filters" aria-label="Фильтры заявлений">
             <div className="hr-audit-filters-head"><span>ФИЛЬТРЫ</span>{activeFilterCount > 0 && <b>{activeFilterCount}</b>}</div>
