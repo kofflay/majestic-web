@@ -345,7 +345,7 @@ export default function Header({ user }) {
           border: 1px solid rgba(63,111,214, .58);
           border-radius: 12px;
           background: radial-gradient(circle at 30% 20%, rgba(63,111,214, .2), rgba(18, 17, 15, .94) 72%);
-          color: ##5b9bff;
+          color: #5b9bff;
           font-size: 19px;
           box-shadow: 0 0 28px rgba(63,111,214, .13);
         }
@@ -393,7 +393,7 @@ export default function Header({ user }) {
           justify-content: center;
           min-height: 84px;
           padding: 0 1px;
-          color: #8795aa;
+          color: #ffffff;
           font-size: 13px;
           font-weight: 500;
           line-height: 1.25;
@@ -408,7 +408,7 @@ export default function Header({ user }) {
           left: 0;
           height: 2px;
           border-radius: 2px;
-          background: ##2f6fd6;
+          background: #2f6fd6;
           box-shadow: 0 0 12px rgba(63,111,214, .28);
           content: '';
           transform: scaleX(0);
@@ -417,11 +417,11 @@ export default function Header({ user }) {
         }
 
         .site-nav button:hover {
-          color: #f4f7fc;
+          color: #ffffff;
         }
 
         .site-nav button.is-active {
-          color: #f4f7fc;
+          color: #ffffff;
           font-weight: 600;
         }
 
@@ -456,16 +456,16 @@ export default function Header({ user }) {
 
         .site-header__actions .admin-nav-btn {
           margin-left: 4px;
-          border-color: rgba(207, 157, 83, .38);
-          background: rgba(177, 119, 43, .10);
-          color: #e6c18b;
+          border-color: rgba(91,155,255,.38);
+          background: rgba(63,111,214,.10);
+          color: #9ec5ff;
         }
 
         .site-header__actions .admin-nav-btn:hover,
         .site-header__actions .admin-nav-btn.is-active {
-          border-color: rgba(230, 181, 105, .76);
-          background: rgba(177, 119, 43, .20);
-          color: #ffe5bd;
+          border-color: rgba(126,180,255,.76);
+          background: rgba(63,111,214,.20);
+          color: #ffffff;
           transform: translateY(-1px);
         }
 
@@ -515,22 +515,25 @@ export default function Header({ user }) {
           align-items: center;
           justify-content: center;
           min-height: 36px;
-          padding: 0 14px;
-          border: 1px solid rgba(63,111,214, .38);
+          padding: 0 16px;
+          border: 1px solid rgba(126, 180, 255, .55);
           border-radius: 6px;
-          background: rgba(63,111,214, .10);
-          color: ##5b9bff;
+          background: linear-gradient(135deg, #367ce8, #2864c5);
+          color: #ffffff;
           font-size: 12px;
-          font-weight: 600;
+          font-weight: 700;
+          letter-spacing: .02em;
           text-decoration: none;
-          transition: background .18s ease, border-color .18s ease, color .18s ease;
+          box-shadow: 0 6px 18px rgba(47, 111, 214, .28);
+          transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
         }
 
         .profile-link:hover,
         .profile-link[aria-current="page"] {
-          border-color: rgba(223, 197, 143, .72);
-          background: rgba(63,111,214, .18);
-          color: #fff;
+          border-color: rgba(160, 200, 255, .95);
+          background: linear-gradient(135deg, #4b8ef0, #2864c5);
+          color: #ffffff;
+          transform: translateY(-1px);
         }
 
         .profile-avatar-button {
@@ -551,7 +554,7 @@ export default function Header({ user }) {
         }
 
         .profile-avatar-button:hover {
-          border-color: ##5b9bff;
+          border-color: #5b9bff;
           box-shadow: 0 0 0 3px rgba(63,111,214, .13), 0 0 20px rgba(63,111,214, .16);
           transform: translateY(-1px);
         }
@@ -579,7 +582,7 @@ export default function Header({ user }) {
         }
 
         .header-login:hover {
-          background: linear-gradient(135deg, ##5b9bff, ##1f4a94);
+          background: linear-gradient(135deg, #5b9bff, #1f4a94);
           box-shadow: 0 7px 22px rgba(63,111,214, .22);
           transform: translateY(-1px);
         }
@@ -617,7 +620,7 @@ export default function Header({ user }) {
         }
 
         .mobile-menu-toggle:hover {
-          color: ##5b9bff;
+          color: #5b9bff;
         }
 
         .mobile-menu-toggle__icon {

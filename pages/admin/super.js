@@ -105,7 +105,7 @@ export default function SuperAdminPage() {
         <h2 style={{ margin: '0 0 12px', fontSize: '18px', fontWeight: '700', fontFamily: "'Space Grotesk', sans-serif" }}>Ручные администраторы</h2>
         <div style={{ ...adminPanelStyle, marginBottom: '32px' }}>
           {admins.map(id => <div key={id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', padding: '14px 20px', borderBottom: '1px solid rgba(148,163,184,0.1)' }}>
-            <span style={{ fontFamily: 'monospace', color: '#FFD700' }}>{id}</span>
+            <span style={{ fontFamily: 'monospace', color: '#5b9bff' }}>{id}</span>
             <button type="button" onClick={() => removeAdmin(id)} style={{ ...adminDangerButtonStyle, minHeight: '36px', padding: '7px 12px' }}>ОТОЗВАТЬ</button>
           </div>)}
           {admins.length === 0 && <div style={{ padding: '24px', textAlign: 'center', color: '#9ca3af' }}>Ручных админов пока нет.</div>}

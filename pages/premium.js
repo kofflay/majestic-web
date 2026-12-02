@@ -74,10 +74,10 @@ export default function PremiumForm() {
   const btnStyle = (bg) => ({ flex:1, padding:'14px', background:bg, color:'white', border:'none', borderRadius:'10px', fontWeight:600, cursor:'pointer' });
 
   return (
-    <FormShell user={user} title="Премия" icon="🎯" accent="#FFD700">
+    <FormShell user={user} title="Премия" icon="🎯" accent="#5b9bff">
       {participants.length > 0 && (
         <div style={{ marginBottom:'20px', padding:'15px', background:'rgba(255,215,0,0.05)', borderRadius:'10px', border:'1px solid rgba(255,215,0,0.2)' }}>
-          <div style={{ fontSize:'13px', color:'#FFD700', marginBottom:'10px', fontWeight:600 }}>Участники ({participants.length}):</div>
+          <div style={{ fontSize:'13px', color:'#5b9bff', marginBottom:'10px', fontWeight:600 }}>Участники ({participants.length}):</div>
           {participants.map((p, i) => (
             <div key={i} style={{ fontSize:'13px', color:'#8b8ba7', marginBottom:'5px' }}>
               {i + 1}. {p.name} | {p.rank} | {p.static} | {p.weeks}
@@ -93,7 +93,7 @@ export default function PremiumForm() {
             <option value="">-- Выберите отдел --</option>
             {DEPARTMENTS.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
           </select>
-          <button className="form-action-primary" type="button" onClick={handleNext} style={{ width:'100%', padding:'14px', background:'linear-gradient(135deg, #FFD700, #FFEB3B)', color:'#0a0a1a', border:'none', borderRadius:'10px', fontSize:'15px', fontWeight:600, cursor:'pointer', marginTop:'20px' }}>Далее</button>
+          <button className="form-action-primary" type="button" onClick={handleNext} style={{ width:'100%', padding:'14px', background:'linear-gradient(135deg, #5b9bff, #7db3ff)', color:'#0a0a1a', border:'none', borderRadius:'10px', fontSize:'15px', fontWeight:600, cursor:'pointer', marginTop:'20px' }}>Далее</button>
         </div>
       )}
 
@@ -103,7 +103,7 @@ export default function PremiumForm() {
           <input type="text" value={currentParticipant.name} onChange={e => setCurrentParticipant({...currentParticipant, name:e.target.value})} placeholder="Daemon Winchester" style={s} />
           <div style={{ display:'flex', gap:'10px', marginTop:'20px' }}>
             <button type="button" onClick={handleBack} style={btnStyle('rgba(255,255,255,0.1)')}>Назад</button>
-            <button className="form-action-primary" type="button" onClick={handleNext} style={{ ...btnStyle('linear-gradient(135deg, #FFD700, #FFEB3B)'), color:'#0a0a1a' }}>Далее</button>
+            <button className="form-action-primary" type="button" onClick={handleNext} style={{ ...btnStyle('linear-gradient(135deg, #5b9bff, #7db3ff)'), color:'#0a0a1a' }}>Далее</button>
           </div>
         </div>
       )}
@@ -114,7 +114,7 @@ export default function PremiumForm() {
           <input type="text" value={currentParticipant.rank} onChange={e => setCurrentParticipant({...currentParticipant, rank:e.target.value})} placeholder="11" style={s} />
           <div style={{ display:'flex', gap:'10px', marginTop:'20px' }}>
             <button type="button" onClick={handleBack} style={btnStyle('rgba(255,255,255,0.1)')}>Назад</button>
-            <button className="form-action-primary" type="button" onClick={handleNext} style={{ ...btnStyle('linear-gradient(135deg, #FFD700, #FFEB3B)'), color:'#0a0a1a' }}>Далее</button>
+            <button className="form-action-primary" type="button" onClick={handleNext} style={{ ...btnStyle('linear-gradient(135deg, #5b9bff, #7db3ff)'), color:'#0a0a1a' }}>Далее</button>
           </div>
         </div>
       )}
@@ -125,7 +125,7 @@ export default function PremiumForm() {
           <input type="text" value={currentParticipant.static} onChange={e => setCurrentParticipant({...currentParticipant, static:e.target.value})} placeholder="85761" style={s} />
           <div style={{ display:'flex', gap:'10px', marginTop:'20px' }}>
             <button type="button" onClick={handleBack} style={btnStyle('rgba(255,255,255,0.1)')}>Назад</button>
-            <button className="form-action-primary" type="button" onClick={handleNext} style={{ ...btnStyle('linear-gradient(135deg, #FFD700, #FFEB3B)'), color:'#0a0a1a' }}>Далее</button>
+            <button className="form-action-primary" type="button" onClick={handleNext} style={{ ...btnStyle('linear-gradient(135deg, #5b9bff, #7db3ff)'), color:'#0a0a1a' }}>Далее</button>
           </div>
         </div>
       )}
@@ -136,7 +136,7 @@ export default function PremiumForm() {
           <input type="text" value={currentParticipant.weeks} onChange={e => setCurrentParticipant({...currentParticipant, weeks:e.target.value})} placeholder="1" style={s} />
           <div style={{ display:'flex', gap:'10px', marginTop:'20px' }}>
             <button type="button" onClick={handleBack} style={btnStyle('rgba(255,255,255,0.1)')}>Назад</button>
-            <button className="form-action-primary" type="button" onClick={handleNext} style={{ ...btnStyle('linear-gradient(135deg, #FFD700, #FFEB3B)'), color:'#0a0a1a' }}>Добавить</button>
+            <button className="form-action-primary" type="button" onClick={handleNext} style={{ ...btnStyle('linear-gradient(135deg, #5b9bff, #7db3ff)'), color:'#0a0a1a' }}>Добавить</button>
           </div>
         </div>
       )}
@@ -147,7 +147,7 @@ export default function PremiumForm() {
           <div style={{ fontSize:'16px', marginBottom:'30px' }}>Добавить ещё участника?</div>
           <div style={{ display:'flex', gap:'10px' }}>
             <button className="form-action-primary" type="button" onClick={addMore} style={btnStyle('linear-gradient(135deg, #4CAF50, #66BB6A)')}>Да</button>
-            <button className="form-action-primary" type="button" onClick={handleSubmit} disabled={submitting} style={{ ...btnStyle('linear-gradient(135deg, #FFD700, #FFEB3B)'), color:'#0a0a1a', opacity: submitting ? 0.5 : 1 }}>
+            <button className="form-action-primary" type="button" onClick={handleSubmit} disabled={submitting} style={{ ...btnStyle('linear-gradient(135deg, #5b9bff, #7db3ff)'), color:'#0a0a1a', opacity: submitting ? 0.5 : 1 }}>
               {submitting ? '⏳...' : 'Отправить'}
             </button>
           </div>

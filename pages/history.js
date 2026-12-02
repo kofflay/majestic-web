@@ -13,7 +13,7 @@ const TYPE_META = {
   hiring: { icon: '📝', color: '#4CAF50', label: 'Трудоустройство' },
   'weapon-request': { icon: '🔫', color: '#FF5722', label: 'Вооружение' },
   leave: { icon: '🏖️', color: '#00BCD4', label: 'Отпуск' },
-  premium: { icon: '🎯', color: '#FFD700', label: 'Премия' },
+  premium: { icon: '🎯', color: '#5b9bff', label: 'Премия' },
   complaint: { icon: '🚨', color: '#FF0000', label: 'Жалоба' }
 };
 

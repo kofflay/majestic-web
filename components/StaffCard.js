@@ -3,7 +3,7 @@ export default function StaffCard({ member, onDelete, isAdminView }) {
   const displayRank = rank => rank === 'Chief of Police' ? 'Director' : rank === 'Deputy Chief' ? 'Deputy Director' : rank;
   const getRankGradient = (rank) => {
     if (rank === 'Director' || rank === 'Director of FBI' || rank === 'Chief of Police') return 'linear-gradient(45deg, #1f4a94, #5b9bff)';
-    if (rank === 'Deputy Director' || rank === 'Deputy Chief') return 'linear-gradient(45deg, #776342, #2f6fd6)';
+    if (rank === 'Deputy Director' || rank === 'Deputy Chief') return 'linear-gradient(45deg, #1f4a94, #2f6fd6)';
     return 'linear-gradient(45deg, #9b8b6b, #f3e6c9)';
   };
 
@@ -69,7 +69,7 @@ export default function StaffCard({ member, onDelete, isAdminView }) {
 
         <div style={{ padding: '18px 16px' }}>
           <div style={{ color: '#9ca3af', fontSize: '10px', letterSpacing: '.1em', marginBottom: '8px' }}>CONTACT · DISCORD</div>
-          <div style={{ color: '#d8bd87', fontSize: '14px', fontWeight: 700, overflowWrap: 'anywhere' }}>{member.discord}</div>
+          <div style={{ color: '#9ec5ff', fontSize: '14px', fontWeight: 700, overflowWrap: 'anywhere' }}>{member.discord}</div>
         </div>
 
       </div>

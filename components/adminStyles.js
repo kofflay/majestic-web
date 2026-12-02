@@ -39,7 +39,7 @@ export const adminPrimaryButtonStyle = {
   minHeight: '44px',
   padding: '10px 18px',
   background: 'rgba(63,111,214, .14)',
-  color: '##5b9bff',
+  color: '#5b9bff',
   border: '1px solid rgba(63,111,214, .38)',
   borderRadius: '4px',
   cursor: 'pointer',
