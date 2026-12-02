@@ -1561,8 +1561,8 @@ select option { background: #0b0f16 !important; color: var(--text) !important; }
 .hr-audit-sort-control select{min-height:38px;padding:8px 30px 8px 11px;border:1px solid rgba(91,155,255,.32);border-radius:5px;background:#0b121c;color:#e4edf8;font:13.5px Arial,sans-serif;cursor:pointer}
 .hr-audit-history-timeline{display:grid;gap:0;padding:2px 0}
 .hr-audit-history-entry{position:relative;display:block;min-width:0;padding:0 0 15px 21px!important;color:#b6c1d1!important;font-size:14.5px!important;line-height:1.6}
-.hr-audit-history-entry:not(:last-child)::before{position:absolute;content:'';left:5px;top:10px;bottom:-2px;width:1px;background:rgba(71,215,176,.22)}
-.hr-audit-history-entry::after{position:absolute;content:'';left:1px;top:5px;width:9px;height:9px;border:2px solid #48c9a8;border-radius:50%;background:#101a25;box-shadow:0 0 0 3px rgba(71,215,176,.07)}
+.hr-audit-history-entry:not(:last-child)::before{position:absolute;content:'';left:5px;top:10px;bottom:-2px;width:1px;background:rgba(63,111,214,.3)}
+.hr-audit-history-entry::after{position:absolute;content:'';left:1px;top:5px;width:9px;height:9px;border:2px solid #5b9bff;border-radius:50%;background:#101a25;box-shadow:0 0 0 3px rgba(71,215,176,.07)}
 .hr-audit-history-entry strong{color:#eaf0f8;font-size:14.5px}
 @media(max-width:600px){.hr-audit-list-toolbar{align-items:flex-start;flex-direction:column;gap:9px}.hr-audit-sort-control{width:100%;justify-content:space-between}.hr-audit-sort-control select{flex:1;max-width:220px}}
 
