@@ -51,7 +51,7 @@ export default function Home() {
         <main>
           <section className="reference-hero">
             <div className="reference-hero__inner">
-              <div className="reference-kicker"><span>MAJESTIC ROLE PLAY -</span> <strong>MEMPHIS</strong></div>
+              <div className="reference-kicker"><span>NOVA ROLE PLAY -</span> <strong>HORIZON</strong></div>
               <h1>Los-Santos<br />Police Department</h1>
               <p>Департамент полиции Лос-Сантоса штата San Andreas. Защита граждан,<br className="reference-desktop-break" /> борьба с преступностью и поддержание правопорядка.</p>
               {error && <div className="landing-error" role="alert">{error}</div>}
@@ -68,7 +68,7 @@ export default function Home() {
                     <span className="suspect-family-popover__body">
                       <strong className="suspect-family-popover__title">Suspect FamQ</strong>
                       <span className="suspect-family-popover__description">Одна из сильнейших государственных семей на текущий момент.</span>
-                      <span className="suspect-family-popover__description">Создатели семьи — Lance и Etnaise. Глава семьи Nyash в настоящее время занимает руководящую должность в LSPD на 19 сервере Memphis.</span>
+                      <span className="suspect-family-popover__description">Создатели семьи — Lance и Etnaise. Глава семьи Nyash в настоящее время занимает руководящую должность в LSPD на сервере Horizon.</span>
                       <span className="suspect-family-popover__founded">Основана 13.03.2026</span>
                       <a className="suspect-family-popover__link" href="https://discord.gg/V4khxBQqxy" target="_blank" rel="noopener noreferrer">Discord-сервер семьи</a>
                     </span>

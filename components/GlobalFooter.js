@@ -5,7 +5,7 @@ export default function GlobalFooter() {
         created by <a href="https://discord.com/users/200102286473691139" target="_blank" rel="noopener noreferrer">kofflay</a> © 2026
       </span>
       <span className="global-site-footer__right">
-        Majestic RP Memphis • Los-Santos Police Department
+        Nova RP Horizon • Los-Santos Police Department
       </span>
     </footer>
   );
