@@ -141,7 +141,7 @@ export default function Header({ user }) {
           >
             <img
               className="brand__logo"
-              src="/logo.svg"
+              src="/lspd-logo.svg"
               alt="Los-Santos Police Department"
             />
           </button>
@@ -332,7 +332,7 @@ export default function Header({ user }) {
 
         .brand__logo {
           display: block;
-          width: min(320px, 100%);
+          width: min(260px, 100%);
           height: auto;
         }
 
@@ -759,6 +759,10 @@ export default function Header({ user }) {
 
           .brand__text {
             display: none;
+          }
+
+          .brand__logo {
+            width: 142px;
           }
 
           .brand__mark {
