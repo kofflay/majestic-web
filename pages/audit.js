@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import PageLayout from '../components/PageLayout';
 import AdminSectionHeader from '../components/AdminSectionHeader';
 import { verifySessionToken } from '../lib/discord';
 import { hasHrAuditAccess } from '../lib/hr-audit-access';
 import { DEPARTMENTS, getDepartment } from '../lib/departments';
+import { auditStatusMeta, isValidAuditItemId } from '../lib/hr-audit-shared';
 
 const panel = {
   background: 'rgba(20,21,23,.88)',
@@ -100,56 +102,12 @@ const STATUS_LABELS = {
   rejected: 'Отклонены'
 };
 
-function displayFieldValue(key, value) {
-  if (value === null || value === undefined || value === '') return '—';
-  if (['isInstructor', 'wasWarned'].includes(key)) return value === 'yes' ? 'Да' : value === 'no' ? 'Нет' : String(value);
-  if (['department', 'currentDepartment', 'targetDepartment'].includes(key)) {
-    const department = getDepartment(value);
-    return department ? department.name : String(value);
-  }
-  return String(value);
-}
-
-function renderFieldContent(key, value) {
-  if (!value) return displayFieldValue(key, value);
-  const parts = String(value).split(/(https?:\/\/[^\s,]+)/gi);
-  return parts.map((part, index) => /^https?:\/\//i.test(part)
-    ? <a key={index} href={part} target="_blank" rel="noopener noreferrer" style={{ color: '#81c784', textDecoration: 'underline', overflowWrap: 'anywhere' }}>{part}</a>
-    : part);
-}
-function getActionSummary(item) {
-  const data = item.data || {};
-  const departmentName = value => getDepartment(value)?.name || value || 'не указан';
-  const summaries = {
-    report: { title: 'Отчёт о повышении', text: 'Проверяется выполненная работа и соответствие перехода на следующий ранг. При одобрении автоматически создаётся отдельный запрос на повышение.' },
-    highrank: { title: 'Отчёт High-Rank', text: 'Проверяется отчёт руководящего состава. При одобрении автоматически создаётся отдельный запрос на повышение.' },
-    promotion: { title: 'Запрос на повышение', text: 'Проверяется запрос на повышение. Одобрение фиксируется в кадровом аудите; новый запрос автоматически не создаётся.' },
-    transfer: { title: 'Перевод между отделами', text: 'Проверяется перевод сотрудника из текущего отдела в выбранный. Одобрение фиксирует решение кадрового аудита и не создаёт запрос на повышение.' },
-    'transfer-to-lspd': { title: 'Перевод в LSPD', text: 'Проверяются подтверждение одобрения перевода и доказательство текущего ранга. Одобрение фиксирует кадровое решение без создания запроса на повышение.' },
-    hiring: { title: 'Трудоустройство в LSPD', text: 'Проверяются анкетные данные, опыт, знание законов и приложенные документы. Одобрение фиксирует решение о трудоустройстве.' },
-    resignation: { title: 'Увольнение', text: 'Проверяется заявление сотрудника и приложенный скриншот планшета. Одобрение фиксирует решение об увольнении.' },
-    reinstatement: { title: 'Восстановление в LSPD', text: 'Проверяются ранг на момент увольнения, подтверждение ранга и сведения о взысканиях. Одобрение фиксирует решение о восстановлении.' }
-  };
-  const summary = summaries[item.type] || { title: item.title || 'Кадровая заявка', text: 'Проверьте данные и подтверждения, затем зафиксируйте решение кадрового аудита.' };
-  const details = item.type === 'transfer'
-    ? `Перевод: ${departmentName(data.currentDepartment)} → ${departmentName(data.targetDepartment)}`
-    : item.type === 'report'
-      ? `Отдел: ${departmentName(data.department)} · Ранг: ${data.currentRank || '—'} → ${data.targetRank || '—'}`
-      : item.type === 'reinstatement'
-        ? `Ранг на момент увольнения: ${data.rankAtDismissal || '—'} · Взыскание: ${data.wasWarned === 'yes' ? 'Да' : data.wasWarned === 'no' ? 'Нет' : 'Не указано'}`
-        : item.type === 'highrank'
-          ? `Диапазон повышения: ${data.rankRange || '—'}`
-          : '';
-  return { ...summary, details };
-}
 
 export default function HrAuditPage() {
   const router = useRouter();
   const [user, setUser] = useState(null);
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [reasons, setReasons] = useState({});
-  const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
@@ -161,6 +119,15 @@ export default function HrAuditPage() {
   const [expandedItems, setExpandedItems] = useState(() => new Set());
   const [sortOrder, setSortOrder] = useState('newest');
 
+
+  // РџРѕРґРґРµСЂР¶РєР° СЃС‚Р°СЂС‹С… СЃСЃС‹Р»РѕРє РІРёРґР° /audit?id=63 вЂ” РѕС‚РєСЂС‹РІР°РµРј РѕС‚РґРµР»СЊРЅСѓСЋ СЃС‚СЂР°РЅРёС†Сѓ Р·Р°СЏРІРєРё.
+  useEffect(() => {
+    if (!router.isReady) return;
+    const legacyId = router.query?.id;
+    if (!legacyId) return;
+    if (!isValidAuditItemId(String(legacyId))) return;
+    router.replace({ pathname: '/audit/[id]', query: { id: String(legacyId) } }, undefined, { shallow: true });
+  }, [router.isReady, router.query?.id]);
   const load = async () => {
     setError('');
     try {
@@ -177,83 +144,7 @@ export default function HrAuditPage() {
     load();
   }, []);
 
-  useEffect(() => {
-    if (!router.isReady || loading || !router.query.id) return;
-    const requestedId = String(router.query.id);
-    if (!/^[1-9][0-9]{0,11}$/.test(requestedId)) return;
-    const target = document.getElementById(`audit-item-${requestedId}`);
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }, [router.isReady, router.query.id, loading, items]);
 
-  const decide = async (item, decision) => {
-    const reason = reasons[item.id] || '';
-    if (decision === 'rejected' && !reason.trim()) {
-      setError('Для отказа обязательно укажи причину.');
-      return;
-    }
-    if (!window.confirm(decision === 'accepted' ? `Одобрить заявку №${item.number}?` : `Отклонить заявку №${item.number}?`)) return;
-    setBusy(item.id); setError('');
-    try {
-      const response = await fetch('/api/admin/hr-audit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: item.id, decision, reason })
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Не удалось сохранить решение');
-      setItems(prev => prev.map(entry => entry.id === item.id ? data.item : entry));
-      if (data.warning) setError(data.warning);
-      else if (data.notificationPending) setError('Решение сохранено, но Discord не подтвердил уведомление. Понадобится повторная отправка.');
-    } catch (e) { setError(e.message); }
-    finally { setBusy(''); }
-  };
-
-  const retryDelivery = async item => {
-    setBusy(item.id); setError('');
-    try {
-      const response = await fetch('/api/admin/hr-audit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: item.id, action: 'retry-delivery' })
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Не удалось повторить отправку');
-      setItems(prev => prev.map(entry => entry.id === item.id ? data.item : entry));
-      if (data.warning) setError(data.warning);
-    } catch (e) { setError(e.message); }
-    finally { setBusy(''); }
-  };
-
-  const retryPersonnelAudit = async item => {
-    setBusy(item.id); setError('');
-    try {
-      const response = await fetch('/api/admin/hr-audit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: item.id, action: 'retry-personnel-audit' })
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Не удалось повторить публикацию кадровой карточки');
-      setItems(prev => prev.map(entry => entry.id === item.id ? data.item : entry));
-    } catch (e) { setError(e.message); }
-    finally { setBusy(''); }
-  };
-
-  const retryNotification = async item => {
-    setBusy(item.id); setError('');
-    try {
-      const response = await fetch('/api/admin/hr-audit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: item.id, action: 'retry-notification' })
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Не удалось повторить уведомление');
-      setItems(prev => prev.map(entry => entry.id === item.id ? data.item : entry));
-      if (data.warning) setError(data.warning);
-    } catch (e) { setError(e.message); }
-    finally { setBusy(''); }
-  };
 
   const status = item => item.status === 'pending' ? ['ОЖИДАЕТ', '#5b9bff'] : item.status === 'accepted' ? ['ОДОБРЕНО', '#81c784'] : ['ОТКЛОНЕНО', '#ff7b88'];
   const counts = items.reduce((acc, item) => ({ ...acc, [item.status]: (acc[item.status] || 0) + 1 }), {});
@@ -361,84 +252,20 @@ export default function HrAuditPage() {
           </label>
         </div>
         {loading ? <div style={panel}>Загрузка реестра…</div> : items.length === 0 && error ? <div style={{ ...panel, textAlign: 'center', color: '#9ca3af' }}>Не удалось получить список заявок. Проверьте соединение и перезагрузите страницу.</div> : activeCategory !== 'all' && !connectedCategories.includes(activeCategory) ? <div className="hr-audit-empty"><div className="hr-audit-empty-icon">⌁</div><h3>Раздел готовится к подключению</h3><p>Навигация для этой категории уже создана. Интеграция формы и её обработка будут добавлены отдельно.</p><span>ПОКА НЕТ ПОДКЛЮЧЁННЫХ ЗАЯВЛЕНИЙ</span></div> : items.length === 0 ? <div style={{ ...panel, textAlign: 'center', color: '#9ca3af' }}>Заявок пока нет. Новые кадровые заявления появятся здесь.</div> : visibleItems.length === 0 ? <div style={{ ...panel, textAlign: 'center', color: '#9ca3af' }}>По заданным условиям заявки не найдены.</div> : sortedVisibleItems.map(item => {
-          const [statusText, statusColor] = status(item);
-          return <section id={`audit-item-${item.id}`} key={item.id} className="hr-audit-card" style={panel}>
-            <button type="button" className="hr-audit-card-summary" aria-expanded={expandedItems.has(item.id)} aria-controls={`audit-details-${item.id}`} onClick={() => setExpandedItems(prev => { const next = new Set(prev); next.has(item.id) ? next.delete(item.id) : next.add(item.id); return next; })}>
-              <span className="hr-audit-card-summary-main"><strong>{TYPE_LABELS[item.type] || item.title || 'Заявка'} · №{item.number}</strong><span>{item.data?.fullName || item.submitter?.username || 'Заявитель не указан'}</span></span>
-              <span className="hr-audit-card-summary-meta"><span>{item.submittedAt ? new Date(item.submittedAt).toLocaleDateString('ru-RU') : 'Дата не указана'}</span><span className="hr-audit-card-status" style={{ color: statusColor, borderColor: statusColor }}>{statusText}</span><span className={`hr-audit-card-chevron${expandedItems.has(item.id) ? ' is-open' : ''}`}>⌄</span></span>
-            </button>
-            {expandedItems.has(item.id) && <div className="hr-audit-card-details" id={`audit-details-${item.id}`}>
-
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 18 }}>
-              <h2 style={{ margin: 0, fontSize: 20, color: '#fff' }}>{TYPE_LABELS[item.type] || item.title || 'Заявка'} · №{item.number}</h2>
-              <span style={{ color: statusColor, border: `1px solid ${statusColor}`, borderRadius: 4, padding: '5px 9px', fontSize: 11, fontWeight: 700 }}>{statusText}</span>
-            </div>
-            <div style={{ border: '1px solid rgba(63,111,214,.24)', borderRadius: 6, padding: 14, marginBottom: 18, background: 'rgba(63,111,214,.055)' }}>
-              <div style={{ ...label, color: '#9ec5ff' }}>ЧТО ИМЕННО РАССМАТРИВАЕТСЯ</div>
-              <div style={{ ...value, fontWeight: 700, marginBottom: 5 }}>{getActionSummary(item).title}</div>
-              <div style={{ ...value, color: '#cbd5e1', fontSize: 13 }}>{getActionSummary(item).text}</div>
-              {getActionSummary(item).details && <div style={{ ...value, color: '#e5d4b3', fontSize: 13, marginTop: 8 }}>{getActionSummary(item).details}</div>}
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 14, marginBottom: 18 }}>
-              <div><div style={label}>ЗАЯВИТЕЛЬ</div><div style={value}>{item.data?.fullName || item.submitter?.username || 'Не указано'}</div><div style={{ ...value, color: '#9ca3af', fontSize: 12 }}>Discord: {item.submitter?.id || '—'}</div></div>
-              {item.type === 'highrank' ? <>
-                <div><div style={label}>ТИП ЗАЯВКИ</div><div style={value}>Повышение хай-состава</div></div>
-                <div><div style={label}>ДИАПАЗОН РАНГОВ</div><div style={value}>{displayFieldValue('rankRange', item.data?.rankRange)}</div></div>
-              </> : item.type === 'promotion' ? <>
-                <div><div style={label}>ТИП ЗАЯВКИ</div><div style={value}>Автоматический запрос после одобрения отчёта хайранга</div></div>
-                <div><div style={label}>ДИАПАЗОН РАНГОВ</div><div style={value}>{displayFieldValue('rankRange', item.data?.rankRange)}</div></div>
-              </> : <>
-                <div><div style={label}>ТИП ЗАЯВКИ</div><div style={value}>{TYPE_LABELS[item.type] || item.title || 'Кадровый процесс'}</div></div>
-                {item.data?.department && <div><div style={label}>ОТДЕЛ</div><div style={value}>{displayFieldValue('department', item.data.department)}</div></div>}
-              </>}
-              <div><div style={label}>ОТПРАВЛЕНО</div><div style={value}>{item.submittedAt ? new Date(item.submittedAt).toLocaleString('ru-RU') : '—'}</div></div>
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 14 }}>
-              {Object.entries(item.data || {}).filter(([key]) => item.type === 'highrank'
-                ? !['fullName', 'rankRange'].includes(key)
-                 : item.type === 'promotion' ? !['fullName', 'rankRange'].includes(key) : !['fullName'].includes(key)).map(([key, val]) => <div key={key}><div style={label}>{FIELD_LABELS[key] || key}</div><div style={value}>{renderFieldContent(key, val)}</div></div>)}
-            </div>
-            {item.status === 'pending' ? <div style={{ marginTop: 22, borderTop: '1px solid rgba(63,111,214,.16)', paddingTop: 18 }}>
-              <label style={{ ...label, display: 'block' }}>ПРИЧИНА ОТКАЗА (ОБЯЗАТЕЛЬНО ПРИ ОТКЛОНЕНИИ)</label>
-              <textarea value={reasons[item.id] || ''} onChange={e => setReasons(prev => ({ ...prev, [item.id]: e.target.value }))} maxLength={1000} rows={3} placeholder="Укажи причину, если отклоняешь заявку…" style={{ width: '100%', boxSizing: 'border-box', margin: '8px 0 14px', padding: 12, resize: 'vertical', background: '#151515', border: '1px solid rgba(63,111,214,.3)', borderRadius: 4, color: '#fff', font: '14px inherit' }} />
-              {item.deliveryPending && <div style={{ marginBottom: 12, color: '#5b9bff' }}>{item.deliveryUnconfirmed ? 'Ответ Discord не подтверждён. Сначала вручную проверь канал, чтобы исключить дубликат.' : 'Доставка в Discord не подтверждена. Можно повторить отправку.'}</div>}
-              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                {item.deliveryPending && !item.deliveryUnconfirmed && <button disabled={busy === item.id} onClick={() => retryDelivery(item)} style={{ ...button('green'), opacity: busy === item.id ? .5 : 1 }}>ПОВТОРИТЬ ОТПРАВКУ</button>}
-                <button disabled={busy === item.id || item.deliveryPending} onClick={() => decide(item, 'accepted')} style={{ ...button('green'), opacity: busy === item.id ? .5 : 1 }}>ОДОБРИТЬ</button>
-                <button disabled={busy === item.id || item.deliveryPending} onClick={() => decide(item, 'rejected')} style={{ ...button('red'), opacity: busy === item.id ? .5 : 1 }}>ОТКЛОНИТЬ</button>
-              </div>
-            </div> : <div style={{ marginTop: 18, paddingTop: 14, borderTop: '1px solid rgba(63,111,214,.16)' }}>
-              <div style={label}>РЕШЕНИЕ</div><div style={value}>{item.reviewer?.username} · {item.reviewer?.id} · {item.resolvedAt ? new Date(item.resolvedAt).toLocaleString('ru-RU') : ''}</div>
-              {item.reason && <><div style={{ ...label, marginTop: 12 }}>ПРИЧИНА</div><div style={value}>{item.reason}</div></>}
-              {item.promotionRequest?.id && <div style={{ marginTop: 12 }}>
-                <div style={label}>СВЯЗАННЫЙ ЗАПРОС НА ПОВЫШЕНИЕ</div>
-                <a href={`/audit?id=${encodeURIComponent(item.promotionRequest.id)}`} style={{ color: '#9ec5ff', textDecoration: 'underline', fontSize: 13 }}>
-                  Открыть автоматически созданный запрос №{item.promotionRequest.number || item.promotionRequest.id}
-                </a>
-              </div>}
-              {item.status === 'accepted' && item.auditDeliveryState === 'failed' && !item.auditMessageId && !item.auditDeliveryUnconfirmed && <div style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                <span style={{ color: '#5b9bff' }}>Решение сохранено, но Discord отклонил кадровую карточку. Можно безопасно повторить публикацию.</span>
-                <button disabled={busy === item.id} onClick={() => retryPersonnelAudit(item)} style={{ ...button('green'), opacity: busy === item.id ? .5 : 1 }}>ПОВТОРИТЬ ПУБЛИКАЦИЮ В КАДРОВЫЙ АУДИТ</button>
-              </div>}
-              {item.notificationPending && <div style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                <span style={{ color: '#5b9bff' }}>{item.auditDeliveryUnconfirmed ? 'Кадровый канал мог принять сообщение, но подтверждение не получено. Проверьте канал вручную; повтор заблокирован во избежание дубликата.' : 'Уведомление кадрового аудита ожидает отправки или подтверждения.'}</span>
-                {!item.auditDeliveryUnconfirmed && <button disabled={busy === item.id} onClick={() => retryNotification(item)} style={{ ...button('green'), opacity: busy === item.id ? .5 : 1 }}>ПОВТОРИТЬ УВЕДОМЛЕНИЕ</button>}
-              </div>}
-            </div>}
-            {Array.isArray(item.history) && item.history.length > 0 && <div style={{ marginTop: 18, paddingTop: 14, borderTop: '1px solid rgba(63,111,214,.16)' }}>
-              <div style={{ ...label, marginBottom: 10 }}>ИСТОРИЯ ДЕЙСТВИЙ</div>
-              <div className="hr-audit-history-timeline">
-                {item.history.slice().reverse().map((entry, index) => <div className="hr-audit-history-entry" key={`${item.id}-history-${index}`} style={{ ...value, fontSize: 12, color: '#aeb8c7' }}>
-                  <strong style={{ color: '#e5e7eb' }}>{entry.action === 'submitted' ? 'Заявка создана' : entry.action === 'accepted' ? 'Заявка одобрена' : entry.action === 'rejected' ? 'Заявка отклонена' : entry.action === 'delivered' ? 'Доставлено в Discord' : entry.action === 'delivery_attempted' ? 'Начата доставка в Discord' : entry.action === 'delivery_retry_attempted' ? 'Повтор доставки начат' : entry.action === 'delivery_retry_unconfirmed' ? 'Ответ Discord не подтверждён' : entry.action === 'delivery_pending' ? 'Ожидает подтверждения доставки' : entry.action === 'delivery_unconfirmed' ? 'Доставка не подтверждена; повтор заблокирован' : entry.action === 'notification_attempted' ? 'Начата отправка уведомления' : entry.action === 'notification_retry_attempted' ? 'Повтор уведомления начат' : entry.action === 'notification_sent' ? 'Уведомление отправлено' : entry.action === 'notification_pending' ? 'Уведомление ожидает отправки' : entry.action === 'notification_retry_failed' ? 'Повтор уведомления не удался' : entry.action === 'personnel_audit_delivery_attempted' ? 'Начата публикация в кадровый аудит' : entry.action === 'personnel_audit_sent' ? 'Карточка кадрового действия опубликована' : entry.action === 'personnel_audit_delivery_failed' ? 'Discord отклонил карточку кадрового действия' : entry.action === 'personnel_audit_delivery_unconfirmed' ? 'Доставка карточки кадрового действия не подтверждена' : entry.action === 'delivery_retry_failed' ? 'Повтор доставки не удался' : entry.action}</strong>
-                  {' · '}{entry.at ? new Date(entry.at).toLocaleString('ru-RU') : 'Время не указано'}
-                  {' · Discord ID: '}{entry.userId || 'не указан'}
-                  {entry.reason && <div style={{ marginTop: 3, color: '#cbd5e1' }}>Причина: {entry.reason}</div>}
-                </div>)}
-              </div>
-            </div>}
-
-            </div>}
-          </section>;
+          const statusMeta = auditStatusMeta(item);
+          return (
+            <Link key={item.id} href={`/audit/${encodeURIComponent(item.id)}`} className="hr-audit-card hr-audit-card--compact" id={`audit-item-${item.id}`}>
+              <span className="hr-audit-card-summary-main">
+                <strong>{TYPE_LABELS[item.type] || item.title || 'Р—Р°СЏРІРєР°'} В· в„–{item.number}</strong>
+                <span>{item.data?.fullName || item.submitter?.username || 'Р—Р°СЏРІРёС‚РµР»СЊ РЅРµ СѓРєР°Р·Р°РЅ'}</span>
+              </span>
+              <span className="hr-audit-card-summary-meta">
+                <span>{item.submittedAt ? new Date(item.submittedAt).toLocaleDateString('ru-RU') : 'Р”Р°С‚Р° РЅРµ СѓРєР°Р·Р°РЅР°'}</span>
+                <span className="hr-audit-card-status" style={{ color: statusMeta.color, borderColor: statusMeta.color }}>{statusMeta.text}</span>
+                <span className="hr-audit-card-open">РћС‚РєСЂС‹С‚СЊ в†’</span>
+              </span>
+            </Link>
+          );
         })}
           </div>
           <aside className="hr-audit-filters" aria-label="Фильтры заявлений">
