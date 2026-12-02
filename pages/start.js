@@ -70,7 +70,7 @@ export default function Home() {
                       <span className="suspect-family-popover__description">Одна из сильнейших государственных семей на текущий момент.</span>
                       <span className="suspect-family-popover__description">Создатели семьи — Lance и Etnaise.</span>
                       <span className="suspect-family-popover__description">Глава семьи Nyash.</span>
-                      <span className="suspect-family-popover__description">В настоящее время Зам. Главы Lonely занимает руководящую должность в LSPD на сервере Horizon.</span>
+                      <span className="suspect-family-popover__description">В настоящее время Зам. Главы Lonely занимает лидерский пост в LSPD на сервере Horizon.</span>
                       <span className="suspect-family-popover__founded">Основана 13.03.2026</span>
                       <a className="suspect-family-popover__link" href="https://discord.gg/V4khxBQqxy" target="_blank" rel="noopener noreferrer">Discord-сервер семьи</a>
                     </span>
