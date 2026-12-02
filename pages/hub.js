@@ -46,7 +46,8 @@ export default function HubPage() {
   const router = useRouter();
   const [user, setUser] = useState(null);
   const [hasAccess, setHasAccess] = useState(false);
-  const [loading, setLoading] = useState(true);\n  const [submissionForms, setSubmissionForms] = useState({});
+  const [loading, setLoading] = useState(true);
+  const [submissionForms, setSubmissionForms] = useState({});
 
   useEffect(() => {
     fetch('/api/me').then(r => r.json()).then(d => {
@@ -57,7 +58,10 @@ export default function HubPage() {
       }
       setLoading(false);
     }).catch(() => setLoading(false));
-    fetch('/api/submission-status').then(r => r.json()).then(data => {\n      if (data.forms) setSubmissionForms(data.forms);\n    }).catch(() => {});\n  }, []);
+    fetch('/api/submission-status').then(r => r.json()).then(data => {
+      if (data.forms) setSubmissionForms(data.forms);
+    }).catch(() => {});
+  }, []);
 
   if (loading || !user) return <GlobalLoader />;
 
@@ -131,12 +135,14 @@ export default function HubPage() {
                     justifyContent: 'space-between',
                     padding: '22px 28px',
                     borderBottom: index !== category.items.length - 1 ? '1px solid rgba(148, 163, 184, 0.05)' : 'none',
-                    cursor: submissionForms[form.gateType || form.id] === false ? 'not-allowed' : 'pointer',\n                    opacity: submissionForms[form.gateType || form.id] === false ? .55 : 1,
+                    cursor: submissionForms[form.gateType || form.id] === false ? 'not-allowed' : 'pointer',
+                    opacity: submissionForms[form.gateType || form.id] === false ? .55 : 1,
                     transition: 'all 0.15s ease',
                     position: 'relative'
                   }}
                   onMouseEnter={e => {
-                    if (submissionForms[form.gateType || form.id] === false) return;\n                    e.currentTarget.style.background = 'rgba(63, 131, 248, 0.1)';
+                    if (submissionForms[form.gateType || form.id] === false) return;
+                    e.currentTarget.style.background = 'rgba(63, 131, 248, 0.1)';
                     e.currentTarget.querySelector('.terminal-arrow').style.opacity = '1';
                     e.currentTarget.querySelector('.terminal-arrow').style.transform = 'translateX(0)';
                     e.currentTarget.querySelector('.terminal-status').style.color = '#fff';
