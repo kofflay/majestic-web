@@ -6,7 +6,7 @@ import AdminSectionHeader from '../components/AdminSectionHeader';
 import { verifySessionToken } from '../lib/discord';
 import { hasHrAuditAccess } from '../lib/hr-audit-access';
 import { DEPARTMENTS, getDepartment } from '../lib/departments';
-import { auditStatusMeta, isValidAuditItemId } from '../lib/hr-audit-shared';
+import { auditStatusMeta, displayFieldValue, isValidAuditItemId } from '../lib/hr-audit-shared';
 
 const panel = {
   background: 'rgba(20,21,23,.88)',
@@ -276,7 +276,7 @@ export default function HrAuditPage() {
                 <input aria-label="Дата до" type="date" value={dateTo} onChange={e => setDateTo(e.target.value)} style={filterInputStyle}/>
               </div>
             </div>
-            <div className="hr-audit-filter-section"><FilterGroup title="ОТДЕЛ" options={departmentOptions.map(value => ({ value, label: displayFieldValue('department', value) }))} selected={selectedDepartments} onToggle={value => toggleValue(setSelectedDepartments, selectedDepartments, value)} /></div>
+            <div className="hr-audit-filter-section"><FilterGroup title="ОТДЕЛ" options={departmentOptions.map(value => ({ value, label: displayFieldValue('department', value, getDepartment) }))} selected={selectedDepartments} onToggle={value => toggleValue(setSelectedDepartments, selectedDepartments, value)} /></div>
             <div className="hr-audit-filter-section"><FilterGroup title="СТАТУС" options={Object.entries(STATUS_LABELS).filter(([value]) => value !== 'all').map(([value, label]) => ({ value, label }))} selected={selectedStatuses} onToggle={value => toggleValue(setSelectedStatuses, selectedStatuses, value)} /></div>
             <button type="button" className="hr-audit-reset-filters" onClick={resetFilters} disabled={activeFilterCount === 0}>СБРОСИТЬ ФИЛЬТРЫ</button>
           </aside>
