@@ -10,7 +10,7 @@ export default function PageLayout({ user, children }) {
       <div className="lspd-atmosphere" aria-hidden="true">
         <span className="lspd-atmosphere__grid" />
         <span className="lspd-atmosphere__glow lspd-atmosphere__glow--gold" />
-        <span className="lspd-atmosphere__glow lspd-atmosphere__glow--red" />
+        <span className="lspd-atmosphere__glow lspd-atmosphere__glow--blue" />
         <span className="lspd-atmosphere__seal">LSPD</span>
       </div>
       <Header user={user} />
@@ -23,7 +23,7 @@ export default function PageLayout({ user, children }) {
           overflow: clip;
           background:
             radial-gradient(ellipse at 50% -12%, rgba(63,111,214, .19), transparent 48rem),
-            linear-gradient(180deg, #171716 0%, #121314 58%, #0e1011 100%);
+            linear-gradient(180deg, #0a0e16 0%, #080b12 58%, #060810 100%);
         }
         .lspd-atmosphere {
           position: fixed;
@@ -50,10 +50,10 @@ export default function PageLayout({ user, children }) {
           left: -18vw;
           background: radial-gradient(circle, rgba(91,155,255,.3), transparent 68%);
         }
-        .lspd-atmosphere__glow--red {
+        .lspd-atmosphere__glow--blue {
           right: -28vw;
           bottom: -42vw;
-          background: radial-gradient(circle, rgba(166,75,82,.18), transparent 70%);
+          background: radial-gradient(circle, rgba(38,132,255,.14), transparent 70%);
         }
         .lspd-atmosphere__seal {
           position: absolute;
