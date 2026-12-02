@@ -103,6 +103,10 @@ const STATUS_LABELS = {
 };
 
 
+
+
+
+
 export default function HrAuditPage() {
   const router = useRouter();
   const [user, setUser] = useState(null);
@@ -119,7 +123,7 @@ export default function HrAuditPage() {
   const [sortOrder, setSortOrder] = useState('newest');
 
 
-  // РџРѕРґРґРµСЂР¶РєР° СЃС‚Р°СЂС‹С… СЃСЃС‹Р»РѕРє РІРёРґР° /audit?id=63 вЂ” РѕС‚РєСЂС‹РІР°РµРј РѕС‚РґРµР»СЊРЅСѓСЋ СЃС‚СЂР°РЅРёС†Сѓ Р·Р°СЏРІРєРё.
+  // Поддержка старых ссылок вида /audit?id=63 — открываем отдельную страницу заявки.
   useEffect(() => {
     if (!router.isReady) return;
     const legacyId = router.query?.id;
@@ -127,6 +131,7 @@ export default function HrAuditPage() {
     if (!isValidAuditItemId(String(legacyId))) return;
     router.replace({ pathname: '/audit/[id]', query: { id: String(legacyId) } }, undefined, { shallow: true });
   }, [router.isReady, router.query?.id]);
+
   const load = async () => {
     setError('');
     try {
@@ -142,8 +147,6 @@ export default function HrAuditPage() {
     fetch('/api/me').then(r => r.json()).then(d => setUser(d.user || null)).catch(() => {});
     load();
   }, []);
-
-
 
   const status = item => item.status === 'pending' ? ['ОЖИДАЕТ', '#5b9bff'] : item.status === 'accepted' ? ['ОДОБРЕНО', '#81c784'] : ['ОТКЛОНЕНО', '#ff7b88'];
   const counts = items.reduce((acc, item) => ({ ...acc, [item.status]: (acc[item.status] || 0) + 1 }), {});
@@ -251,17 +254,18 @@ export default function HrAuditPage() {
           </label>
         </div>
         {loading ? <div style={panel}>Загрузка реестра…</div> : items.length === 0 && error ? <div style={{ ...panel, textAlign: 'center', color: '#9ca3af' }}>Не удалось получить список заявок. Проверьте соединение и перезагрузите страницу.</div> : activeCategory !== 'all' && !connectedCategories.includes(activeCategory) ? <div className="hr-audit-empty"><div className="hr-audit-empty-icon">⌁</div><h3>Раздел готовится к подключению</h3><p>Навигация для этой категории уже создана. Интеграция формы и её обработка будут добавлены отдельно.</p><span>ПОКА НЕТ ПОДКЛЮЧЁННЫХ ЗАЯВЛЕНИЙ</span></div> : items.length === 0 ? <div style={{ ...panel, textAlign: 'center', color: '#9ca3af' }}>Заявок пока нет. Новые кадровые заявления появятся здесь.</div> : visibleItems.length === 0 ? <div style={{ ...panel, textAlign: 'center', color: '#9ca3af' }}>По заданным условиям заявки не найдены.</div> : sortedVisibleItems.map(item => {
+          const [statusText, statusColor] = status(item);
           const statusMeta = auditStatusMeta(item);
           return (
             <Link key={item.id} href={`/audit/${encodeURIComponent(item.id)}`} className="hr-audit-card hr-audit-card--compact" id={`audit-item-${item.id}`}>
               <span className="hr-audit-card-summary-main">
-                <strong>{TYPE_LABELS[item.type] || item.title || 'Р—Р°СЏРІРєР°'} В· в„–{item.number}</strong>
-                <span>{item.data?.fullName || item.submitter?.username || 'Р—Р°СЏРІРёС‚РµР»СЊ РЅРµ СѓРєР°Р·Р°РЅ'}</span>
+                <strong>{TYPE_LABELS[item.type] || item.title || 'Заявка'} · №{item.number}</strong>
+                <span>{item.data?.fullName || item.submitter?.username || 'Заявитель не указан'}</span>
               </span>
               <span className="hr-audit-card-summary-meta">
-                <span>{item.submittedAt ? new Date(item.submittedAt).toLocaleDateString('ru-RU') : 'Р”Р°С‚Р° РЅРµ СѓРєР°Р·Р°РЅР°'}</span>
+                <span>{item.submittedAt ? new Date(item.submittedAt).toLocaleDateString('ru-RU') : 'Дата не указана'}</span>
                 <span className="hr-audit-card-status" style={{ color: statusMeta.color, borderColor: statusMeta.color }}>{statusMeta.text}</span>
-                <span className="hr-audit-card-open">РћС‚РєСЂС‹С‚СЊ в†’</span>
+                <span className="hr-audit-card-open">Открыть →</span>
               </span>
             </Link>
           );
