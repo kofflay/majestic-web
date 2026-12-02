@@ -1,10 +1,14 @@
 // components/StaffCard.js
 export default function StaffCard({ member, onDelete, isAdminView }) {
-  const displayRank = rank => rank === 'Chief of Police' ? 'Director' : rank === 'Deputy Chief' ? 'Deputy Director' : rank;
+  const displayRank = rank => {
+    if (rank === 'Director' || rank === 'Director of FBI' || rank === 'Chief of Police') return 'Chief';
+    if (rank === 'Deputy Director' || rank === 'Deputy Chief') return 'Deputy Chief';
+    return rank;
+  };
   const getRankGradient = (rank) => {
     if (rank === 'Director' || rank === 'Director of FBI' || rank === 'Chief of Police') return 'linear-gradient(45deg, #1f4a94, #5b9bff)';
     if (rank === 'Deputy Director' || rank === 'Deputy Chief') return 'linear-gradient(45deg, #1f4a94, #2f6fd6)';
-    return 'linear-gradient(45deg, #9b8b6b, #f3e6c9)';
+    return 'linear-gradient(45deg, #4a6480, #a8bdd6)';
   };
 
   if (!isAdminView) {
@@ -29,7 +33,7 @@ export default function StaffCard({ member, onDelete, isAdminView }) {
         }}
         onMouseEnter={e => {
           e.currentTarget.style.transform = 'translateY(-4px)';
-          e.currentTarget.style.borderColor = 'rgba(194, 157, 91, .55)';
+          e.currentTarget.style.borderColor = 'rgba(91, 155, 255, .55)';
         }}
         onMouseLeave={e => {
           e.currentTarget.style.transform = 'translateY(0)';
@@ -38,9 +42,9 @@ export default function StaffCard({ member, onDelete, isAdminView }) {
       >
         <div style={{
           position: 'absolute', top: 0, right: 0, padding: '6px 15px 7px',
-          background: '#6b542f', color: '#fff', fontSize: '12px',
+          background: 'linear-gradient(135deg, #2f6fd6, #1b4a9c)', color: '#fff', fontSize: '12px',
           fontWeight: 800, letterSpacing: '.06em', borderRadius: '0 0 0 13px',
-          boxShadow: '0 3px 14px rgba(71,215,176,.14)',
+          boxShadow: '0 3px 14px rgba(47,111,214,.28)',
         }}>TOP SECRET</div>
 
         <div style={{
@@ -51,7 +55,7 @@ export default function StaffCard({ member, onDelete, isAdminView }) {
           <div style={{
             width: '106px', height: '106px', borderRadius: '22px',
             display: 'grid', placeItems: 'center',
-            background: '#171614', border: '1px solid rgba(63,111,214,.2)',
+            background: '#101a2c', border: '1px solid rgba(91,155,255,.28)',
           }}>
             <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#f4f4f4" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="4" y="10" width="16" height="11" rx="2" />

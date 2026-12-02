@@ -299,7 +299,7 @@ export default function Header({ user }) {
           min-height: 84px;
           margin: 0 auto;
           display: grid;
-          grid-template-columns: minmax(185px, 1fr) auto minmax(185px, 1fr);
+          grid-template-columns: minmax(320px, 1fr) auto minmax(220px, 1fr);
           align-items: center;
           gap: clamp(12px, 1.5vw, 24px);
         }
@@ -332,7 +332,7 @@ export default function Header({ user }) {
 
         .brand__logo {
           display: block;
-          width: min(168px, 100%);
+          width: min(340px, 100%);
           height: auto;
         }
 
