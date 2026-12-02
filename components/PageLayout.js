@@ -7,10 +7,10 @@ export default function PageLayout({ user, children }) {
 
   return (
     <div className="site-page-shell">
-      <div className=.lspd-atmosphere" aria-hidden="true">
-        <span className=.lspd-atmosphere__grid" />
-        <span className=.lspd-atmosphere__glow.lspd-atmosphere__glow--gold" />
-        <span className=.lspd-atmosphere__glow.lspd-atmosphere__glow--red" />
+      <div className="lspd-atmosphere" aria-hidden="true">
+        <span className="lspd-atmosphere__grid" />
+        <span className="lspd-atmosphere__glow lspd-atmosphere__glow--gold" />
+        <span className="lspd-atmosphere__glow lspd-atmosphere__glow--red" />
         <span className=.lspd-atmosphere__seal">LSPD</span>
       </div>
       <Header user={user} />
