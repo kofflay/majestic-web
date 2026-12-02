@@ -2777,22 +2777,22 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
 }
 
 .audit-pending-note {
-  padding: 10px 12px;
-  margin-bottom: 14px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
   border: 1px solid rgba(232,180,95,.32);
   border-radius: 5;
   background: rgba(232,180,95,.08);
   color: #e8c583;
-  font-size: 12px;
+  font-size: 14px;
 }
 .audit-delivery-note {
-  padding: 10px 12px;
-  margin-bottom: 14px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
   border: 1px solid rgba(232,180,95,.26);
   border-radius: 5;
   background: rgba(232,180,95,.06);
   color: #d9b87e;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
