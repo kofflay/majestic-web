@@ -1957,7 +1957,7 @@ button[type="submit"], .login-card__button, .landing-login,
   background: linear-gradient(135deg, #123c7a, #2f6fd6) !important;
   border-color: rgba(126,180,255,.35) !important;
   color: #fff8eb !important;
-  box-shadow: 0 9px 24px rgba(126,91,42,.2) !important;
+  box-shadow: 0 9px 24px rgba(47,111,214,.22) !important;
 }
 button[type="submit"]:hover:not(:disabled), .login-card__button:hover,
 .landing-login:hover, .header-login:hover,
