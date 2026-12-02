@@ -116,7 +116,6 @@ export default function HrAuditPage() {
   const [dateTo, setDateTo] = useState('');
   const [selectedDepartments, setSelectedDepartments] = useState([]);
   const [selectedStatuses, setSelectedStatuses] = useState([]);
-  const [expandedItems, setExpandedItems] = useState(() => new Set());
   const [sortOrder, setSortOrder] = useState('newest');
 
 
