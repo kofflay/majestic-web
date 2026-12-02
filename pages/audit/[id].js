@@ -15,6 +15,7 @@ import {
   formatAuditDate,
   getActionSummary,
   getAuditItemTitle,
+  getVisibleAuditFields,
   isValidAuditItemId
 } from '../../lib/hr-audit-shared';
 import { getDepartment } from '../../lib/departments';
@@ -27,7 +28,7 @@ const panel = {
   marginBottom: 16,
   color: '#e5e7eb'
 };
-const label = { color: '#b6aa91', fontSize: 11, letterSpacing: 1, fontFamily: "'DM Mono', monospace", marginBottom: 6 };
+const label = { color: '#c3bda8', fontSize: 12.5, letterSpacing: 1.1, fontFamily: "'DM Mono', monospace", marginBottom: 7, lineHeight: 1.4 };
 const value = { color: '#f3f4f6', fontSize: 14, lineHeight: 1.6, whiteWhiteSpace: 'pre-wrap', overflowWrap: 'anywhere' };
 
 const button = (color) => ({
@@ -35,17 +36,17 @@ const button = (color) => ({
   borderRadius: 5,
   background: 'transparent',
   color,
-  padding: '10px 16px',
+  padding: '11px 18px',
   cursor: 'pointer',
-  font: "700 11px 'DM Mono', monospace",
+  font: "700 12.5px 'DM Mono', monospace",
   letterSpacing: '.06em',
   transition: 'background .18s ease, border-color .18s ease'
 });
 
 const fieldGridStyle = {
   display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit,minmax(230px,1fr))',
-  gap: 14
+  gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))',
+  gap: 18
 };
 
 function FieldBlock({ title, children, hint }) {
@@ -178,12 +179,7 @@ export default function HrAuditItemPage() {
   const itemTitle = item ? getAuditItemTitle(item) : '';
   const isPending = item?.status === 'pending';
 
-  const visibleFields = item
-    ? Object.entries(item.data || {}).filter(([key]) => {
-      if (item.type === 'highrank' || item.type === 'promotion') return !['fullName', 'rankRange'].includes(key);
-      return !['fullName'].includes(key);
-    })
-    : [];
+  const visibleFields = item ? getVisibleAuditFields(item) : [];
 
   return (
     <PageLayout user={user}>
@@ -273,7 +269,7 @@ export default function HrAuditItemPage() {
                 <div className="audit-item-section">
                   <h3 className="audit-item-section__title">Поля формы</h3>
                   <div style={fieldGridStyle}>
-                    {visibleFields.map(([key, fieldValue]) => (
+                    {visibleFields.map(({ key, value: fieldValue }) => (
                       <FieldBlock key={key} title={FIELD_LABELS[key] || key}>
                         {renderFieldContent(key, fieldValue)}
                       </FieldBlock>
