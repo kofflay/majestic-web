@@ -1541,7 +1541,7 @@ select option { background: #0b0f16 !important; color: var(--text) !important; }
 .hr-audit-card-summary-main{flex-direction:column;align-items:flex-start}
 .hr-audit-card-summary-main strong{font:600 17px/1.35 'Space Grotesk',sans-serif;overflow-wrap:anywhere}
 .hr-audit-card-summary-main>span{color:#a9b8ca;font-size:15px}
-.hr-audit-card-summary-meta{flex:0 0 auto;color:#9aabc0;font-size:14px}
+.hr-audit-card-summary-meta{flex:0 0 auto;color:#9aabc0;font-size:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .hr-audit-card-status{padding:6px 10px;border:1px solid;border-radius:5px;font:700 11px 'DM Mono',monospace;white-space:nowrap}
 .hr-audit-card-chevron{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid rgba(148,163,184,.2);border-radius:6px;color:#8fa6bd;font-size:21px;transition:transform .2s ease,color .2s ease}
 .hr-audit-card-chevron.is-open{transform:rotate(180deg);color:#67dfbd}
@@ -2898,8 +2898,9 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
-  padding: 13px 16px;
+  padding: 13px 16px !important;
   margin-bottom: 9px;
+  overflow: visible !important;
   text-decoration: none;
   cursor: pointer;
   transition: border-color .16s ease, background .16s ease, transform .16s ease;
