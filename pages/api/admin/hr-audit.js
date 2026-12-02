@@ -758,7 +758,7 @@ async function sendDecision(item, reviewer, decision, reason) {
       // (схемы форм — единый источник правды вместе с сайтом), плюс условные панели DB/SWAT.
       const schema = AUDIT_FORM_SCHEMAS[item.type];
       const submittedEntries = schema
-        ? schema.fields
+        ? [...schema.fields, ...Object.keys(schema.conditional || {})]
             .filter(key => {
               const value = reportData[key];
               if (value === null || value === undefined || String(value).trim() === '') return false;
