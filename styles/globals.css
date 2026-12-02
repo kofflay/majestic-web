@@ -1539,10 +1539,10 @@ select option { background: #0b0f16 !important; color: var(--text) !important; }
 .hr-audit-card-summary:focus-visible{box-shadow:inset 0 0 0 2px rgba(71,215,176,.5)}
 .hr-audit-card-summary-main,.hr-audit-card-summary-meta{display:flex;align-items:center;gap:9px;min-width:0}
 .hr-audit-card-summary-main{flex-direction:column;align-items:flex-start}
-.hr-audit-card-summary-main strong{font:600 17px/1.35 'Space Grotesk',sans-serif;overflow-wrap:anywhere}
-.hr-audit-card-summary-main>span{color:#a9b8ca;font-size:15px}
-.hr-audit-card-summary-meta{flex:0 0 auto;color:#9aabc0;font-size:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.hr-audit-card-status{padding:6px 10px;border:1px solid;border-radius:5px;font:700 11px 'DM Mono',monospace;white-space:nowrap}
+.hr-audit-card-summary-main strong{font:650 19px/1.35 'Space Grotesk',sans-serif;overflow-wrap:anywhere;letter-spacing:-.01em}
+.hr-audit-card-summary-main>span{color:#aebdd0;font-size:16px;line-height:1.4}
+.hr-audit-card-summary-meta{flex:0 0 auto;color:#9aabc0;font-size:15px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hr-audit-card-status{padding:7px 12px;border:1px solid;border-radius:5px;font:700 12px 'DM Mono',monospace;white-space:nowrap;letter-spacing:.04em}
 .hr-audit-card-chevron{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid rgba(148,163,184,.2);border-radius:6px;color:#8fa6bd;font-size:21px;transition:transform .2s ease,color .2s ease}
 .hr-audit-card-chevron.is-open{transform:rotate(180deg);color:#67dfbd}
 .hr-audit-card-details{padding:22px 24px 24px;border-top:1px solid rgba(148,163,184,.14);animation:hr-audit-reveal .22s ease both}
@@ -2892,18 +2892,36 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
 }
 
 /* Компактная карточка в реестре */
+.hr-audit-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid rgba(63, 111, 214, .18);
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(15, 23, 35, .96), rgba(8, 13, 21, .96));
+}
 .hr-audit-card--compact {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 18px;
   flex-wrap: wrap;
-  padding: 13px 16px !important;
-  margin-bottom: 9px;
+  min-height: 68px;
+  padding: 17px 22px !important;
+  margin-bottom: 0;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(148, 163, 184, .11);
+  border-radius: 0 !important;
+  background: transparent !important;
   overflow: visible !important;
   text-decoration: none;
   cursor: pointer;
-  transition: border-color .16s ease, background .16s ease, transform .16s ease;
+  transition: background .16s ease;
+}
+.hr-audit-card--compact:last-child { border-bottom: 0 !important; }
+.hr-audit-card--compact:hover {
+  background: rgba(63, 111, 214, .1) !important;
 }
 .hr-audit-card--compact:hover {
   border-color: rgba(158,197,255,.45);
@@ -2911,11 +2929,23 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
 }
 .hr-audit-card--compact:hover .hr-audit-card-open { color: #cfe2ff; }
 .hr-audit-card-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+  padding: 7px 13px;
+  border: 1px solid rgba(158, 197, 255, .28);
+  border-radius: 5px;
+  background: rgba(158, 197, 255, .07);
   color: #9ec5ff;
-  font: 700 11px 'DM Mono', monospace;
+  font: 700 12px 'DM Mono', monospace;
   letter-spacing: .06em;
   white-space: nowrap;
-  transition: color .16s ease;
+  transition: color .16s ease, background .16s ease, border-color .16s ease;
+}
+.hr-audit-card--compact:hover .hr-audit-card-open {
+  background: rgba(158, 197, 255, .16);
+  border-color: rgba(158, 197, 255, .55);
 }
 
 @media (max-width: 1080px) {
