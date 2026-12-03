@@ -157,10 +157,8 @@ export default function HrAuditPage() {
     resignation: 'Увольнение', reinstatement: 'Восстановление в LSPD'
   };
   const uniqueValues = values => Array.from(new Set(values.filter(value => value !== null && value !== undefined && String(value).trim() !== '').map(String)));
-  const departmentOptions = uniqueValues([
-    ...DEPARTMENTS.map(department => department.id),
-    ...items.flatMap(item => [item.data?.department, item.data?.currentDepartment, item.data?.targetDepartment])
-  ]).sort((a, b) => {
+  // Только актуальные отделы из конфига; legacy-значения из старых заявок в фильтр не попадают.
+  const departmentOptions = DEPARTMENTS.map(department => department.id).sort((a, b) => {
     const nameA = getDepartment(a)?.name || a;
     const nameB = getDepartment(b)?.name || b;
     return nameA.localeCompare(nameB, 'ru-RU');
