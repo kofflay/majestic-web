@@ -16,17 +16,17 @@ const panel = {
   marginBottom: 16,
   color: '#e5e7eb'
 };
-const label = { color: '#b6aa91', fontSize: 11, letterSpacing: 1, fontFamily: "'DM Mono', monospace", marginBottom: 6 };
+const label = { color: '#91aeb5', fontSize: 11, letterSpacing: 1.2, fontFamily: "'DM Mono', monospace", marginBottom: 6 };
 const value = { color: '#f3f4f6', fontSize: 14, lineHeight: 1.6, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' };
-const filterInputStyle = { width: '100%', boxSizing: 'border-box', padding: '9px 8px', background: '#151515', border: '1px solid rgba(63,111,214,.3)', borderRadius: 4, color: '#fff', fontSize: 12, fontFamily: 'inherit', colorScheme: 'dark' };
+const filterInputStyle = { width: '100%', boxSizing: 'border-box', padding: '9px 8px', background: '#0b1119', border: '1px solid rgba(125,150,170,.35)', borderRadius: 5, color: '#e8eef6', fontSize: 12, fontFamily: 'inherit', colorScheme: 'dark' };
 function FilterGroup({ title, options, selected, onToggle }) {
   return <div style={{ minWidth: 0 }}>
     <div style={label}>{title}</div>
-    <div style={{ maxHeight: 168, minHeight: 42, overflowY: 'auto', display: 'grid', alignContent: 'start', gap: 9, padding: '5px 7px', border: '1px solid rgba(63,111,214,.16)', borderRadius: 5, background: 'rgba(10,11,12,.5)' }}>
-      {options.length ? options.map(option => <label key={option.value} style={{ display: 'flex', alignItems: 'flex-start', minWidth: 0, gap: 9, color: '#cbd5e1', fontSize: 12, lineHeight: 1.45, cursor: 'pointer' }}>
+    <div style={{ maxHeight: 168, minHeight: 42, overflowY: 'auto', display: 'grid', alignContent: 'start', gap: 9, padding: '5px 7px', border: '1px solid rgba(63,111,214,.16)', borderRadius: 5, background: 'rgba(9,14,22,.55)' }}>
+      {options.length ? options.map(option => <label key={option.value} style={{ display: 'flex', alignItems: 'flex-start', minWidth: 0, gap: 9, color: '#b9c7d7', fontSize: 12, lineHeight: 1.45, cursor: 'pointer' }}>
         <input className="hr-audit-filter-checkbox" type="checkbox" checked={selected.includes(option.value)} onChange={() => onToggle(option.value)} />
         <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{option.label}</span>
-      </label>) : <span style={{ color: '#b6aa91', fontSize: 12 }}>Нет данных</span>}
+      </label>) : <span style={{ color: '#8a9bb5', fontSize: 12 }}>Нет данных</span>}
     </div>
   </div>;
 }
