@@ -1661,8 +1661,8 @@ select option { background: #0b0f16 !important; color: var(--text) !important; }
 .site-page-content .hr-audit-sidebar-caption,
 .site-page-content .hr-audit-nav-group-title,
 .site-page-content .hr-audit-filters-head,
-.site-page-content .hr-audit-sort-control{font-size:11px!important}
-.site-page-content .hr-audit-nav-item{font-size:14px!important}
+.site-page-content .hr-audit-sort-control{font-size:12.5px!important}
+.site-page-content .hr-audit-nav-item{font-size:15px!important}
 .site-header .site-header__inner{width:min(1560px,calc(100% - 64px));min-height:88px}
 .site-header .brand__text strong{font-size:14px}
 .site-header .brand__text small{font-size:9px}
