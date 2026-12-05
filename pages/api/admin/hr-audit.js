@@ -466,7 +466,7 @@ async function sendDecision(item, reviewer, decision, reason) {
         patchResponse = await fetch(messageUrl.toString(), {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ content: `Решение по ${item.type === 'highrank' ? 'отчёту High-Rank' : 'отчёту о повышении'} №${item.number} принято: одобрено.`, embeds: [updatedEmbed] }),
+          body: JSON.stringify({ content: `<@${applicantId}> | <@${reviewerId}>`, embeds: [updatedEmbed] }),
           signal: AbortSignal.timeout(15000)
         });
       } catch (error) {
