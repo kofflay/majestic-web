@@ -13,7 +13,7 @@ test('standalone Next.js app is configured for an isolated release', async () =>
 });
 
 test('accounting landing page contains the key commercial sections', async () => {
-  const page = await read('../app/las-vegas/page.jsx');
+  const page = await read('../app/page.jsx');
   for (const section of ['id="services"', 'id="approach"', 'id="pricing"', 'id="faq"', 'id="contact"']) {
     assert.ok(page.includes(section), `Missing section ${section}`);
   }
@@ -22,7 +22,7 @@ test('accounting landing page contains the key commercial sections', async () =>
 });
 
 test('landing page has no Tilda CDN dependencies', async () => {
-  const page = await read('../app/las-vegas/page.jsx');
+  const page = await read('../app/page.jsx');
   assert.doesNotMatch(page, /tildacdn|tilda\.ru|allrecords|static\.tilda/);
   const layout = await read('../app/layout.jsx');
   assert.doesNotMatch(layout, /tildacdn|tilda\.ru/);
