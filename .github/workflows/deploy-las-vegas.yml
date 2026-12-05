@@ -188,7 +188,7 @@ jobs:
 
           if ! curl --fail --silent --show-error --location \
               --retry 8 --retry-delay 2 --retry-all-errors --max-time 25 \
-              "$DEPLOY_BASE_URL/las-vegas/start" -o /dev/null; then
+              "$DEPLOY_BASE_URL/las-vegas/" -o /dev/null; then
             echo "::error::Las Vegas public health check failed; requesting LV-only rollback."
             ssh "${ssh_opts[@]}" "$DEPLOY_USER@$DEPLOY_HOST" \
               sudo -n /usr/local/sbin/las-vegas-deploy --rollback || \
