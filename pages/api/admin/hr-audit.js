@@ -1,5 +1,12 @@
 import { verifySessionToken } from '../../../lib/discord';
-import { AUDIT_FORM_SCHEMAS } from '../../../lib/hr-audit-shared';
+import {
+  buildApprovedReportEmbed,
+  buildAuditDecisionEmbed,
+  buildAutomaticPromotionPayload,
+  buildPersonnelAuditPayload,
+  buildPromotionDecisionEmbed,
+  DISCORD_ID_PATTERN
+} from '../../../lib/hr-audit-discord';
 import { hasHrAuditAccess } from '../../../lib/hr-audit-access';
 import { kv } from '../../../lib/redis.js';
 import { getDepartment, getReportWebhook, getTransferWebhook } from '../../../lib/departments';
@@ -7,7 +14,6 @@ import { acquireHrAuditLock } from '../../../lib/hr-audit-locks';
 import { writeSystemLog } from '../../../lib/system-logs';
 
 const AUDIT_IDS_KEY = 'lspd:hr-audit:ids';
-const DISCORD_ID_PATTERN = /^\d{17,20}$/;
 const AUDIT_ITEM_ID_PATTERN = /^[1-9]\d{0,11}$/;
 
 const SAVE_DECISION_SCRIPT = `
@@ -119,19 +125,6 @@ async function createPromotionFromApprovedReport(item, reviewer, auditMessageId)
     };
     const submittedAt = new Date().toISOString();
     const title = 'Запрос на повышение';
-    const embed = {
-      title,
-      color: 0x3498DB,
-      fields: [
-        { name: 'Имя Фамилия + Статик', value: data.fullName.slice(0, 1024), inline: false },
-        { name: ' Диапазон рангов', value: data.rankRange.slice(0, 1024), inline: false },
-        { name: ' Отчёт-доказательство', value: `[Открыть исходный отчёт в Discord](${data.reportLink})`, inline: false },
-        { name: 'Отправитель', value: `<@${applicantId}>`, inline: true },
-        { name: 'Discord ID', value: applicantId, inline: true }
-      ],
-      footer: { text: 'Suspect Forms • Запрос на повышение' },
-      timestamp: submittedAt
-    };
     const allocation = await kv.eval(
       `
 local existing = redis.call('GET', KEYS[4])
@@ -172,24 +165,7 @@ return {number, 1}
   if (!promotion.deliveryPending) return { success: true, item: promotion };
   if (promotion.deliveryUnconfirmed) return { success: false, reason: 'promotion_delivery_unconfirmed' };
 
-  const payload = {
-    username: 'Suspect Forms',
-    content: `<@&1562471950117240832> <@${applicantId}>`,
-    embeds: [{
-      title: ` Запрос на повышение №${promotion.number}`,
-      color: 0x4CAF50,
-      description: `[Открыть запрос для одобрения или отклонения](${(process.env.NEXT_PUBLIC_SITE_URL || 'https://suspect-famq.ru').replace(/\/$/, '')}/audit?id=${promotion.id})`,
-      fields: [
-        { name: 'Имя Фамилия + Статик', value: promotion.data.fullName.slice(0, 1024), inline: false },
-        { name: ' Диапазон рангов', value: promotion.data.rankRange.slice(0, 1024), inline: false },
-        { name: ' Отчёт-доказательство', value: `[Открыть исходный отчёт в Discord](${promotion.data.reportLink})`, inline: false },
-        { name: 'Отправитель', value: `<@${applicantId}>`, inline: true },
-        { name: 'Discord ID', value: applicantId, inline: true }
-      ],
-      footer: { text: 'Suspect Forms • Запрос на повышение' },
-      timestamp: promotion.submittedAt
-    }],
-  };
+  const payload = buildAutomaticPromotionPayload(promotion, applicantId);
   const attemptAt = new Date().toISOString();
   promotion = {
     ...promotion,
@@ -321,91 +297,12 @@ async function publishPersonnelAudit(item, reviewer, decision) {
     }).catch(() => {});
     return { success: false, reason: 'audit_delivery_unconfirmed' };
   }
-  const applicantId = String(item.submitter?.id || '');
-  const reviewerId = String(reviewer?.id || '');
-  const data = item.data || {};
   const sourceWebhook = getAuditWebhook(item);
   const [sourceMessageUrl, sourceMessage] = await Promise.all([
     getDiscordMessageUrl(sourceWebhook, item.deliveryMessageId),
     getDiscordSourceMessage(sourceWebhook, item.deliveryMessageId)
   ]);
-  const textValue = (value, fallback = 'Не указано') => {
-    const valueText = typeof value === 'string' ? value.trim() : String(value ?? '').trim();
-    return (valueText || fallback).slice(0, 1024);
-  };
-  const employeeName = textValue(data.fullName || item.submitter?.username || applicantId);
-  const reviewerName = textValue(reviewer?.username || reviewerId);
-  const employeeMention = DISCORD_ID_PATTERN.test(applicantId) ? `<@${applicantId}>` : employeeName;
-  const reviewerMention = DISCORD_ID_PATTERN.test(reviewerId) ? `<@${reviewerId}>` : reviewerName;
-  const action = {
-    resignation: { verb: 'увольняет', title: 'Отчет об увольнении сотрудника', employeeLabel: 'Уволен' },
-    report: { verb: 'повышает', title: 'Отчет о повышении сотрудника', employeeLabel: 'Повышен' },
-    highrank: { verb: 'повышает', title: 'Отчет о повышении сотрудника (HIGH-RANK)', employeeLabel: 'Повышен' },
-    transfer: { verb: 'переводит', title: 'Отчет о переводе сотрудника', employeeLabel: 'Переведен' },
-    'transfer-to-lspd': { verb: 'переводит в LSPD', title: 'Отчет о переводе сотрудника в LSPD', employeeLabel: 'Переведен' },
-    hiring: { verb: 'принимает на службу', title: 'Отчет о трудоустройстве сотрудника', employeeLabel: 'Принят' },
-    reinstatement: { verb: 'восстанавливает', title: 'Отчет о восстановлении сотрудника', employeeLabel: 'Восстановлен' }
-  }[item.type] || { verb: 'оформляет действие', title: item.title || 'Отчет о кадровом действии', employeeLabel: 'Сотрудник' };
-  const sourceEmbed = Array.isArray(sourceMessage?.embeds) ? sourceMessage.embeds[0] || {} : {};
-  const sourceDescription = String(sourceEmbed.description || '').trim();
-  const sourceFields = Array.isArray(sourceEmbed.fields) ? sourceEmbed.fields : [];
-  const sourceField = (...names) => {
-    const field = sourceFields.find(entry => names.some(name => String(entry.name || '').toLowerCase().includes(name.toLowerCase())));
-    return field?.value || '';
-  };
-  const evidenceLink = sourceMessageUrl ? `[Открыть исходную заявку](${sourceMessageUrl})` : '';
-  const rankValue = textValue(data.rankAtDismissal || data.rank || sourceField('ранг'));
-  const fields = [];
-  const add = (name, value, inline = true) => fields.push({ name, value: textValue(value), inline });
-  if (item.type === 'resignation') {
-    add('Причина увольнения', evidenceLink || data.screenshot || data.reason, false);
-    add('Уволен с', `${rankValue} ранга`, false);
-  } else if (item.type === 'report' || item.type === 'highrank') {
-    add('Причина повышения', evidenceLink || data.workLinks || data.workLink, false);
-    add('Повышен с ранга', item.type === 'report' ? data.currentRank : String(data.rankRange || '').split(/[→-]/)[0]?.trim(), true);
-    add('Повышен до ранга', item.type === 'report' ? data.targetRank : String(data.rankRange || '').split(/[→-]/)[1]?.trim(), true);
-  } else if (item.type === 'transfer' || item.type === 'transfer-to-lspd') {
-    add('Причина перевода', evidenceLink || data.reason || data.approvalProof, false);
-    if (data.rank) add('Переведен с', `${data.rank} ранга`, true);
-    add('Переведен из отдела', getDepartment(data.currentDepartment)?.name || data.currentDepartment, true);
-    add('Переведен в отдел', getDepartment(data.targetDepartment || 'fib')?.name || data.targetDepartment || 'LSPD', true);
-  } else if (item.type === 'hiring') {
-    add('Основание трудоустройства', evidenceLink || data.passport, false);
-    add('Возраст', data.age, true);
-    add('Опыт', data.experience, false);
-    add('Знание законов', data.lawKnowledge, true);
-  } else if (item.type === 'reinstatement') {
-    add('Причина восстановления', evidenceLink || data.rankProof, false);
-    add('Восстановлен на', `${rankValue} ранг`, true);
-    add('Взыскание', data.wasWarned === 'yes' ? 'Да' : data.wasWarned === 'no' ? 'Нет' : data.wasWarned, true);
-  }
-  fields.push(
-    { name: action.employeeLabel + ':', value: employeeMention, inline: true },
-    { name: 'Имя Фамилия:', value: employeeName, inline: true },
-    { name: 'Discord ID:', value: textValue(applicantId), inline: true },
-    { name: action.verb === 'увольняет' ? 'Уволил:' : action.verb === 'повышает' ? 'Повышает:' : 'Оформил:', value: reviewerMention, inline: true },
-    { name: 'Имя Фамилия:', value: reviewerName, inline: true },
-    { name: 'Discord ID:', value: textValue(reviewerId), inline: true }
-  );
-  const auditUrl = `${(process.env.NEXT_PUBLIC_SITE_URL || 'https://suspect-famq.ru').replace(/\/$/, '')}/audit?id=${encodeURIComponent(item.id)}`;
-  const payload = {
-    username: 'Suspect Forms',
-    content: `${reviewerMention} ${action.verb} ${employeeMention}`,
-    embeds: [{
-      title: action.title,
-      color: 0x292a2f,
-      description: [
-        item.type === 'resignation' ? '' :
-        item.type === 'transfer' || item.type === 'transfer-to-lspd' || item.type === 'hiring' || item.type === 'reinstatement' ? '' : sourceDescription.slice(0, 500),
-        item.type === 'resignation' ? `Уволен с ${rankValue} ранга` :
-        item.type === 'report' ? `Повышен с ${textValue(data.currentRank)} ранга на ${textValue(data.targetRank)} ранг` :
-        item.type === 'highrank' ? `Повышение: ${textValue(data.rankRange)}` : ''
-      ].filter(Boolean).join('\n'),
-      fields: fields.slice(0, 25),
-      timestamp: item.resolvedAt || new Date().toISOString(),
-      footer: { text: `Suspect Forms • HR Audit • Заявка №${item.number}` }
-    }]
-  };
+  const payload = buildPersonnelAuditPayload(item, reviewer, sourceMessageUrl, sourceMessage);
   const attemptedAt = new Date().toISOString();
   const attempted = {
     ...latest, auditDeliveryState: 'attempting', auditDeliveryAttemptedAt: attemptedAt,
@@ -487,29 +384,7 @@ async function sendDecision(item, reviewer, decision, reason) {
       await writeSystemLog({ level: 'error', category: 'discord', event: 'promotion_message_lookup_failed', message: 'Не удалось получить карточку запроса на повышение', auditId: item.id, auditType: item.type, decision, details: String(error?.message || error).slice(0, 1000) });
       return { success: false, messageId: null, reason: 'promotion_message_lookup_failed' };
     }
-    const data = item.data || {};
-    const fieldValue = value => (typeof value === 'string' ? value.trim() : '').slice(0, 1024) || 'Не указано';
-    const fields = [
-      { name: 'Имя Фамилия + Статик', value: fieldValue(data.fullName), inline: false },
-      { name: ' Диапазон рангов', value: fieldValue(data.rankRange), inline: false },
-      { name: ' Отчёт-доказательство', value: data.reportLink && /^https?:\/\//i.test(data.reportLink) ? `[Открыть исходный отчёт в Discord](${data.reportLink})` : fieldValue(data.reportLink), inline: false },
-      { name: 'Отправитель', value: DISCORD_ID_PATTERN.test(applicantId) ? `<@${applicantId}>` : 'Discord ID не указан', inline: true },
-      { name: 'Discord ID', value: fieldValue(applicantId), inline: true },
-      { name: 'Решение', value: accepted ? 'Одобрено' : 'Отклонено', inline: true },
-      { name: accepted ? 'Одобрил' : 'Отклонил', value: `<@${reviewerId}>`, inline: true },
-      { name: 'Discord ID проверяющего', value: reviewerId, inline: true },
-      ...(!accepted && reason ? [{ name: 'Причина отказа', value: fieldValue(reason), inline: false }] : [])
-    ];
-    const previousEmbed = Array.isArray(original.embeds) ? original.embeds[0] || {} : {};
-    const embed = {
-      ...(previousEmbed.author ? { author: previousEmbed.author } : {}),
-      title: `Запрос на повышение №${item.number} — ${accepted ? 'ОДОБРЕНО' : 'ОТКЛОНЕНО'}`,
-      color: accepted ? 0x4CAF50 : 0xDC3545,
-      description: `[Открыть запрос в кадровом реестре](${(process.env.NEXT_PUBLIC_SITE_URL || 'https://suspect-famq.ru').replace(/\/$/, '')}/audit?id=${item.id})`,
-      fields,
-      footer: { text: 'Suspect Forms • Запрос на повышение' },
-      timestamp: item.resolvedAt || new Date().toISOString()
-    };
+    const embed = buildPromotionDecisionEmbed({ item, original, accepted, applicantId, reviewerId, reason });
     try {
       const response = await fetch(messageUrl.toString(), {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' },
@@ -540,13 +415,6 @@ async function sendDecision(item, reviewer, decision, reason) {
   if (['highrank', 'report'].includes(item.type) && accepted) {
     const auditWebhook = process.env.WEBHOOK_AUDIT_URL || null;
 
-    const reportData = item.data && typeof item.data === 'object' ? item.data : {};
-    const fieldValue = (value, fallback = 'Не указано') => {
-      const text = typeof value === 'string' ? value.trim() : '';
-      return (text || fallback).slice(0, 1024);
-    };
-    const applicantName = fieldValue(reportData.fullName);
-    const rankRange = item.type === 'report' ? fieldValue(reportData.currentRank) + ' → ' + fieldValue(reportData.targetRank) : fieldValue(reportData.rankRange);
     const originalMessageId = String(item.deliveryMessageId || '');
     const reportWebhook = getAuditWebhook(item);
 
@@ -591,38 +459,7 @@ async function sendDecision(item, reviewer, decision, reason) {
         return { success: false, messageId: null, reason: 'source_link_unavailable' };
       }
 
-      const originalEmbed = Array.isArray(sourceMessage.embeds) ? sourceMessage.embeds[0] || {} : {};
-      const profileReportUrl = item.type === 'highrank'
-        ? `[Открыть отчёт в личном кабинете](${(process.env.NEXT_PUBLIC_SITE_URL || 'https://suspect-famq.ru').replace(/\/$/, '')}/profile?audit=${encodeURIComponent(item.id)})`
-        : `[Открыть заявку в кадровом аудите №${item.number}](${(process.env.NEXT_PUBLIC_SITE_URL || 'https://suspect-famq.ru').replace(/\/$/, '')}/audit?id=${encodeURIComponent(item.id)})`;
-      const updatedEmbed = {
-        ...(originalEmbed.url ? { url: originalEmbed.url } : {}),
-        ...(originalEmbed.author?.name ? { author: { name: originalEmbed.author.name, ...(originalEmbed.author.url ? { url: originalEmbed.author.url } : {}), ...(originalEmbed.author.icon_url ? { icon_url: originalEmbed.author.icon_url } : {}) } } : {}),
-        ...(originalEmbed.image?.url ? { image: { url: originalEmbed.image.url } } : {}),
-        ...(originalEmbed.thumbnail?.url ? { thumbnail: { url: originalEmbed.thumbnail.url } } : {}),
-        title: `${item.type === 'highrank' ? 'Отчёт на повышение хай-состава' : 'Отчёт о повышении'} №${item.number} — ОДОБРЕНО`,
-        color: 0x4CAF50,
-        description: profileReportUrl,
-        fields: [
-          { name: ' Имя Фамилия + Статик', value: applicantName, inline: false },
-          ...(item.type === 'highrank' ? [
-            { name: ' Диапазон повышения', value: rankRange, inline: true },
-            { name: ' Ссылка на проделанную работу', value: fieldValue(reportData.workLink), inline: false }
-          ] : [
-            { name: ' Отдел', value: fieldValue(getDepartment(reportData.department)?.name || reportData.department), inline: true },
-            { name: ' Текущий ранг', value: fieldValue(reportData.currentRank), inline: true },
-            { name: ' Новый ранг', value: fieldValue(reportData.targetRank), inline: true },
-            { name: ' Ссылки на проделанную работу', value: fieldValue(reportData.workLinks), inline: false },
-            { name: ' Инструктор', value: reportData.isInstructor === 'yes' ? 'Да' : 'Нет', inline: true }
-          ]),
-          { name: ' Отправитель', value: DISCORD_ID_PATTERN.test(applicantId) ? `<@${applicantId}>` : 'Discord ID не указан', inline: true },
-          { name: ' Discord ID', value: fieldValue(applicantId, 'Не указан'), inline: true },
-          { name: ' Решение', value: 'Одобрено', inline: true },
-          { name: ' Проверил', value: `<@${reviewerId}>`, inline: true }
-        ],
-        footer: { text: 'Suspect Forms • HR Audit', ...(originalEmbed.footer?.icon_url ? { icon_url: originalEmbed.footer.icon_url } : {}) },
-        timestamp: item.resolvedAt || new Date().toISOString()
-      };
+      const updatedEmbed = buildApprovedReportEmbed({ item, sourceMessage, applicantId, reviewerId });
 
       let patchResponse;
       try {
@@ -695,7 +532,6 @@ async function sendDecision(item, reviewer, decision, reason) {
       reason: promotionResult.reason || null
     };
   }
-  const profileReportUrl = `[Открыть заявку в кадровом аудите №${item.number}](${(process.env.NEXT_PUBLIC_SITE_URL || 'https://suspect-famq.ru').replace(/\/$/, '')}/audit?id=${encodeURIComponent(item.id)})`;
 
   // Update the original Discord card for every HR form using PATCH.
   if (item.type !== 'promotion') {
@@ -734,73 +570,7 @@ async function sendDecision(item, reviewer, decision, reason) {
       const originalMessage = await response.json();
       const embeds = Array.isArray(originalMessage.embeds) ? originalMessage.embeds : [];
       const originalEmbed = embeds[0] || {};
-      const reportData = item.data && typeof item.data === 'object' ? item.data : {};
-      const fieldValue = (value, fallback = 'Не указано') => {
-        const text = typeof value === 'string' ? value.trim() : '';
-        return (text || fallback).slice(0, 1024);
-      };
-      const fieldLabels = {
-        fullName: 'Имя и статик', department: 'Отдел', currentRank: 'Текущий ранг', targetRank: 'Запрашиваемый ранг',
-        isInstructor: 'Назначение инструктором', workLinks: 'Ссылки на проделанную работу', rankRange: 'Диапазон рангов',
-        workLink: 'Ссылка на проделанную работу', reportLink: 'Ссылка на отчёт', rank: 'Текущий ранг',
-        currentDepartment: 'Текущий отдел', targetDepartment: 'Новый отдел', reason: 'Причина',
-        approvalProof: 'Подтверждение одобрения', rankProof: 'Подтверждение ранга', age: 'Возраст', experience: 'Опыт',
-        lawKnowledge: 'Знание законов', passport: 'Паспорт', militaryId: 'Военный билет', medical: 'Медицинская карта',
-        screenshot: 'Скриншот', rankAtDismissal: 'Ранг на момент увольнения', wasWarned: 'Было ли взыскание',
-        stateFractionsProof: 'Одобрение State Fractions', dbWhatIs: 'Вопросы DB', dbExperience: 'Опыт DB',
-        dbExamples: 'Примеры DB', dbServers: 'Серверы DB', dbKnowledge: 'Знания DB', dbLawKnowledge: 'Знание законов DB',
-        swatShooting: 'Стрельба SWAT', swatRollback: 'Откат SWAT'
-      };
-      // Показываем только поля, которые реально задействованы в заявке этого типа
-      // (схемы форм — единый источник правды вместе с сайтом), плюс условные панели DB/SWAT.
-      const schema = AUDIT_FORM_SCHEMAS[item.type];
-      const submittedEntries = schema
-        ? [...schema.fields, ...Object.keys(schema.conditional || {})]
-            .filter(key => {
-              const value = reportData[key];
-              if (value === null || value === undefined || String(value).trim() === '') return false;
-              const condition = schema.conditional?.[key];
-              if (condition && !condition(reportData)) return false;
-              return true;
-            })
-            .map(key => [key, reportData[key]])
-        : Object.entries(reportData).filter(([key, rawValue]) => key !== 'fullName' && rawValue !== null && rawValue !== undefined && String(rawValue).trim() !== '');
-      const submittedFields = submittedEntries.map(([key, rawValue]) => {
-        let value = rawValue;
-        if (['department', 'currentDepartment', 'targetDepartment'].includes(key)) value = getDepartment(rawValue)?.name || rawValue;
-        if (['isInstructor', 'wasWarned'].includes(key)) value = rawValue === 'yes' ? 'Да' : rawValue === 'no' ? 'Нет' : rawValue;
-        if (value && typeof value === 'object') value = JSON.stringify(value);
-        return { name: fieldLabels[key] || key, value: fieldValue(String(value ?? '')), inline: false };
-      });
-      const decisionFields = [
-        ...submittedFields,
-        { name: 'Отправитель', value: DISCORD_ID_PATTERN.test(applicantId) ? '<@' + applicantId + '>' : 'Discord ID не указан', inline: true },
-        { name: 'Discord ID', value: fieldValue(applicantId, 'Не указан'), inline: true },
-        { name: 'Решение', value: accepted ? 'Одобрено' : 'Отклонено', inline: true },
-        { name: 'Проверил', value: '<@' + reviewerId + '>', inline: true },
-        ...(!accepted && reason ? [{ name: 'Причина отказа', value: fieldValue(reason), inline: false }] : [])
-      ].slice(0, 25);
-      const updatedEmbed = {
-        ...(originalEmbed.url ? { url: originalEmbed.url } : {}),
-        ...(originalEmbed.author?.name ? {
-          author: {
-            name: originalEmbed.author.name,
-            ...(originalEmbed.author.url ? { url: originalEmbed.author.url } : {}),
-            ...(originalEmbed.author.icon_url ? { icon_url: originalEmbed.author.icon_url } : {})
-          }
-        } : {}),
-        ...(originalEmbed.image?.url ? { image: { url: originalEmbed.image.url } } : {}),
-        ...(originalEmbed.thumbnail?.url ? { thumbnail: { url: originalEmbed.thumbnail.url } } : {}),
-        title: `${item.title || 'Заявка'} №${item.number}`,
-        color: accepted ? 0x4CAF50 : 0xDC3545,
-        description: profileReportUrl,
-        fields: decisionFields,
-        footer: {
-          text: 'Suspect Forms • HR Audit',
-          ...(originalEmbed.footer?.icon_url ? { icon_url: originalEmbed.footer.icon_url } : {})
-        },
-        timestamp: new Date().toISOString()
-      };
+      const updatedEmbed = buildAuditDecisionEmbed({ item, originalEmbed, accepted, applicantId, reviewerId, reason });
 
       response = await fetch(messageUrl.toString(), {
         method: 'PATCH',

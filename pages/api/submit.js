@@ -7,6 +7,7 @@ import { kv } from '../../lib/redis.js';
 import { acquireHrAuditLock } from '../../lib/hr-audit-locks';
 import { recordSubmissionHistory } from '../../lib/submission-history';
 import { canSubmitDuringGate } from '../../lib/submission-gate';
+import { buildPendingAuditEmbed, buildSubmissionEmbed, getFormTitle, PROMOTION_ROLE_MENTION, validateEmbed } from '../../lib/hr-audit-discord';
 import { 
   getDepartment, 
   getReportWebhook, 
@@ -188,20 +189,6 @@ function validateSubmission(type, data, leaveType) {
   return null;
 }
 
-function validateEmbed(embed) {
-  const fields = Array.isArray(embed.fields) ? embed.fields : [];
-  if (fields.length > 25) return 'Слишком много полей для отправки в Discord.';
-  let total = (embed.title || '').length + (embed.description || '').length +
-    (embed.footer?.text || '').length + (embed.author?.name || '').length;
-  for (const field of fields) {
-    if (!field.name || field.name.length > 256) return 'Название одного из полей превышает лимит Discord.';
-    if (!field.value || field.value.length > 1024) return 'Одно из полей превышает лимит Discord (1024 символа).';
-    total += field.name.length + field.value.length;
-  }
-  if (total > 6000) return 'Объём текста превышает лимит Discord для одного embed.';
-  return null;
-}
-
 async function sendToDiscord(webhookUrl, data, retries = 3, options = {}) {
   let lastError = null;
   const baseUrl = data.thread_id ? `${webhookUrl}?${new URLSearchParams({ thread_id: String(data.thread_id) })}` : webhookUrl;
@@ -347,7 +334,7 @@ export default async function handler(req, res) {
     webhookUrl = webhooks.leave;
     roleMentions = getRoleMentions(department);
     threadId = leaveType === 'ooc' ? '1577457431158726707' : '1577457461063979161';
-  } else { webhookUrl = webhooks.promotion; roleMentions = '<@&1562471950117240832>'; }
+  } else { webhookUrl = webhooks.promotion; roleMentions = PROMOTION_ROLE_MENTION; }
   if (!webhookUrl) return rejectSubmission(res, user, type, formData, leaveType, 500, 'Вебхук не настроен');
 
   if (!isWhitelisted) {
@@ -355,17 +342,7 @@ export default async function handler(req, res) {
     if (ipCount && parseInt(ipCount) >= 6) return rejectSubmission(res, user, type, formData, leaveType, 429, ' Слишком много с IP.');
   }
 
-  const baseEmbed = {
-    title: getFormTitle(type, department, targetDepartment, leaveType),
-    color: getFormColor(type),
-    author: { name: user.username, icon_url: `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png` },
-    fields: [
-      { name: ' Discord', value: `<@${user.id}>`, inline: true },
-      ...buildFields(type, department, targetDepartment, formData, leaveType, user.id)
-    ],
-    footer: { text: 'Suspect Forms • ' + new Date().toLocaleDateString('ru-RU') },
-    timestamp: new Date().toISOString()
-  };
+  const baseEmbed = buildSubmissionEmbed({ type, department, targetDepartment, leaveType, user, formData, weaponOptions: WEAPON_OPTIONS });
   const embedError = validateEmbed(baseEmbed);
   if (embedError) return rejectSubmission(res, user, type, formData, leaveType, 400, embedError);
 
@@ -467,14 +444,7 @@ return {number, 1}
         // Match the High-Rank workflow: the initial department webhook is a concise
         // notification. The complete form data is restored into this same message
         // when the HR reviewer accepts or rejects the application.
-        embed = {
-          ...baseEmbed,
-          description: `[Открыть заявку для одобрения или отклонения](${auditUrl})`,
-          fields: [
-            { name: ' Discord', value: `<@${user.id}>`, inline: true },
-            { name: ' Имя Фамилия + Статик', value: String(formData.fullName || 'Не указано').slice(0, 1024), inline: false }
-          ]
-        };
+        embed = buildPendingAuditEmbed(baseEmbed, auditUrl, user.id, formData.fullName);
         discordPayload.embeds = [embed];
 
         let storedBeforeSend = await kv.get(itemKey);
@@ -691,186 +661,4 @@ return {number, 1}
   }
 
   res.status(200).json({ success: true, ...(hrAuditNumber ? { number: hrAuditNumber } : {}), ...(publicWarning ? { warning: publicWarning } : {}) });
-}
-
-function getFormTitle(type, department, targetDepartment, leaveType) {
-  if (type === 'report') { const d = getDepartment(department); return ` Отчёт о повышении • ${d ? d.name : 'Отдел'}`; }
-  if (type === 'transfer') { const d = getDepartment(targetDepartment); return ` Запрос на перевод в ${d ? d.name : 'Отдел'}`; }
-  if (type === 'highrank') return ' Отчёт на повышение (Хай Ранги)';
-  if (type === 'resignation') return ' Заявление на увольнение';
-  if (type === 'reinstatement') return ' Восстановление в LSPD';
-  if (type === 'transfer-to-lspd') return ' Перевод в LSPD';
-  if (type === 'hiring') return ' Трудоустройство в LSPD';
-  if (type === 'weapon-request') return ' Запрос на спец вооружение';
-  if (type === 'premium') return ' Премия';
-  if (type === 'complaint') return ' ЖАЛОБА НА СОТРУДНИКА';
-  if (type === 'leave') return ` ${leaveType === 'ooc' ? 'OOC' : 'IC'} Отпуск`;
-  return ' Запрос на повышение';
-}
-
-function getFormColor(type) {
-  const c = { promotion:0x4CAF50, transfer:0x2196F3, report:0xFF9800, highrank:0xFF69B4, resignation:0xDC3545, reinstatement:0x9C27B0, 'transfer-to-lspd':0x00BCD4, hiring:0x4CAF50, 'weapon-request':0xFF5722, premium:0xFFD700, complaint:0xFF0000, leave:0x00BCD4 };
-  return c[type] || 0x5865F2;
-}
-
-function buildFields(type, department, targetDepartment, data, leaveType, userId) {
-  const base = [
-    { name: ' Отправитель', value: `<@${userId}>`, inline: true },
-    { name: ' Discord ID', value: userId, inline: true }
-  ];
-
-  if (type === 'complaint') {
-    return [
-      { name: ' На кого жалоба', value: data.targetName || '-', inline: false },
-      { name: ' Дата инцидента', value: data.incidentDate || '-', inline: false },
-      { name: ' Описание', value: (data.description || '-').slice(0, 1024), inline: false },
-      { name: ' Доказательства', value: (data.evidence || '-').slice(0, 1024), inline: false },
-      { name: ' Заявитель', value: data.complainantName || '-', inline: false },
-      { name: ' ID заявителя', value: userId, inline: false }
-    ];
-  }
-
-  if (type === 'premium') {
-    const lines = (data.participants || '').split('\n').filter(line => line.trim());
-    const rows = lines.map(line => {
-      const parts = line.split('|').map(part => part.trim());
-      return { name: parts[0] || '-', rank: parts[1] || '-', static: parts[2] || '-', weeks: parts[3] || '-' };
-    });
-
-    const names = rows.map(r => r.name).join('\n');
-    const ranks = rows.map(r => r.rank).join('\n');
-    const statics = rows.map(r => r.static).join('\n');
-    const weeks = rows.map(r => r.weeks).join('\n');
-
-    const dept = getDepartment(data.department);
-
-    return [
-      { name: ' Отдел', value: dept ? `${dept.name}` : 'Не указан', inline: false },
-      { name: ' Имена', value: `\`\`\`\n${names}\n\`\`\``, inline: true },
-      { name: ' Ранги', value: `\`\`\`\n${ranks}\n\`\`\``, inline: true },
-      { name: ' Static ID', value: `\`\`\`\n${statics}\n\`\`\``, inline: true },
-      { name: ' Недели', value: `\`\`\`\n${weeks}\n\`\`\``, inline: true },
-      { name: ' Заполнил', value: `<@${userId}>`, inline: false },
-      ...base
-    ];
-  }
-
-  if (type === 'leave') {
-    const d = getDepartment(department);
-    return [
-      { name: ' Тип отпуска', value: leaveType === 'ooc' ? ' OOC' : ' IC', inline: false },
-      { name: ' Имя Фамилия + Статик', value: data.fullName || 'Не указано', inline: false },
-      { name: ' Отдел', value: d ? d.name : (department || 'Не указан'), inline: false },
-      { name: ' Причина отпуска', value: data.reason || 'Не указано', inline: false },
-      { name: ' Дата начала', value: data.startDate || 'Не указано', inline: true },
-      { name: ' Дата окончания', value: data.endDate || 'Не указано', inline: true },
-      ...base
-    ];
-  }
-
-  if (type === 'report') {
-    const d = getDepartment(department);
-    return [
-      { name: ' Имя Фамилия + Статик', value: data.fullName || 'Не указано', inline: false },
-      { name: ' Отдел', value: d ? d.name : 'Не указан', inline: false },
-      { name: ' Текущий ранг', value: data.currentRank || 'Не указан', inline: false },
-      { name: ' Целевой ранг', value: data.targetRank || 'Не указан', inline: false },
-      { name: ' Инструктор', value: data.isInstructor === 'yes' ? ' Да' : ' Нет', inline: false },
-      { name: ' Ссылки на работу', value: data.workLinks || 'Не указаны', inline: false },
-      ...base
-    ];
-  }
-
-  if (type === 'promotion') return [
-    { name: ' Имя Фамилия + Статик', value: data.fullName || 'Не указано', inline: false },
-    { name: ' Диапазон рангов', value: data.rankRange || 'Не указано', inline: false },
-    { name: ' Ссылка на отчет', value: data.reportLink || 'Не указано', inline: false },
-    ...base
-  ];
-
-  if (type === 'highrank') return [
-    { name: ' Имя Фамилия + Статик', value: data.fullName || 'Не указано', inline: false },
-    { name: ' Диапазон рангов', value: data.rankRange || 'Не указано', inline: false },
-    { name: ' Ссылка на работу', value: data.workLink || 'Не указано', inline: false },
-    ...base
-  ];
-
-  if (type === 'resignation') return [
-    { name: ' Имя Фамилия + Статик', value: data.fullName || 'Не указано', inline: false },
-    { name: ' Ранг при увольнении', value: data.rankAtDismissal ? `${data.rankAtDismissal} ранг` : 'Не указан', inline: false },
-    { name: ' Скриншот планшета', value: data.screenshot || 'Не указано', inline: false },
-    ...base
-  ];
-
-  if (type === 'reinstatement') return [
-    { name: ' Имя Фамилия + Статик', value: data.fullName || 'Не указано', inline: false },
-    { name: ' Ранг на момент увольнения', value: data.rankAtDismissal || 'Не указан', inline: false },
-    { name: ' Доказательство ранга', value: data.rankProof || 'Не указано', inline: false },
-    { name: ' Уволен после Ban/Warn', value: data.wasWarned === 'yes' ? ' Да' : ' Нет', inline: false },
-    ...(data.wasWarned === 'yes' ? [{ name: ' Скрин одобрения State Fractions', value: data.stateFractionsProof || 'Не указано', inline: false }] : []),
-    ...base
-  ];
-
-  if (type === 'transfer-to-lspd') return [
-    { name: ' Имя Фамилия + Статик', value: data.fullName || 'Не указано', inline: false },
-    { name: ' Одобрение перевода от начальства', value: data.approvalProof || 'Не указано', inline: false },
-    { name: ' Доказательство ранга', value: data.rankProof || 'Не указано', inline: false },
-    ...base
-  ];
-
-  if (type === 'hiring') return [
-    { name: ' Имя Фамилия + Статик', value: data.fullName || 'Не указано', inline: false },
-    { name: ' Возраст (RP)', value: data.age || 'Не указан', inline: false },
-    { name: ' Опыт работы в гос. структурах', value: data.experience || 'Не указан', inline: false },
-    { name: ' Знание законов RP', value: (data.lawKnowledge||'?') + '/10', inline: false },
-    { name: ' Скриншот паспорта', value: data.passport || 'Не указано', inline: false },
-    { name: ' Скриншот военного билета', value: data.militaryId || 'Не указано', inline: false },
-    { name: ' Скриншот мед. справок', value: data.medical || 'Не указано', inline: false },
-    ...base
-  ];
-
-  if (type === 'weapon-request') {
-    const d = getDepartment(data.department);
-    const requestedWeapon = WEAPON_OPTIONS.find(item => item.value === data.weapon || item.label.trim() === String(data.weapon || '').trim());
-    return [
-      { name: ' Имя Фамилия + Статик', value: data.fullName || 'Не указано', inline: false },
-      { name: ' Отдел', value: d ? d.name : (data.department || 'Не указан'), inline: false },
-      { name: ' Ранг', value: data.rank || 'Не указан', inline: false },
-      { name: ' Запрашиваемое оружие', value: requestedWeapon ? requestedWeapon.label.trim() : 'Не указано', inline: false },
-      ...base
-    ];
-  }
-
-  if (type === 'transfer') {
-    const currentDept = getDepartment(data.currentDepartment);
-    const targetDept = getDepartment(targetDepartment);
-    const f = [
-      { name: ' Имя Фамилия + Статик', value: data.fullName || 'Не указано', inline: false },
-      { name: ' Ваш ранг', value: data.rank || 'Не указан', inline: false },
-      { name: ' Текущий отдел', value: currentDept ? currentDept.name : (data.currentDepartment || 'Не указано'), inline: false },
-      { name: ' Желаемый отдел', value: targetDept ? targetDept.name : (targetDepartment || 'Не указано'), inline: false },
-      { name: ' Причина перевода', value: data.reason || 'Не указано', inline: false }
-    ];
-
-    // === DB ===
-    if (targetDepartment === 'db') f.push(
-      { name: ' Чем занимается DB?', value: data.dbWhatIs || 'Не указано', inline: false },
-      { name: ' Опыт работы в DB?', value: data.dbExperience || 'Не указано', inline: false },
-      { name: ' Примеры работ', value: data.dbExamples || 'Не указано', inline: false },
-      { name: ' Серверы с DB', value: data.dbServers || 'Не указано', inline: false },
-      { name: ' Знания по работе DB (1-10)', value: (data.dbKnowledge || '?') + '/10', inline: false },
-      { name: ' Знания по законке (1-10)', value: (data.dbLawKnowledge || '?') + '/10', inline: false }
-    );
-
-    // === SWAT ===
-    if (targetDepartment === 'swat') f.push(
-      { name: ' Уровень тулева и знания механик игры (0/10)', value: (data.swatShooting || '?') + '/10', inline: false },
-      { name: ' Откат с ГГ', value: data.swatRollback || 'Не указано', inline: false }
-    );
-
-    f.push(...base);
-    return f;
-  }
-
-  return [...base, ...Object.entries(data).map(([k,v]) => ({ name: k, value: String(v) || 'Не указано', inline: false }))];
 }
