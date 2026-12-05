@@ -102,99 +102,6 @@ test('builds titles for every supported submission type', () => {
   }
 });
 
-test('keeps decision evidence in one field instead of duplicating it in description', () => {
-  const cases = [
-    {
-      type: 'report',
-      data: {
-        department: 'cpd',
-        currentRank: '4',
-        targetRank: '5',
-        isInstructor: 'no',
-        workLinks: 'work-evidence'
-      },
-      fieldName: 'Ссылки на проделанную работу',
-      marker: 'work-evidence'
-    },
-    {
-      type: 'transfer',
-      data: {
-        rank: '4',
-        currentDepartment: 'cpd',
-        targetDepartment: 'pai',
-        reason: 'transfer-reason'
-      },
-      fieldName: 'Причина',
-      marker: 'transfer-reason'
-    },
-    {
-      type: 'hiring',
-      data: {
-        age: '25',
-        experience: 'Есть',
-        lawKnowledge: '8',
-        passport: 'passport-proof',
-        militaryId: 'military-proof',
-        medical: 'medical-proof'
-      },
-      fieldName: 'Паспорт',
-      marker: 'passport-proof'
-    },
-    {
-      type: 'reinstatement',
-      data: {
-        rankAtDismissal: '6',
-        rankProof: 'rank-proof',
-        wasWarned: 'no'
-      },
-      fieldName: 'Подтверждение ранга',
-      marker: 'rank-proof'
-    }
-  ];
-
-  for (const item of cases) {
-    const embed = buildDecision(item.type, item.data);
-    const matchingFields = embed.fields.filter(field => field.name === item.fieldName);
-    assert.equal(matchingFields.length, 1, item.type + ' field count');
-    assert.equal(matchingFields[0].value, item.marker, item.type + ' field value');
-    assert.equal(JSON.stringify(embed).split(item.marker).length - 1, 1, item.type + ' marker count');
-    assert.equal(embed.description.includes(item.marker), false, item.type + ' description');
-  }
-});
-
-test('includes only the conditional fields for the selected transfer department', () => {
-  const transferData = {
-    rank: '4',
-    currentDepartment: 'cpd',
-    targetDepartment: 'db',
-    reason: 'Перевод по служебной необходимости',
-    dbWhatIs: 'Описание DB',
-    dbExperience: 'Опыт DB',
-    dbExamples: 'Примеры DB',
-    dbServers: 'Серверы DB',
-    dbKnowledge: '9',
-    dbLawKnowledge: '8',
-    swatShooting: '10',
-    swatRollback: 'Откат SWAT'
-  };
-
-  const dbNames = getFieldNames(buildDecision('transfer', transferData));
-  for (const name of ['Вопросы DB', 'Опыт DB', 'Примеры DB', 'Серверы DB', 'Знания DB', 'Знание законов DB']) {
-    assert.equal(dbNames.includes(name), true, name + ' should be included');
-  }
-  for (const name of ['Стрельба SWAT', 'Откат SWAT']) {
-    assert.equal(dbNames.includes(name), false, name + ' should be excluded for DB');
-  }
-
-  const swatNames = getFieldNames(buildDecision('transfer', { ...transferData, targetDepartment: 'swat' }));
-  for (const name of ['Стрельба SWAT', 'Откат SWAT']) {
-    assert.equal(swatNames.includes(name), true, name + ' should be included');
-  }
-  for (const name of ['Вопросы DB', 'Опыт DB', 'Примеры DB', 'Серверы DB', 'Знания DB', 'Знание законов DB']) {
-    assert.equal(swatNames.includes(name), false, name + ' should be excluded for SWAT');
-  }
-});
-
 test('adds a single refusal reason to a rejected promotion request', () => {
   const reason = 'Недостаточно доказательств';
   const embed = buildPromotionDecisionEmbed({
@@ -246,3 +153,11 @@ test('enforces Discord embed field limits used by the builders', () => {
     /Слишком много полей/
   );
 });
+
+test('decision embeds show only sender and reviewer fields', () => {
+  const embed = buildDecision(buildDecisionType('resignation'), { screenshot: 'proof' }, false, 'Причина отказа');
+  const names = getFieldNames(embed);
+  assert.deepEqual(names, ['Отправитель', 'Проверяющий', 'Причина отказа']);
+});
+
+function buildDecisionType(type) { return type; }
