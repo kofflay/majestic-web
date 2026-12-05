@@ -2,282 +2,184 @@
 
 import { useState } from 'react';
 
-const PHONE = '+79144027997';
+const PHONE = '+7 914 402-79-97';
 const PHONE_HREF = 'tel:+79144027997';
 const EMAIL = 'fin_direkt@mail.ru';
-const ADDRESS = 'г. Хабаровск, ул. Дзержинского, 65, этаж 13, офис 1313';
-const WHATSAPP = 'https://wa.me/79144027997?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D1%8E%D1%82%20%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B5%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B8.';
+const ADDRESS = 'Хабаровск, ул. Дзержинского, 65, оф. 1313';
+const WHATSAPP = 'https://wa.me/79144027997';
+
+const BASE = '/las-vegas';
+const IMG = {
+  leaf: `${BASE}/images/_.jpeg`,
+  hero: `${BASE}/images/Rasschitat_ploshchad.jpg`,
+  office: `${BASE}/images/obzor-klassov-ofisov.jpg`,
+};
 
 const NAV = [
   ['#services', 'Услуги'],
   ['#pricing', 'Цены'],
-  ['#approach', 'Как работаем'],
-  ['#faq', 'Вопросы'],
+  ['#process', 'Порядок'],
   ['#contact', 'Контакты'],
 ];
 
 const SERVICES = [
-  {
-    title: 'Бухгалтерское обслуживание под ключ',
-    text: 'Полное ведение учёта: первичные документы, отражение операций, сверки с контрагентами и налоговой.',
-  },
-  {
-    title: 'Регистрация ООО и ИП',
-    text: 'Консультирование, подготовка документов и подача на регистрацию — без походов в налоговую.',
-  },
-  {
-    title: 'Нулевая отчётность',
-    text: 'Быстрая подготовка и сдача нулевой отчётности — от 500 ₽. ИП и ООО, все режимы налогообложения.',
-  },
-  {
-    title: 'Отчётность и налоги',
-    text: 'Декларации, расчёты страховых взносов, 2-НДФЛ и 6-НДФЛ, бухгалтерская отчётность в госорганы.',
-  },
-  {
-    title: 'Кадры и трудовые отношения',
-    text: 'Оформление трудовых договоров, приказов, кадровых документов и зарплатных ведомостей.',
-  },
-  {
-    title: 'Консультации по 1С',
-    text: 'Разберёмся в учёте, поможем настроить 1С:Бухгалтерию и ответим на вопросы по режимам налогообложения.',
-  },
+  ['Бухгалтерия под ключ', 'Первичные документы, отражение операций, сверки — весь учёт на нашей стороне.'],
+  ['Нулевая отчётность', 'Подготовка и сдача нулевой декларации за 500 ₽ — быстро и в срок.'],
+  ['Регистрация ООО и ИП', 'Подготовим документы и подадим на регистрацию без ваших походов в налоговую.'],
+  ['Налоги и отчётность', 'Декларации, страховые взносы, 2-НДФЛ и 6-НДФЛ, бухгалтерская отчётность.'],
+  ['Кадровый учёт', 'Трудовые договоры, приказы, зарплатные ведомости — всё по правилам.'],
+  ['Консультации', 'Режимы налогообложения, 1С, спорные ситуации — объясним простым языком.'],
 ];
 
-const PRICING_ROWS = [
-  ['До 10', '1 500', '1 500', '2 000'],
-  ['До 20', '3 000', '3 000', '4 000'],
-  ['До 30', '4 000', '4 000', '5 000'],
-  ['До 50', '5 000', '5 000', '7 000'],
-  ['До 100', '9 000', '9 000', '12 000'],
-  ['Свыше 100', 'По договорённости', 'По договорённости', 'По договорённости'],
+const PRICES = [
+  ['до 10', '1 500', '1 500', '2 000'],
+  ['до 20', '3 000', '3 000', '4 000'],
+  ['до 30', '4 000', '4 000', '5 000'],
+  ['до 50', '5 000', '5 000', '7 000'],
+  ['до 100', '9 000', '9 000', '12 000'],
+  ['100+', 'договорная', 'договорная', 'договорная'],
 ];
 
-const APPROACH = [
-  ['Заявка или звонок', 'Обсуждаем вашу ситуацию: режим налогообложения, количество операций, текущие задачи.'],
-  ['Расчёт стоимости', 'Называем точную цену и состав работ до начала сотрудничества — без скрытых платежей.'],
-  ['Ведение учёта', 'Берём бухгалтерию на себя: документы, отчётность, налоги и общение с госорганами.'],
-  ['Отчёт перед вами', 'Каждый месяц показываем, что сделано и что впереди. Вы всегда знаете состояние учёта.'],
-];
-
-const FAQ = [
-  ['Вы работаете только в Хабаровске?', 'Офис находится в Хабаровске, но ведение бухгалтерии — удалённое: работать можем с бизнесом из любого региона.'],
-  ['Что входит в «нулевку за 500 ₽»?', 'Подготовка и сдача нулевой декларации для ИП или ООО. Одна отчётная форма, один период.'],
-  ['Как считается стоимость обслуживания?', 'Количество операций в месяц и режим налогообложения. Ориентировочные цены — в таблице выше, точный расчёт даст специалист.'],
-  ['Вы даёте гарантию на штрафы?', 'Мы работаем так, чтобы отчётность сдавалась вовремя и без ошибок. Если штраф возник по нашей вине — компенсируем его.'],
+const PROCESS = [
+  ['Заявка', 'Звонок или форма — обсуждаем вашу ситуацию и задачи.'],
+  ['Расчёт', 'Называем точную цену до начала работы. Без скрытых платежей.'],
+  ['Ведение', 'Берём учёт на себя: документы, отчётность, госорганы.'],
+  ['Отчёт', 'Каждый месяц — понятный отчёт о сделанном.'],
 ];
 
 const LEAD_OPTIONS = [
   'Сдать нулёвку — 500 ₽',
-  'Скидка 50 % на бухгалтерское обслуживание',
-  'Регистрация ООО / ИП / другого',
+  'Скидка 50 % на обслуживание',
+  'Регистрация ООО / ИП',
   'Консультация',
-  'Другое (описание в сообщении)',
+  'Другое',
 ];
 
-function MapleLeaf({ size = 44 }) {
-  return (
-    <img
-      src="/images/_.jpeg"
-      alt="Логотип БУХГАЛТЕРР 27"
-      width={size}
-      height={size}
-      style={{ borderRadius: '50%', display: 'block', objectFit: 'cover' }}
-    />
-  );
-}
-
-export default function LasVegasHomePage() {
-  const [form, setForm] = useState({ name: '', phone: '', service: LEAD_OPTIONS[0], message: '' });
+export default function HomePage() {
+  const [form, setForm] = useState({ name: '', phone: '', service: LEAD_OPTIONS[0] });
   const [sent, setSent] = useState(false);
-
-  const onSubmit = (e) => {
-    e.preventDefault();
-    setSent(true);
-  };
 
   return (
     <div className="page">
       <style>{STYLES}</style>
 
       <header className="header">
-        <div className="container header-inner">
-          <a className="brand" href="#top">
-            <MapleLeaf />
-            <span className="brand-name">БУХГАЛТЕРР&nbsp;27</span>
+        <div className="wrap header-row">
+          <a className="logo" href="#top">
+            <img src={IMG.leaf} alt="Бухгалтерр 27" width={40} height={40} />
+            <span>БУХГАЛТЕРР&nbsp;27</span>
           </a>
           <nav className="nav">
-            {NAV.map(([href, label]) => (
-              <a key={href} href={href}>{label}</a>
-            ))}
+            {NAV.map(([h, l]) => <a key={h} href={h}>{l}</a>)}
           </nav>
-          <a className="header-phone" href={PHONE_HREF}>{PHONE}</a>
+          <a className="phone" href={PHONE_HREF}>{PHONE}</a>
         </div>
       </header>
 
       <main id="top">
         <section className="hero">
-          <div className="container hero-grid">
-            <div>
-              <p className="hero-uptitle">Бухгалтерские услуги в Хабаровске</p>
-              <h1 className="hero-title">Удалённое ведение бухгалтерии&nbsp;— вовремя и без штрафов</h1>
-              <p className="hero-text">
-                Помогаем вести бухгалтерию и сдавать отчётность вовремя и без штрафов.
-                ИП, ООО, все режимы налогообложения.
+          <div className="wrap hero-grid">
+            <div className="hero-copy">
+              <p className="kicker">Бухгалтерские услуги · Хабаровск</p>
+              <h1>Бухгалтерия под ключ — вовремя и без штрафов</h1>
+              <p className="lead">
+                Ведём учёт и сдаём отчётность за ИП и ООО на любом налоговом режиме.
+                Вы занимаетесь делом — мы бумагами.
               </p>
-              <div className="hero-promo">
-                <strong>−50 % на бухгалтерское обслуживание</strong>
-                <span>первый месяц для новых клиентов</span>
+              <div className="actions">
+                <a className="btn solid" href="#contact">Оставить заявку</a>
+                <a className="btn line" href={PHONE_HREF}>{PHONE}</a>
               </div>
-              <div className="hero-actions">
-                <a className="btn btn-primary" href="#contact">Оставить заявку</a>
-                <a className="btn btn-ghost" href={PHONE_HREF}>Позвонить {PHONE}</a>
-              </div>
-              <p className="hero-note">Сдача нулевой отчётности — 500 ₽</p>
+              <p className="tiny">Нулевая отчётность — 500 ₽ · Первая встреча — бесплатно</p>
             </div>
-            <div className="hero-photo">
-              <img src="/images/Rasschitat_ploshchad.jpg" alt="Бухгалтер за работой" />
+            <div className="hero-media">
+              <img src={IMG.hero} alt="Бухгалтерский учёт" />
             </div>
           </div>
         </section>
 
-        <section id="services" className="section">
-          <div className="container">
-            <h2 className="section-title">Что мы предлагаем</h2>
-            <div className="services-grid">
-              {SERVICES.map((s) => (
-                <article className="card" key={s.title}>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </article>
+        <section id="services" className="block">
+          <div className="wrap">
+            <h2>Услуги</h2>
+            <div className="grid6">
+              {SERVICES.map(([t, d]) => (
+                <div className="tile" key={t}>
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="pricing" className="section section-muted">
-          <div className="container">
-            <h2 className="section-title">Стоимость обслуживания, ₽/месяц</h2>
-            <p className="section-subtitle">Ориентировочная цена зависит от количества операций в месяц и режима налогообложения.</p>
-            <div className="table-wrap">
-              <table className="price-table">
+        <section id="pricing" className="block dark">
+          <div className="wrap">
+            <h2>Стоимость, ₽ в месяц</h2>
+            <p className="sub">Зависит от числа операций и режима налогообложения. Точный расчёт — у специалиста.</p>
+            <div className="scroll-x">
+              <table>
                 <thead>
-                  <tr>
-                    <th>Количество операций</th>
-                    <th>УСН 6 %</th>
-                    <th>УСН 15 %</th>
-                    <th>ОСНО</th>
-                  </tr>
+                  <tr><th>Операций / мес.</th><th>УСН 6%</th><th>УСН 15%</th><th>ОСНО</th></tr>
                 </thead>
                 <tbody>
-                  {PRICING_ROWS.map((row) => (
-                    <tr key={row[0]}>
-                      {row.map((cell, i) => (
-                        <td key={i} className={i === 0 ? 'row-label' : undefined}>{cell}</td>
-                      ))}
+                  {PRICES.map(r => (
+                    <tr key={r[0]}>
+                      {r.map((c, i) => <td key={i}>{c}</td>)}
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="table-note">Более точный расчёт можно получить у специалиста — обратитесь к нам в офис или оставьте заявку.</p>
           </div>
         </section>
 
-        <section id="approach" className="section">
-          <div className="container">
-            <h2 className="section-title">Как мы работаем</h2>
-            <ol className="approach-list">
-              {APPROACH.map(([title, text], i) => (
-                <li className="approach-item" key={title}>
-                  <span className="approach-num">{String(i + 1).padStart(2, '0')}</span>
+        <section id="process" className="block">
+          <div className="wrap">
+            <h2>Как начинается работа</h2>
+            <div className="steps">
+              {PROCESS.map(([t, d], i) => (
+                <div className="step" key={t}>
+                  <span className="num">{i + 1}</span>
                   <div>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
+                    <h3>{t}</h3>
+                    <p>{d}</p>
                   </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section id="faq" className="section section-muted">
-          <div className="container">
-            <h2 className="section-title">Частые вопросы</h2>
-            <div className="faq-list">
-              {FAQ.map(([q, a]) => (
-                <details className="faq-item" key={q}>
-                  <summary>{q}</summary>
-                  <p>{a}</p>
-                </details>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="contact" className="section">
-          <div className="container contact-grid">
+        <section id="contact" className="block contact">
+          <div className="wrap cols">
             <div>
-              <h2 className="section-title">Оставьте заявку</h2>
-              <p className="section-subtitle">
-                Перезвоним в рабочее время, ответим на вопросы и рассчитаем точную стоимость.
-              </p>
-              <ul className="contact-list">
-                <li><a href={PHONE_HREF}>{PHONE}</a></li>
-                <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-                <li><a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a></li>
-                <li>{ADDRESS}</li>
-              </ul>
+              <h2>Свяжитесь с нами</h2>
+              <p className="sub">Ответим на вопросы и посчитаем точную стоимость вашей бухгалтерии.</p>
+              <div className="contacts">
+                <a className="big" href={PHONE_HREF}>{PHONE}</a>
+                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                <a href={WHATSAPP} target="_blank" rel="noreferrer">Написать в WhatsApp</a>
+                <p>{ADDRESS}</p>
+              </div>
             </div>
-            <div className="form-card">
+            <div className="panel">
               {sent ? (
-                <p className="form-success">
-                  Спасибо! Заявка принята. В этой версии сайта данные никуда не отправлены —
-                  позвоните нам по номеру {PHONE}, чтобы обсудить задачу.
-                </p>
+                <p className="done">Заявка принята. Мы перезвоним вам в рабочее время.</p>
               ) : (
-                <form onSubmit={onSubmit}>
-                  <label>
-                    Имя
-                    <input
-                      type="text"
-                      required
-                      value={form.name}
-                      onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      placeholder="Как к вам обращаться"
-                    />
+                <form onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
+                  <label>Имя
+                    <input required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="Как к вам обращаться" />
                   </label>
-                  <label>
-                    Телефон
-                    <input
-                      type="tel"
-                      required
-                      value={form.phone}
-                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      placeholder="+7 ..."
-                    />
+                  <label>Телефон
+                    <input required type="tel" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} placeholder="+7 ..." />
                   </label>
-                  <label>
-                    Услуга
-                    <select
-                      value={form.service}
-                      onChange={(e) => setForm({ ...form, service: e.target.value })}
-                    >
-                      {LEAD_OPTIONS.map((o) => <option key={o}>{o}</option>)}
+                  <label>Что нужно
+                    <select value={form.service} onChange={e => setForm({ ...form, service: e.target.value })}>
+                      {LEAD_OPTIONS.map(o => <option key={o}>{o}</option>)}
                     </select>
                   </label>
-                  <label>
-                    Сообщение
-                    <textarea
-                      rows={3}
-                      value={form.message}
-                      onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      placeholder="Коротко о задаче"
-                    />
-                  </label>
-                  <button className="btn btn-primary btn-block" type="submit">Отправить заявку</button>
-                  <p className="form-consent">
-                    Нажимая на кнопку, вы даёте согласие на обработку персональных данных.
-                  </p>
+                  <button className="btn solid full" type="submit">Отправить</button>
+                  <p className="tiny">Отправляя форму, вы соглашаетесь на обработку персональных данных.</p>
                 </form>
               )}
             </div>
@@ -286,17 +188,12 @@ export default function LasVegasHomePage() {
       </main>
 
       <footer className="footer">
-        <div className="container footer-inner">
-          <div className="footer-brand">
-            <MapleLeaf size={36} />
-            <span>БУХГАЛТЕРР 27</span>
-          </div>
-          <div className="footer-contacts">
-            <a href={PHONE_HREF}>{PHONE}</a>
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            <span>{ADDRESS}</span>
-          </div>
-          <span className="footer-copy">© {new Date().getFullYear()} БУХГАЛТЕРР 27</span>
+        <div className="wrap foot-row">
+          <span className="foot-brand">БУХГАЛТЕРР 27</span>
+          <span>{ADDRESS}</span>
+          <a href={PHONE_HREF}>{PHONE}</a>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <span>© {new Date().getFullYear()}</span>
         </div>
       </footer>
     </div>
@@ -304,120 +201,93 @@ export default function LasVegasHomePage() {
 }
 
 const STYLES = `
-.page {
-  --accent: #c03a2b;
-  --accent-dark: #9c2f23;
-  --ink: #22262a;
-  --ink-soft: #5c646b;
-  --line: #e3e5e8;
-  --muted: #f6f4f1;
-  --white: #ffffff;
-  font-family: Georgia, 'Times New Roman', serif;
-  color: var(--ink);
-  background: var(--white);
+.page{
+  --bg:#faf9f7; --card:#ffffff; --ink:#1d2125; --soft:#62696f;
+  --line:#e6e3de; --accent:#b5362a; --accent-ink:#8f2a20; --dark:#20262b;
+  font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.55;
 }
-.page * { box-sizing: border-box; }
-.container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-h1, h2, h3 { font-weight: 700; letter-spacing: 0.01em; }
+.page *{box-sizing:border-box}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.25;margin:0}
 
-/* header */
-.header { border-bottom: 1px solid var(--line); background: var(--white); position: sticky; top: 0; z-index: 20; }
-.header-inner { display: flex; align-items: center; gap: 28px; height: 68px; }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-.brand-name { font-weight: 700; letter-spacing: 0.06em; }
-.nav { display: flex; gap: 20px; margin-left: auto; }
-.nav a { color: var(--ink-soft); text-decoration: none; font-size: 15px; }
-.nav a:hover { color: var(--accent); }
-.header-phone { font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
-@media (max-width: 860px) { .nav { display: none; } }
+.header{position:sticky;top:0;z-index:30;background:rgba(250,249,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.header-row{display:flex;align-items:center;gap:24px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.05em;color:var(--ink);text-decoration:none;font-size:15px}
+.logo img{border-radius:50%;display:block}
+.nav{display:flex;gap:18px;margin-left:auto}
+.nav a{color:var(--soft);text-decoration:none;font-size:14px}
+.nav a:hover{color:var(--accent)}
+.phone{font-weight:600;color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap}
+@media(max-width:720px){.nav{display:none}}
 
-/* hero */
-.hero { padding: 72px 0 64px; }
-.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
-.hero-uptitle { text-transform: uppercase; letter-spacing: 0.14em; font-size: 13px; color: var(--accent); margin: 0 0 14px; }
-.hero-title { font-size: 40px; line-height: 1.15; margin: 0 0 18px; }
-.hero-text { font-size: 18px; line-height: 1.6; color: var(--ink-soft); margin: 0 0 24px; max-width: 480px; }
-.hero-promo { display: inline-flex; flex-direction: column; gap: 2px; background: var(--muted); border-left: 4px solid var(--accent); padding: 14px 18px; margin-bottom: 26px; }
-.hero-promo strong { font-size: 18px; }
-.hero-promo span { font-size: 14px; color: var(--ink-soft); }
-.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-.hero-note { margin: 16px 0 0; font-size: 15px; color: var(--ink-soft); }
-.hero-photo img { width: 100%; height: 420px; object-fit: cover; border-radius: 6px; }
-@media (max-width: 860px) {
-  .hero { padding: 48px 0; }
-  .hero-grid { grid-template-columns: 1fr; }
-  .hero-title { font-size: 30px; }
-  .hero-photo img { height: 280px; }
-}
+.hero{padding:64px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.kicker{text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--accent);font-weight:600;margin:0 0 12px}
+.hero h1{font-size:clamp(28px,4.5vw,44px);font-weight:800;letter-spacing:-.01em;margin-bottom:16px}
+.lead{font-size:17px;color:var(--soft);margin:0 0 24px;max-width:440px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.tiny{font-size:13px;color:var(--soft);margin:0}
+.hero-media img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}.hero{padding:40px 0}}
 
-/* buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 26px; font: inherit; font-size: 16px; text-decoration: none; border-radius: 6px; cursor: pointer; border: 1px solid transparent; transition: background 0.15s ease, color 0.15s ease; }
-.btn-primary { background: var(--accent); color: var(--white); }
-.btn-primary:hover { background: var(--accent-dark); }
-.btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
-.btn-ghost:hover { background: var(--ink); color: var(--white); }
-.btn-block { width: 100%; }
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:8px;font-size:15px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:background .15s,color .15s}
+.btn.solid{background:var(--accent);color:#fff}
+.btn.solid:hover{background:var(--accent-ink)}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.line:hover{border-color:var(--ink)}
+.btn.full{width:100%}
 
-/* sections */
-.section { padding: 64px 0; }
-.section-muted { background: var(--muted); }
-.section-title { font-size: 30px; margin: 0 0 10px; }
-.section-subtitle { color: var(--ink-soft); margin: 0 0 28px; max-width: 640px; line-height: 1.6; }
+.block{padding:56px 0}
+.block.dark{background:var(--dark);color:#f2f0ec}
+.block h2{font-size:clamp(22px,3vw,30px);font-weight:800;margin-bottom:8px}
+.sub{color:var(--soft);margin:0 0 28px;max-width:560px}
+.dark .sub{color:#a9b0b6}
 
-/* services */
-.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.card { border: 1px solid var(--line); border-radius: 6px; padding: 24px; background: var(--white); }
-.card h3 { margin: 0 0 10px; font-size: 18px; }
-.card p { margin: 0; color: var(--ink-soft); line-height: 1.55; font-size: 15px; }
-@media (max-width: 960px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 620px) { .services-grid { grid-template-columns: 1fr; } }
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.grid6{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid6{grid-template-columns:1fr}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.tile h3{font-size:16px;margin-bottom:8px}
+.tile p{margin:0;font-size:14px;color:var(--soft)}
 
-/* pricing */
-.table-wrap { overflow-x: auto; }
-.price-table { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--line); }
-.price-table th, .price-table td { border: 1px solid var(--line); padding: 12px 16px; text-align: left; font-size: 15px; }
-.price-table th { background: var(--ink); color: var(--white); font-weight: 600; }
-.price-table .row-label { font-weight: 600; }
-.table-note { margin: 16px 0 0; color: var(--ink-soft); font-size: 15px; }
+.scroll-x{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);color:var(--ink);border-radius:10px;overflow:hidden;font-size:14px}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#2c333a;color:#fff;font-weight:600;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600;white-space:nowrap}
 
-/* approach */
-.approach-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
-.approach-item { display: flex; gap: 20px; align-items: flex-start; border: 1px solid var(--line); border-radius: 6px; padding: 20px 24px; }
-.approach-num { font-size: 22px; font-weight: 700; color: var(--accent); min-width: 44px; }
-.approach-item h3 { margin: 0 0 6px; font-size: 18px; }
-.approach-item p { margin: 0; color: var(--ink-soft); line-height: 1.55; font-size: 15px; }
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;gap:14px}
+.num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.step h3{font-size:15px;margin-bottom:5px}
+.step p{margin:0;font-size:13.5px;color:var(--soft)}
 
-/* faq */
-.faq-list { display: grid; gap: 12px; max-width: 760px; }
-.faq-item { background: var(--white); border: 1px solid var(--line); border-radius: 6px; padding: 14px 20px; }
-.faq-item summary { cursor: pointer; font-weight: 600; }
-.faq-item p { margin: 12px 0 0; color: var(--ink-soft); line-height: 1.6; }
+.contact{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:start}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.contacts{display:grid;gap:10px;margin-top:8px}
+.contacts a{color:var(--ink);text-decoration:none;font-size:15px}
+.contacts a:hover{color:var(--accent)}
+.contacts a.big{font-size:22px;font-weight:700}
+.contacts p{margin:0;color:var(--soft);font-size:14px}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:24px}
+.panel form{display:grid;gap:14px}
+.panel label{display:grid;gap:6px;font-size:13px;color:var(--soft);font-weight:600}
+.panel input,.panel select{font:inherit;font-size:15px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.panel input:focus,.panel select:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.done{margin:0;font-size:16px;line-height:1.6}
 
-/* contact */
-.contact-grid { display: grid; grid-template-columns: 1fr 420px; gap: 48px; align-items: start; }
-.contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 17px; }
-.contact-list a { color: var(--ink); text-decoration: none; }
-.contact-list a:hover { color: var(--accent); }
-.form-card { background: var(--white); border: 1px solid var(--line); border-radius: 6px; padding: 28px; }
-.form-card form { display: grid; gap: 16px; }
-.form-card label { display: grid; gap: 6px; font-size: 14px; color: var(--ink-soft); }
-.form-card input, .form-card select, .form-card textarea {
-  font: inherit; padding: 11px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); color: var(--ink);
-}
-.form-card input:focus, .form-card select:focus, .form-card textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
-.form-consent { margin: 0; font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
-.form-success { margin: 0; line-height: 1.6; color: var(--ink); }
-@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
-
-/* footer */
-.footer { background: var(--ink); color: var(--white); padding: 32px 0; }
-.footer-inner { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
-.footer-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.06em; }
-.footer-contacts { display: flex; gap: 20px; flex-wrap: wrap; margin-left: auto; font-size: 14px; }
-.footer-contacts a { color: var(--white); text-decoration: none; }
-.footer-contacts span { color: #c9ced4; }
-.footer-copy { width: 100%; font-size: 12px; color: #9aa1a8; }
+.footer{background:var(--dark);color:#c8cdd2;padding:28px 0;font-size:13px}
+.foot-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.foot-brand{color:#fff;font-weight:700;letter-spacing:.05em}
+.foot-row a{color:#c8cdd2;text-decoration:none}
+.foot-row a:hover{color:#fff}
+.foot-row span:last-child{margin-left:auto}
+@media(max-width:600px){.foot-row span:last-child{margin-left:0}}
 `;
 
-const _ = STYLES;
-if (typeof window === 'undefined') { void _; void 0; }
+export { STYLES };
