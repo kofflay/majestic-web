@@ -396,9 +396,7 @@ async function publishPersonnelAudit(item, reviewer, decision) {
       color: 0x292a2f,
       description: [
         item.type === 'resignation' ? '' :
-        item.type === 'transfer' || item.type === 'transfer-to-lspd' ? `Причина перевода: ${evidenceLink || textValue(data.reason || data.approvalProof)}` :
-        item.type === 'hiring' ? `Основание трудоустройства: ${evidenceLink || textValue(data.passport)}` :
-        item.type === 'reinstatement' ? `Причина восстановления: ${evidenceLink || textValue(data.rankProof)}` : sourceDescription.slice(0, 500),
+        item.type === 'transfer' || item.type === 'transfer-to-lspd' || item.type === 'hiring' || item.type === 'reinstatement' ? '' : sourceDescription.slice(0, 500),
         item.type === 'resignation' ? `Уволен с ${rankValue} ранга` :
         item.type === 'report' ? `Повышен с ${textValue(data.currentRank)} ранга на ${textValue(data.targetRank)} ранг` :
         item.type === 'highrank' ? `Повышение: ${textValue(data.rankRange)}` : ''
