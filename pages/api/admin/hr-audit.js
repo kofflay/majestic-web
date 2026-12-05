@@ -4,7 +4,6 @@ import {
   buildAuditDecisionEmbed,
   buildAutomaticPromotionPayload,
   buildPersonnelAuditPayload,
-  buildDecisionIdentityFields,
   buildPromotionDecisionEmbed,
   DISCORD_ID_PATTERN
 } from '../../../lib/hr-audit-discord';
@@ -390,8 +389,7 @@ async function sendDecision(item, reviewer, decision, reason) {
       const response = await fetch(messageUrl.toString(), {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          // Clear the old status line; the decision is shown in the embed.
-          content: '',
+          content: `Запрос на повышение №${item.number}: ${accepted ? 'одобрен' : 'отклонён'}. Проверяющий: ${String(reviewer?.username || reviewerId)} (${reviewerId}). Сотрудник ID: ${applicantId}.`,
           embeds: [embed],
         }),
         signal: AbortSignal.timeout(15000)
@@ -468,7 +466,7 @@ async function sendDecision(item, reviewer, decision, reason) {
         patchResponse = await fetch(messageUrl.toString(), {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ content: '', embeds: [updatedEmbed] }),
+          body: JSON.stringify({ content: `Решение по ${item.type === 'highrank' ? 'отчёту High-Rank' : 'отчёту о повышении'} №${item.number} принято: одобрено.`, embeds: [updatedEmbed] }),
           signal: AbortSignal.timeout(15000)
         });
       } catch (error) {
@@ -622,7 +620,15 @@ async function sendDecision(item, reviewer, decision, reason) {
     return { success: true, messageId: originalMessageId };
   }
 
-  const fields = buildDecisionIdentityFields({ applicantId, reviewerId, accepted, reason });
+  const fields = [
+    {
+      name: 'Заявитель',
+      value: DISCORD_ID_PATTERN.test(applicantId) ? `<@${applicantId}>` : 'Discord ID не указан',
+      inline: true
+    },
+    { name: 'Рассмотрел', value: `<@${reviewerId}>`, inline: true },
+    ...(reason ? [{ name: 'Причина отказа', value: reason, inline: false }] : [])
+  ];
 
   let response;
   try {
