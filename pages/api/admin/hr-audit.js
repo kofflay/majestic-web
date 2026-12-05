@@ -389,7 +389,7 @@ async function sendDecision(item, reviewer, decision, reason) {
       const response = await fetch(messageUrl.toString(), {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          content: `Запрос на повышение №${item.number}: ${accepted ? 'одобрен' : 'отклонён'}. Проверяющий: ${String(reviewer?.username || reviewerId)} (${reviewerId}). Сотрудник ID: ${applicantId}.`,
+          content: `<@${applicantId}> | <@${reviewerId}>`,
           embeds: [embed],
         }),
         signal: AbortSignal.timeout(15000)
