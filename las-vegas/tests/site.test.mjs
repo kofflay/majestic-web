@@ -36,8 +36,8 @@ test('lead form does not pretend to send data to a backend', async () => {
 
 test('deployment health route redirects to the isolated landing page', async () => {
   const route = await read('../app/las-vegas/start/route.js');
-  assert.match(route, /NextResponse\.redirect/);
-  assert.match(route, /\/las-vegas\//);
+  assert.match(route, /status:\s*307/);
+  assert.match(route, /Location:\s*'\/las-vegas\/'/);
 });
 
 test('release helper pins the app to its reserved loopback port', async () => {
