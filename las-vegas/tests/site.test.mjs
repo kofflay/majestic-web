@@ -17,9 +17,15 @@ test('accounting landing page contains the key commercial sections', async () =>
   for (const section of ['id="services"', 'id="approach"', 'id="pricing"', 'id="faq"', 'id="contact"']) {
     assert.ok(page.includes(section), `Missing section ${section}`);
   }
-  assert.match(page, /бухгалтерское сопровождение/i);
-  assert.match(page, /Демонстрационные цены/);
-  assert.match(page, /Демонстрационный сайт/);
+  assert.match(page, /бухгалтерские услуги в Хабаровске/i);
+  assert.match(page, /нулевой отчётности — 500|нулёвк/i);
+});
+
+test('landing page has no Tilda CDN dependencies', async () => {
+  const page = await read('../app/las-vegas/page.jsx');
+  assert.doesNotMatch(page, /tildacdn|tilda\.ru|allrecords|static\.tilda/);
+  const layout = await read('../app/layout.jsx');
+  assert.doesNotMatch(layout, /tildacdn|tilda\.ru/);
 });
 
 test('lead form does not pretend to send data to a backend', async () => {

@@ -2,57 +2,37 @@
 
 import { useState } from 'react';
 
-export default function LeadForm() {
-  const [submitted, setSubmitted] = useState(false);
+export default function LeadForm({ onSubmit }) {
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [sent, setSent] = useState(false);
 
-  function handleSubmit(event) {
-    event.preventDefault();
-    setSubmitted(true);
+  const submit = (e) => {
+    e.preventDefault();
+    setSent(true);
+    if (onSubmit) onSubmit({ name, phone });
+  };
+
+  if (sent) {
+    return (
+      <p>
+        Спасибо! В демонстрационном режиме данные никуда не отправлены —
+        позвоните нам, чтобы обсудить задачу.
+      </p>
+    );
   }
 
   return (
-    <form className="lead-form" onSubmit={handleSubmit}>
-      <div className="form-heading">
-        <span className="eyebrow eyebrow-dark">ПЕРВЫЙ ШАГ</span>
-        <h3>Расскажите о своей задаче</h3>
-        <p>Обсудим ваш бизнес и подберём подходящий формат сопровождения.</p>
-      </div>
+    <form onSubmit={submit}>
       <label>
-        Ваше имя
-        <input name="name" autoComplete="name" placeholder="Как к вам обращаться" required />
+        Имя
+        <input type="text" required value={name} onChange={(e) => setName(e.target.value)} />
       </label>
       <label>
-        Телефон или мессенджер
-        <input name="contact" autoComplete="tel" placeholder="+7 (___) ___-__-__" required />
+        Телефон
+        <input type="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} />
       </label>
-      <label>
-        Чем можем помочь?
-        <select name="service" defaultValue="Комплексное бухгалтерское сопровождение">
-          <option>Комплексное бухгалтерское сопровождение</option>
-          <option>Налоговый учёт и отчётность</option>
-          <option>Расчёт заработной платы</option>
-          <option>Восстановление учёта</option>
-          <option>Разовая консультация</option>
-          <option>Другое</option>
-        </select>
-      </label>
-      <label>
-        Пара слов о бизнесе <span className="optional">(необязательно)</span>
-        <textarea name="message" rows="3" placeholder="Сфера деятельности, количество сотрудников, вопрос..." />
-      </label>
-      <button className="button button-gold button-full" type="submit">
-        Отправить запрос <span aria-hidden="true">↗</span>
-      </button>
-      {submitted ? (
-        <p className="form-feedback" role="status">
-          Это демонстрационная форма: данные никуда не отправлены. Перед публикацией подключим почту или CRM.
-        </p>
-      ) : (
-        <p className="form-privacy">
-          Не указывайте здесь пароли, банковские реквизиты и другие конфиденциальные данные.
-          Форма пока работает в демонстрационном режиме.
-        </p>
-      )}
+      <button type="submit">Отправить</button>
     </form>
   );
 }
