@@ -1,5 +1,8 @@
-import { NextResponse } from 'next/server';
-
-export function GET(request) {
-  return NextResponse.redirect(new URL('/las-vegas/', request.url), 307);
+export function GET() {
+  return new Response(null, {
+    status: 307,
+    headers: {
+      Location: '/las-vegas/',
+    },
+  });
 }
