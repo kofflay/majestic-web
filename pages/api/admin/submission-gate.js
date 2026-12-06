@@ -1,5 +1,5 @@
 import { verifySessionToken } from '../../../lib/discord';
-import { SUPER_ADMIN_ID } from '../../../lib/admins';
+import { SUPER_ADMIN_ID } from '../../../lib/privileged-users';
 import { kv } from '../../../lib/redis.js';
 import {
   getSubmissionGate,
