@@ -128,6 +128,7 @@ export default function HubPage() {
               {category.items.map((form, index) => (
                 <div 
                   key={form.id}
+                  className="hub-form-row"
                   onClick={() => { if (submissionForms[form.gateType || form.id] !== false) router.push(`/forms/${form.id}`); }}
                   style={{
                     display: 'flex',
@@ -192,7 +193,7 @@ export default function HubPage() {
 
                   {/* Статус */}
                   <div 
-                    className="terminal-status"
+                    className="terminal-status hub-form-row__status"
                     style={{ 
                       fontSize: '13px', 
                       color: submissionForms[form.gateType || form.id] === false ? '#ff7b88' : '#6b7280',
@@ -215,6 +216,18 @@ export default function HubPage() {
       <style jsx global>{`
         @keyframes blink {
           50% { opacity: 0; }
+        }
+
+        @media (max-width: 620px) {
+          .hub-form-row {
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 16px 16px 16px 34px !important;
+          }
+
+          .hub-form-row__status {
+            margin-left: auto;
+          }
         }
       `}</style>
     </PageLayout>

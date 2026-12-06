@@ -64,6 +64,7 @@ export default function ApplicationsPage() {
           {publicForms.map((form, index) => (
             <div 
               key={form.id}
+              className="app-form-row"
               onClick={() => router.push(`/forms/${form.id}`)}
               style={{
                 display: 'flex',
@@ -126,7 +127,7 @@ export default function ApplicationsPage() {
 
               {/* Статус */}
               <div 
-                className="terminal-status"
+                className="terminal-status app-form-row__status"
                 style={{ 
                   fontSize: '13px', 
                   color: '#6b7280',
@@ -265,6 +266,18 @@ export default function ApplicationsPage() {
 
         @keyframes blink {
           50% { opacity: 0; }
+        }
+
+        @media (max-width: 620px) {
+          .app-form-row {
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 16px 16px 16px 34px !important;
+          }
+
+          .app-form-row__status {
+            margin-left: auto;
+          }
         }
       `}</style>
     </PageLayout>
