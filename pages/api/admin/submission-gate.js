@@ -1,4 +1,5 @@
 import { verifySessionToken } from '../../../lib/discord';
+import { SUPER_ADMIN_ID } from '../../../lib/admins';
 import { kv } from '../../../lib/redis.js';
 import {
   getSubmissionGate,
@@ -7,8 +8,6 @@ import {
   submissionTypeKey,
 } from '../../../lib/submission-gate';
 import { logAdminAction } from '../../../lib/admin-audit';
-
-const SUPER_ADMIN_ID = '200102286473691139';
 
 export default async function handler(req, res) {
   const user = await verifySessionToken(req.cookies.token);
