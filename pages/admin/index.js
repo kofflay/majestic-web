@@ -119,7 +119,7 @@ export default function AdminHub() {
             className={tool.isRestricted ? 'admin-tool-card is-restricted' : 'admin-tool-card'}
             onClick={() => router.push(tool.path)}
             style={{
-              background: 'rgba(20, 21, 23, .88)',
+              background: 'rgba(17, 22, 30, .88)',
               border: '1px solid rgba(91,155,255,.24)',
               borderRadius: '4px',
               padding: '24px',
@@ -138,7 +138,7 @@ export default function AdminHub() {
               e.currentTarget.querySelector('.arrow').style.transform = 'translateX(0)';
             }}
             onMouseLeave={e => {
-              e.currentTarget.style.background = 'rgba(20, 21, 23, .88)';
+              e.currentTarget.style.background = 'rgba(17, 22, 30, .88)';
               e.currentTarget.style.borderColor = 'rgba(91,155,255,.24)';
               e.currentTarget.style.transform = 'translateY(0)';
               e.currentTarget.querySelector('.arrow').style.opacity = '0.3';

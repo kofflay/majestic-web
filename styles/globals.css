@@ -2143,10 +2143,10 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
 
 /* Admin console */
 .admin-page-heading__title { color: #eef2f8 !important; }
-.admin-page-heading__description { color: #b9b09f !important; }
+.admin-page-heading__description { color: #9fb2ca !important; }
 .admin-access-tag { border-color: rgba(63,111,214,.35) !important; background: rgba(63,111,214,.08) !important; color: #5b9bff !important; }
 .admin-tool-card {
-  background: linear-gradient(145deg, rgba(29,29,27,.96), rgba(17,18,18,.96)) !important;
+  background: linear-gradient(145deg, rgba(17,22,30,.96), rgba(11,14,19,.96)) !important;
   border: 1px solid rgba(63,111,214,.24) !important;
   box-shadow: 0 12px 34px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.025);
 }
@@ -2163,7 +2163,7 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
 .hr-audit-sidebar,
 .hr-audit-filters,
 .hr-audit-search-panel {
-  background: linear-gradient(150deg, rgba(27,28,27,.96), rgba(17,19,19,.96)) !important;
+  background: linear-gradient(150deg, rgba(15,23,35,.96), rgba(9,14,22,.96)) !important;
   border-color: rgba(63,111,214,.23) !important;
 }
 .hr-audit-sidebar-caption,.hr-audit-nav-group-title,.hr-audit-main-eyebrow,
@@ -2215,12 +2215,12 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
 }
 .hr-audit-search-field span { color: #2f6fd6 !important; }
 .hr-audit-filter-section { border-color: rgba(63,111,214,.16) !important; }
-.hr-audit-filters [style*="max-height: 168px"] { background: rgba(12,13,13,.5) !important; border-color: rgba(63,111,214,.18) !important; }
+.hr-audit-filters [style*="max-height: 168px"] { background: rgba(10,15,23,.55) !important; border-color: rgba(63,111,214,.18) !important; }
 .hr-audit-filters label { color: #c9d4e2 !important; }
 .hr-audit-reset-filters { border-color: rgba(63,111,214,.28) !important; color: #9fb2ca !important; }
 .hr-audit-reset-filters:not(:disabled):hover { border-color: rgba(166,75,82,.55) !important; color: #e3a2a5 !important; background: rgba(166,75,82,.1) !important; }
 .hr-audit-history-entry:not(:last-child)::before { background: rgba(63,111,214,.26) !important; }
-.hr-audit-history-entry::after { border-color: #2f6fd6 !important; background: #191a19 !important; box-shadow: 0 0 0 3px rgba(63,111,214,.08) !important; }
+.hr-audit-history-entry::after { border-color: #2f6fd6 !important; background: #0d1626 !important; box-shadow: 0 0 0 3px rgba(63,111,214,.08) !important; }
 
 
 .profile-button--primary,.profile-department.is-selected { border-color: rgba(63,111,214,.45) !important; background: rgba(63,111,214,.15) !important; color: #c7dcff !important; }
@@ -2329,7 +2329,7 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
 .profile-department {
   border-color: rgba(63,111,214,.2) !important;
   background: rgba(8,9,10,.32) !important;
-  color: #d5cbb9 !important;
+  color: #c9d4e2 !important;
 }
 .profile-department:hover:not(:disabled),
 .profile-department.is-selected {
@@ -2394,7 +2394,7 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
 /* Suspect family hover profile */
 .suspect-family-popover{position:relative;display:inline-block;color:inherit;cursor:pointer;outline:none}
 .suspect-family-popover>strong{color:#5b9bff}
-.suspect-family-popover__card{position:absolute;z-index:30;left:50%;bottom:calc(100% + 13px);display:flex;gap:14px;width:min(340px,calc(100vw - 36px));padding:17px;background:#191919;border:1px solid rgba(91,155,255,.2);border-radius:15px;box-shadow:0 16px 45px rgba(0,0,0,.55);color:#eee;text-align:left;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,8px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.suspect-family-popover__card{position:absolute;z-index:30;left:50%;bottom:calc(100% + 13px);display:flex;gap:14px;width:min(340px,calc(100vw - 36px));padding:17px;background:#10151d;border:1px solid rgba(91,155,255,.2);border-radius:15px;box-shadow:0 16px 45px rgba(0,0,0,.55);color:#eee;text-align:left;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,8px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
 .suspect-family-popover__card:after{content:"";position:absolute;left:50%;top:100%;border:8px solid transparent;border-top-color:#191919;transform:translateX(-50%)}
 .suspect-family-popover:hover .suspect-family-popover__card,.suspect-family-popover:focus .suspect-family-popover__card,.suspect-family-popover:focus-within .suspect-family-popover__card{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
 .suspect-family-popover__avatar{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#292929;color:#5b9bff;font-size:16px;font-weight:800}
@@ -2402,7 +2402,7 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
 .suspect-family-popover__title{color:#f4f1eb;font-size:14px;font-weight:800}
 .suspect-family-popover__description{color:#bcbcbc;font-size:12px;line-height:1.5}
 .suspect-family-popover__founded{color:#999;font-size:11px}
-.suspect-family-popover__link{display:block;margin-top:3px;padding:9px 12px;border-radius:8px;background:#5b9bff;color:#171717!important;text-align:center;text-decoration:none;font-size:12px;font-weight:800}
+.suspect-family-popover__link{display:block;margin-top:3px;padding:9px 12px;border-radius:8px;background:#5b9bff;color:#0d1626!important;text-align:center;text-decoration:none;font-size:12px;font-weight:800}
 .suspect-family-popover__link:hover{filter:brightness(1.08)}
 @media(max-width:650px){.suspect-family-popover__card{left:0;bottom:calc(100% + 12px);transform:translate(0,8px)}.suspect-family-popover:hover .suspect-family-popover__card,.suspect-family-popover:focus .suspect-family-popover__card,.suspect-family-popover:focus-within .suspect-family-popover__card{transform:translate(0,0)}.suspect-family-popover__card:after{left:22px}}
 
