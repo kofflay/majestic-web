@@ -182,7 +182,7 @@ export default function ApplicationsPage() {
           align-items: center;
           gap: 16px;
           padding: 18px 24px;
-          border: 1px solid rgba(248, 113, 113, .24);
+          border: 1px solid rgba(166, 75, 82, .3);
           border-radius: 4px;
           background: linear-gradient(115deg, rgba(88, 28, 36, .22), rgba(11, 15, 22, .72));
           color: white;
@@ -192,13 +192,13 @@ export default function ApplicationsPage() {
         }
 
         .complaint-entry:hover {
-          border-color: rgba(248, 113, 113, .52);
-          background: linear-gradient(115deg, rgba(127, 29, 43, .28), rgba(15, 19, 28, .9));
+          border-color: rgba(166, 75, 82, .55);
+          background: linear-gradient(115deg, rgba(166, 75, 82, .16), rgba(15, 19, 28, .9));
           transform: translateY(-1px);
         }
 
         .complaint-entry:focus-visible {
-          outline: 2px solid #f17883;
+          outline: 2px solid #dda3a7;
           outline-offset: 3px;
         }
 
@@ -208,10 +208,10 @@ export default function ApplicationsPage() {
           flex: 0 0 42px;
           width: 42px;
           height: 42px;
-          border: 1px solid rgba(248, 113, 113, .3);
+          border: 1px solid rgba(166, 75, 82, .38);
           border-radius: 4px;
-          background: rgba(127, 29, 43, .2);
-          color: #f17883;
+          background: rgba(166, 75, 82, .12);
+          color: #dda3a7;
           font: 700 21px 'Space Grotesk', sans-serif;
         }
 
@@ -229,7 +229,7 @@ export default function ApplicationsPage() {
         }
 
         .complaint-entry__description {
-          color: #9b8990;
+          color: #8d95a3;
           font: 14px 'DM Mono', monospace;
           line-height: 1.5;
         }
@@ -237,14 +237,14 @@ export default function ApplicationsPage() {
         .complaint-entry__action {
           flex: 0 0 auto;
           margin-left: auto;
-          color: #f17883;
+          color: #dda3a7;
           font: 13px 'DM Mono', monospace;
           white-space: nowrap;
           transition: color .18s ease;
         }
 
         .complaint-entry:hover .complaint-entry__action {
-          color: #ffb0b8;
+          color: #eec3c6;
         }
 
         @media (max-width: 560px) {

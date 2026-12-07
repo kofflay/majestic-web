@@ -63,7 +63,7 @@ function renderFieldContent(key, fieldValue) {
   if (!fieldValue) return displayFieldValue(key, fieldValue, getDepartment);
   const parts = String(fieldValue).split(/(https?:\/\/[^\s,]+)/gi);
   return parts.map((part, index) => (/^https?:\/\//i.test(part)
-    ? <a key={index} href={part} target="_blank" rel="noopener noreferrer" style={{ color: '#81c784', textDecoration: 'underline', overflowWrap: 'anywhere' }}>{part}</a>
+    ? <a key={index} href={part} target="_blank" rel="noopener noreferrer" style={{ color: '#a7d2af', textDecoration: 'underline', overflowWrap: 'anywhere' }}>{part}</a>
     : part));
 }
 
@@ -341,7 +341,7 @@ export default function HrAuditItemPage() {
                           type="button"
                           disabled={busy}
                           onClick={() => runAction('retry-delivery', 'Повторная отправка выполнена.')}
-                          style={{ ...button('#7fd6a8'), opacity: busy ? .5 : 1 }}
+                          style={{ ...button('#a7d2af'), opacity: busy ? .5 : 1 }}
                         >
                           ПОВТОРИТЬ ОТПРАВКУ
                         </button>
@@ -351,7 +351,7 @@ export default function HrAuditItemPage() {
                         disabled={busy || item.deliveryPending}
                         onClick={() => decide('accepted')}
                         className="audit-decision-button audit-decision-button--accept"
-                        style={{ ...button('#7fd6a8'), opacity: busy || item.deliveryPending ? .45 : 1 }}
+                        style={{ ...button('#a7d2af'), opacity: busy || item.deliveryPending ? .45 : 1 }}
                       >
                         ОДОБРИТЬ
                       </button>
@@ -360,7 +360,7 @@ export default function HrAuditItemPage() {
                         disabled={busy || item.deliveryPending}
                         onClick={() => decide('rejected')}
                         className="audit-decision-button audit-decision-button--reject"
-                        style={{ ...button('#e08a8a'), opacity: busy || item.deliveryPending ? .45 : 1 }}
+                        style={{ ...button('#dda3a7'), opacity: busy || item.deliveryPending ? .45 : 1 }}
                       >
                         ОТКЛОНИТЬ
                       </button>
@@ -404,7 +404,7 @@ export default function HrAuditItemPage() {
                           type="button"
                           disabled={busy}
                           onClick={() => runAction('retry-personnel-audit', 'Публикация кадровой карточки повторена.')}
-                          style={{ ...button('#7fd6a8'), opacity: busy ? .5 : 1 }}
+                          style={{ ...button('#a7d2af'), opacity: busy ? .5 : 1 }}
                         >
                           ПОВТОРИТЬ ПУБЛИКАЦИЮ В КАДРОВЫЙ АУДИТ
                         </button>
@@ -423,7 +423,7 @@ export default function HrAuditItemPage() {
                             type="button"
                             disabled={busy}
                             onClick={() => runAction('retry-notification', 'Уведомление отправлено повторно.')}
-                            style={{ ...button('#7fd6a8'), opacity: busy ? .5 : 1 }}
+                            style={{ ...button('#a7d2af'), opacity: busy ? .5 : 1 }}
                           >
                             ПОВТОРИТЬ УВЕДОМЛЕНИЕ
                           </button>

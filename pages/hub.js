@@ -69,9 +69,9 @@ export default function HubPage() {
     return (
       <PageLayout user={user}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}>
-          <div style={{ background: 'rgba(255, 38, 64, 0.05)', border: '1px solid #ff2640', padding: '50px', borderRadius: '4px', textAlign: 'center', maxWidth: '500px', boxShadow: '0 10px 40px rgba(255, 38, 64, 0.1)' }}>
+          <div style={{ background: 'rgba(166, 75, 82, 0.08)', border: '1px solid rgba(166, 75, 82, 0.55)', padding: '50px', borderRadius: '4px', textAlign: 'center', maxWidth: '500px', boxShadow: '0 10px 40px rgba(166, 75, 82, 0.12)' }}>
             <div style={{ fontSize: '64px', marginBottom: '20px' }}>⛔</div>
-            <h1 style={{ color: '#ff2640', fontSize: '32px', margin: '0 0 16px 0', fontWeight: '900', letterSpacing: '2px', fontFamily: "'Space Grotesk', sans-serif" }}>ACCESS DENIED</h1>
+            <h1 style={{ color: '#dda3a7', fontSize: '32px', margin: '0 0 16px 0', fontWeight: '900', letterSpacing: '2px', fontFamily: "'Space Grotesk', sans-serif" }}>ACCESS DENIED</h1>
             <p style={{ color: '#9ca3af', margin: 0, fontSize: '16px', lineHeight: 1.6 }}>У вас недостаточно прав для доступа к этому разделу.<br/>Требуется роль сотрудника LSPD.</p>
           </div>
         </div>
@@ -196,7 +196,7 @@ export default function HubPage() {
                     className="terminal-status hub-form-row__status"
                     style={{ 
                       fontSize: '13px', 
-                      color: submissionForms[form.gateType || form.id] === false ? '#ff7b88' : '#6b7280',
+                      color: submissionForms[form.gateType || form.id] === false ? '#dda3a7' : '#6b7280',
                       border: '1px solid rgba(148, 163, 184, 0.2)',
                       padding: '4px 8px',
                       borderRadius: '3px',
