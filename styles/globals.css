@@ -3015,3 +3015,7 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
 .profile-request-discord-link { border-color: rgba(63,111,214,.4) !important; background: rgba(63,111,214,.1) !important; color: #5b9bff !important; }
 .profile-request-discord-link:hover { border-color: rgba(126,180,255,.72) !important; background: rgba(63,111,214,.18) !important; color: #fff !important; }
 .profile-request-modal__back { color: #5b9bff !important; }
+/* HR audit: keep page height stable while filtering so the background gradient does not visibly jump */
+.hr-audit-main { min-height: 165vh; }
+@media (max-width: 760px) { .hr-audit-main { min-height: 0; } }
+
