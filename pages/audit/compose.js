@@ -199,7 +199,7 @@ export default function AuditComposePage({ user }) {
 
           {type === 'promotion' && (
             <Field label="Причина *">
-              <Text value={d.reportLink || ''} onChange={set('reason')} placeholder="https://..." />
+              <textarea style={{ ...input, minHeight: 80 }} value={d.reason || ''} onChange={set('reason')} required />
             </Field>
           )}
 
