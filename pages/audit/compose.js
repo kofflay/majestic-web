@@ -114,21 +114,6 @@ export default function AuditComposePage({ user }) {
           <form onSubmit={submitAction}>
             <Field label="Discord ID сотрудника *"><Text value={actionData.employeeDiscordId || ''} onChange={setA('employeeDiscordId')} placeholder="17–20 цифр" /></Field>
             <Field label="Имя Фамилия сотрудника *"><Text value={actionData.fullName || ''} onChange={setA('fullName')} placeholder="Имя Фамилия" /></Field>
-            {(actionType === 'report') && (
-              <>
-                <Field label="Повышен с ранга *">
-                  <select style={input} value={actionData.currentRank || ''} onChange={setA('currentRank')} required><option value="">-- Ранг --</option>{RANKS_1_15_ACTION.map(r => <option key={r} value={r}>{r}</option>)}</select>
-                </Field>
-                <Field label="Повышен до ранга *">
-                  <select style={input} value={actionData.targetRank || ''} onChange={setA('targetRank')} required><option value="">-- Ранг --</option>{RANKS_1_15_ACTION.map(r => <option key={r} value={r}>{r}</option>)}</select>
-                </Field>
-              </>
-            )}
-            {actionType === 'highrank' && (
-              <Field label="Диапазон рангов *">
-                <select style={input} value={actionData.rankRange || ''} onChange={setA('rankRange')} required><option value="">-- Диапазон --</option>{RANK_OPTIONS.map(r => <option key={r} value={r}>{r}</option>)}</select>
-              </Field>
-            )}
             {actionType === 'hiring' && (
               <>
                 <Field label="Возраст *"><input type="number" style={input} value={actionData.age || ''} onChange={setA('age')} required /></Field>
@@ -136,25 +121,10 @@ export default function AuditComposePage({ user }) {
                 <Field label="Знание законов (1-10) *"><input type="number" min="1" max="10" style={input} value={actionData.lawKnowledge || ''} onChange={setA('lawKnowledge')} required /></Field>
               </>
             )}
-            {(actionType === 'transfer' || actionType === 'transfer-to-lspd') && (
-              <>
-                <Field label="Ранг *">
-                  <select style={input} value={actionData.rank || ''} onChange={setA('rank')} required><option value="">-- Ранг --</option>{RANKS_1_15_ACTION.map(r => <option key={r} value={r}>{r}</option>)}</select>
-                </Field>
-                {actionType === 'transfer' && (
-                  <>
-                    <Field label="Текущий отдел *">
-                      <select style={input} value={actionData.currentDepartment || ''} onChange={setA('currentDepartment')} required><option value="">-- Отдел --</option>{DEPT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}</select>
-                    </Field>
-                    <Field label="Новый отдел *">
-                      <select style={input} value={actionData.targetDepartment || ''} onChange={setA('targetDepartment')} required><option value="">-- Отдел --</option>{DEPT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}</select>
-                    </Field>
-                  </>
-                )}
                 <Field label="Причина перевода *"><textarea style={{ ...input, minHeight: 60 }} value={actionData.reason || ''} onChange={setA('reason')} required /></Field>
               </>
             )}
-            {(actionType === 'resignation' || actionType === 'reinstatement') && (
+            {actionType === 'resignation' && (
               <Field label={actionType === 'resignation' ? 'Уволен с ранга *' : 'Восстановлен на ранг *'}>
                 <select style={input} value={actionData.rankAtDismissal || ''} onChange={setA('rankAtDismissal')} required><option value="">-- Ранг --</option>{RANKS_1_15_ACTION.map(r => <option key={r} value={r}>{r}</option>)}</select>
               </Field>
