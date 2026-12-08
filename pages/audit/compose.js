@@ -198,8 +198,8 @@ export default function AuditComposePage({ user }) {
           )}
 
           {type === 'promotion' && (
-            <Field label="Ссылка на кадровый аудит *">
-              <Text value={d.reportLink || ''} onChange={set('reportLink')} placeholder="https://..." />
+            <Field label="Причина *">
+              <Text value={d.reportLink || ''} onChange={set('reason')} placeholder="https://..." />
             </Field>
           )}
 
