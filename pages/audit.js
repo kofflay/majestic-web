@@ -114,7 +114,8 @@ export default function HrAuditPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
-  const [activeCategory, setActiveCategory] = useState('all');
+  const [activeCategory, setActiveCategory] = useState('report');
+  const [userTouchedCategory, setUserTouchedCategory] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [dateFrom, setDateFrom] = useState('');
   const [dateTo, setDateTo] = useState('');
