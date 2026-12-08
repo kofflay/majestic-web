@@ -123,7 +123,7 @@ export default function AuditComposePage({ user }) {
             )}
             {actionType === 'resignation' && (
               <Field label="Уволен с ранга *">
-                <select style={input} value={actionData.rankAtDismissal || ''} onChange={setA('rankAtDismissal')} required><option value="">-- Ранг --</option>{RANKS_1_15_ACTION.map(r => <option key={r} value={r}>{r}</option>)}</select>
+                <select style={input} value={actionData.rankAtDismissal || ''} onChange={setA('rankAtDismissal')} required><option value="">-- Ранг --</option>{RANKS_1_15.map(r => <option key={r} value={r}>{r}</option>)}</select>
               </Field>
             )}
 
