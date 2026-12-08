@@ -2,6 +2,7 @@
 // Ручная отправка произвольного сообщения в вебхук кадрового аудита (WEBHOOK_AUDIT_URL).
 // Не связано с заявками: ничего не пишет в Redis-реестр аудита.
 import { verifySessionToken } from '../../../lib/discord';
+import { kv } from '../../../lib/redis.js';
 import { hasHrAuditAccess } from '../../../lib/hr-audit-access';
 import { writeSystemLog } from '../../../lib/system-logs';
 
@@ -37,13 +38,9 @@ export default async function handler(req, res) {
 
   // Простой rate limit: не чаще 5 отправок в минуту на пользователя
   try {
-    const { eval: evalRedis } = await import('../../../lib/redis.js');
-    const kvModule = await import('../../../lib/redis.js');
-    if (kvModule.redisEval) {
-      const count = await kvModule.redisEval(RATE_SCRIPT, [RATE_LIMIT_KEY + ':' + user.id], []);
-      if (count > 5) {
-        return res.status(429).json({ error: 'Слишком много отправок. Подождите минуту.' });
-      }
+    const count = await kv.eval(RATE_SCRIPT, [RATE_LIMIT_KEY + ':' + user.id], []);
+    if (Number(count) > 5) {
+      return res.status(429).json({ error: 'Слишком много отправок. Подождите минуту.' });
     }
   } catch { /* rate limit best-effort */ }
 
