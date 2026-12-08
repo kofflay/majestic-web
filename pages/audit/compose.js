@@ -90,7 +90,7 @@ export default function AuditComposePage({ user }) {
       const response = await fetch('/api/admin/hr-audit-action', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: actionType, data: actionData, employeeDiscordId: actionData.employeeDiscordId, reviewerDiscordId: actionData.reviewerDiscordId, sourceLink: actionData.sourceLink })
+        body: JSON.stringify({ type: actionType, data: actionData, employeeDiscordId: actionData.employeeDiscordId })
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error || 'Не удалось отправить');
@@ -162,10 +162,6 @@ export default function AuditComposePage({ user }) {
           <form onSubmit={submitAction}>
             <Field label="Discord ID сотрудника *"><Text value={actionData.employeeDiscordId || ''} onChange={setA('employeeDiscordId')} placeholder="17–20 цифр" /></Field>
             <Field label="Имя Фамилия сотрудника *"><Text value={actionData.fullName || ''} onChange={setA('fullName')} placeholder="Имя Фамилия" /></Field>
-            <Field label="Discord ID оформляющего" hint="Пусто = вы"><Text value={actionData.reviewerDiscordId || ''} onChange={setA('reviewerDiscordId')} placeholder="17–20 цифр" /></Field>
-            <Field label="Имя Фамилия оформляющего" hint="Пусто = ваш username"><Text value={actionData.reviewerName || ''} onChange={setA('reviewerName')} /></Field>
-            <Field label="Основание (ссылка на заявку/доказательство)"><Text value={actionData.sourceLink || ''} onChange={setA('sourceLink')} placeholder="https://..." /></Field>
-
             {(actionType === 'report') && (
               <>
                 <Field label="Повышен с ранга *">
