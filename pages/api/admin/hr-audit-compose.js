@@ -8,8 +8,8 @@ import { buildSubmissionEmbed, validateEmbed, getFormTitle } from '../../../lib/
 import { writeSystemLog } from '../../../lib/system-logs';
 
 const SUPPORTED_TYPES = [
-  'promotion', 'report', 'highrank', 'transfer', 'transfer-to-lspd',
-  'hiring', 'resignation', 'reinstatement', 'leave', 'premium', 'complaint', 'weapon-request'
+  'report', 'highrank', 'transfer', 'transfer-to-lspd',
+  'hiring', 'resignation', 'reinstatement'
 ];
 
 const REQUIRED = {
@@ -21,10 +21,6 @@ const REQUIRED = {
   'transfer-to-lspd': ['fullName', 'approvalProof', 'rankProof'],
   hiring: ['fullName', 'age', 'experience', 'lawKnowledge', 'passport', 'militaryId', 'medical'],
   'weapon-request': ['fullName', 'department', 'rank', 'weapon'],
-  premium: ['department', 'participants'],
-  complaint: ['complainantName', 'targetName', 'incidentDate', 'description', 'evidence'],
-  leave: ['fullName', 'department', 'reason', 'startDate', 'endDate'],
-  promotion: ['fullName', 'rankRange', 'reason']
 };
 
 const WEAPON_OPTIONS = [];
@@ -54,8 +50,6 @@ export default async function handler(req, res) {
   for (const [k, v] of Object.entries(rawData || {})) {
     if (typeof v === 'string') data[k] = v.trim().slice(0, 1024);
   }
-
-  if (type === 'promotion' && !hasText(data, 'reason') && hasText(data, 'reportLink')) data.reason = data.reportLink;
 
   for (const key of REQUIRED[type] || []) {
     if (!hasText(data, key)) return res.status(400).json({ error: 'Заполните все обязательные поля' });
