@@ -24,7 +24,7 @@ const REQUIRED = {
   premium: ['department', 'participants'],
   complaint: ['complainantName', 'targetName', 'incidentDate', 'description', 'evidence'],
   leave: ['fullName', 'department', 'reason', 'startDate', 'endDate'],
-  promotion: ['fullName', 'rankRange', 'reportLink']
+  promotion: ['fullName', 'rankRange', 'reason']
 };
 
 const WEAPON_OPTIONS = [];
@@ -54,6 +54,8 @@ export default async function handler(req, res) {
   for (const [k, v] of Object.entries(rawData || {})) {
     if (typeof v === 'string') data[k] = v.trim().slice(0, 1024);
   }
+
+  if (type === 'promotion' && !hasText(data, 'reason') && hasText(data, 'reportLink')) data.reason = data.reportLink;
 
   for (const key of REQUIRED[type] || []) {
     if (!hasText(data, key)) return res.status(400).json({ error: 'Заполните все обязательные поля' });
