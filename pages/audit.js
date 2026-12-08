@@ -121,6 +121,9 @@ export default function HrAuditPage() {
   const [selectedDepartments, setSelectedDepartments] = useState([]);
   const [selectedStatuses, setSelectedStatuses] = useState([]);
   const [sortOrder, setSortOrder] = useState('newest');
+  const [total, setTotal] = useState(0);
+  const [hasMore, setHasMore] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
 
 
   // Поддержка старых ссылок вида /audit?id=63 — открываем отдельную страницу заявки.
@@ -132,15 +135,34 @@ export default function HrAuditPage() {
     router.replace({ pathname: '/audit/[id]', query: { id: String(legacyId) } }, undefined, { shallow: true });
   }, [router.isReady, router.query?.id]);
 
+  const PAGE_SIZE = 100;
   const load = async () => {
     setError('');
     try {
-      const response = await fetch('/api/admin/hr-audit');
+      const response = await fetch(`/api/admin/hr-audit?limit=${PAGE_SIZE}&offset=0`);
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Не удалось загрузить заявки');
       setItems(data.items || []);
+      setTotal(Number.isSafeInteger(data.total) ? data.total : (data.items || []).length);
+      setHasMore(data.hasMore === true);
     } catch (e) { setError(e.message); }
     finally { setLoading(false); }
+  };
+
+  const loadMore = async () => {
+    if (loadingMore || !hasMore) return;
+    setLoadingMore(true);
+    setError('');
+    try {
+      const response = await fetch(`/api/admin/hr-audit?limit=${PAGE_SIZE}&offset=${items.length}`);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Не удалось загрузить заявки');
+      const pageItems = data.items || [];
+      setItems(prev => [...prev, ...pageItems.filter(item => !prev.some(existing => String(existing.id) === String(item.id)))]);
+      setHasMore(data.hasMore === true);
+      setTotal(Number.isSafeInteger(data.total) ? data.total : total);
+    } catch (e) { setError(e.message); }
+    finally { setLoadingMore(false); }
   };
 
   useEffect(() => {
@@ -202,7 +224,7 @@ export default function HrAuditPage() {
         <AdminSectionHeader title="Кадровый аудит" description="Единый реестр кадровых заявлений: просмотр, доставка в Discord и фиксация решений проверяющих." backHref="/" backLabel="НА ГЛАВНУЮ" />
         {error && <div role="alert" style={{ ...panel, borderColor: 'rgba(220,53,69,.5)', color: '#ff9aa4' }}>{error}</div>}
         <div style={{ ...panel, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(120px,1fr))', gap: 12 }}>
-          <div><div style={label}>ВСЕГО</div><div style={{ ...value, fontSize: 23, fontWeight: 800 }}>{items.length}</div></div>
+          <div><div style={label}>ВСЕГО</div><div style={{ ...value, fontSize: 23, fontWeight: 800 }}>{total}</div></div>
           <div><div style={label}>ОЖИДАЮТ</div><div style={{ ...value, fontSize: 23, fontWeight: 800, color: '#5b9bff' }}>{counts.pending || 0}</div></div>
           <div><div style={label}>ОДОБРЕНО</div><div style={{ ...value, fontSize: 23, fontWeight: 800, color: '#81c784' }}>{counts.accepted || 0}</div></div>
           <div><div style={label}>ОТКЛОНЕНО</div><div style={{ ...value, fontSize: 23, fontWeight: 800, color: '#ff7b88' }}>{counts.rejected || 0}</div></div>
@@ -214,7 +236,7 @@ export default function HrAuditPage() {
               <button type="button" className="hr-audit-collapse" onClick={() => setSidebarCollapsed(value => !value)} aria-label={sidebarCollapsed ? 'Развернуть меню' : 'Свернуть меню'} title={sidebarCollapsed ? 'Развернуть меню' : 'Свернуть меню'}>{sidebarCollapsed ? '»' : '«'}</button>
             </div>
             <button type="button" className={`hr-audit-nav-item${activeCategory === 'all' ? ' is-active' : ''}`} onClick={() => setActiveCategory('all')} title="Все заявления">
-              <span className="hr-audit-nav-icon">▦</span>{!sidebarCollapsed && <><span className="hr-audit-nav-label">Все заявления</span><span className="hr-audit-nav-count">{items.length}</span></>}
+              <span className="hr-audit-nav-icon">▦</span>{!sidebarCollapsed && <><span className="hr-audit-nav-label">Все заявления</span><span className="hr-audit-nav-count">{total}</span></>}
             </button>
             {FORM_CATEGORY_GROUPS.map(group => <div className="hr-audit-nav-group" key={group.title}>
               {!sidebarCollapsed && <div className="hr-audit-nav-group-title">{group.title}</div>}
@@ -232,7 +254,7 @@ export default function HrAuditPage() {
           <div className="hr-audit-main">
             <div className="hr-audit-main-heading">
               <div><div className="hr-audit-main-eyebrow">ТЕКУЩИЙ РАЗДЕЛ</div><h2>{activeCategoryLabel}</h2></div>
-              <div className="hr-audit-main-total">{activeCategory === 'all' ? items.length : items.filter(item => item.type === activeCategory).length} ЗАЯВЛЕНИЙ</div>
+              <div className="hr-audit-main-total">{activeCategory === 'all' ? total : items.filter(item => item.type === activeCategory).length} ЗАЯВЛЕНИЙ</div>
             </div>
         <div className="hr-audit-search-panel">
           <div className="hr-audit-search-field">
@@ -243,7 +265,7 @@ export default function HrAuditPage() {
         </div>
 
         <div className="hr-audit-list-toolbar">
-          <div style={label}>ПОКАЗАНО: {visibleItems.length} ИЗ {items.length}</div>
+          <div style={label}>ПОКАЗАНО: {visibleItems.length} ИЗ {total}</div>
           <label className="hr-audit-sort-control">СОРТИРОВКА
             <select aria-label="Сортировка заявлений" value={sortOrder} onChange={e => setSortOrder(e.target.value)}>
               <option value="newest">Сначала новые</option>
@@ -276,6 +298,11 @@ export default function HrAuditPage() {
             })}
           </div>
         )}
+        {hasMore && !loading && <div style={{ textAlign: 'center', marginBottom: 16 }}>
+          <button type="button" onClick={loadMore} disabled={loadingMore} style={{ background: 'rgba(47,111,214,.12)', border: '1px solid rgba(91,155,255,.5)', color: '#5b9bff', borderRadius: 4, padding: '10px 22px', cursor: loadingMore ? 'default' : 'pointer', fontWeight: 700, fontFamily: "'DM Mono', monospace", fontSize: 12 }}>
+            {loadingMore ? 'ЗАГРУЗКА…' : 'ПОКАЗАТЬ ЕЩЁ'}
+          </button>
+        </div>}
           </div>
           <aside className="hr-audit-filters" aria-label="Фильтры заявлений">
             <div className="hr-audit-filters-head"><span>ФИЛЬТРЫ</span>{activeFilterCount > 0 && <b>{activeFilterCount}</b>}</div>

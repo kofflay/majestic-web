@@ -714,7 +714,23 @@ export default async function handler(req, res) {
     try {
       const ids = await kv.lrange(AUDIT_IDS_KEY, 0, -1);
       const safeIds = Array.isArray(ids) ? ids.filter(validItemId) : [];
-      // One Redis MGET round-trip instead of one network request per audit item.
+      // Optional pagination: without limit/offset the full registry is returned (legacy behavior).
+      const rawLimit = Number.parseInt(req.query?.limit, 10);
+      const rawOffset = Number.parseInt(req.query?.offset, 10);
+      const hasLimit = Number.isInteger(rawLimit) && rawLimit > 0 && rawLimit <= 200;
+      const offset = Number.isInteger(rawOffset) && rawOffset >= 0 ? rawOffset : 0;
+      if (hasLimit) {
+        const pageIds = safeIds.slice(offset, offset + rawLimit);
+        // One Redis MGET round-trip instead of one network request per audit item.
+        const records = await kv.mget(pageIds.map(id => `lspd:hr-audit:item:${id}`));
+        return res.status(200).json({
+          items: records.filter(isSupportedAuditItem),
+          total: safeIds.length,
+          offset,
+          limit: rawLimit,
+          hasMore: offset + rawLimit < safeIds.length
+        });
+      }
       const records = await kv.mget(safeIds.map(id => `lspd:hr-audit:item:${id}`));
       return res.status(200).json({
         items: records.filter(isSupportedAuditItem)
