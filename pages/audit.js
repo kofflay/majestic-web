@@ -124,32 +124,6 @@ export default function HrAuditPage() {
   const [total, setTotal] = useState(0);
   const [hasMore, setHasMore] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
-  const [announceOpen, setAnnounceOpen] = useState(false);
-  const [announceText, setAnnounceText] = useState('');
-  const [announceSending, setAnnounceSending] = useState(false);
-  const [announceResult, setAnnounceResult] = useState(null);
-
-  const sendAnnounce = async () => {
-    const message = announceText.trim();
-    if (!message || announceSending) return;
-    setAnnounceSending(true);
-    setAnnounceResult(null);
-    try {
-      const response = await fetch('/api/admin/hr-audit-announce', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message })
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || 'Не удалось отправить сообщение');
-      setAnnounceResult({ ok: true, text: 'Сообщение отправлено в Discord' });
-      setAnnounceText('');
-    } catch (e) {
-      setAnnounceResult({ ok: false, text: e.message });
-    } finally {
-      setAnnounceSending(false);
-    }
-  };
 
 
   // Поддержка старых ссылок вида /audit?id=63 — открываем отдельную страницу заявки.
@@ -249,33 +223,9 @@ export default function HrAuditPage() {
     <PageLayout user={user}>
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginBottom: 12 }}>
           <Link href="/audit/compose" style={{ ...button('green'), textDecoration: 'none', display: 'inline-block' }}>СОСТАВИТЬ ЗАЯВКУ</Link>
-          <button onClick={() => { setAnnounceOpen(v => !v); setAnnounceResult(null); }} style={button('green')}>
-            {announceOpen ? 'ЗАКРЫТЬ ОКНО ОТПРАВКИ' : 'ОТПРАВИТЬ СООБЩЕНИЕ'}
-          </button>
         </div>
         <AdminSectionHeader title="Кадровый аудит" description="Единый реестр кадровых заявлений: просмотр, доставка в Discord и фиксация решений проверяющих." backHref="/" backLabel="НА ГЛАВНУЮ" />
-        {announceOpen && (
-          <div style={{ ...panel, borderColor: 'rgba(76,175,80,.4)' }}>
-            <div style={label}>РУЧНОЕ СООБЩЕНИЕ В КАНАЛ КАДРОВОГО АУДИТА</div>
-            <textarea
-              value={announceText}
-              onChange={(e) => setAnnounceText(e.target.value)}
-              maxLength={2000}
-              rows={5}
-              placeholder="Текст сообщения (без связи с заявками). Максимум 2000 символов."
-              style={{ ...filterInputStyle, width: '100%', minHeight: 120, resize: 'vertical', marginBottom: 10 }}
-            />
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-              <button onClick={sendAnnounce} disabled={announceSending || !announceText.trim()} style={{ ...button('green'), opacity: announceSending || !announceText.trim() ? 0.5 : 1 }}>
-                {announceSending ? 'ОТПРАВКА...' : 'ОТПРАВИТЬ'}
-              </button>
-              <span style={{ color: '#8a9bb5', fontSize: 12 }}>{announceText.length}/2000</span>
-              {announceResult && (
-                <span style={{ color: announceResult.ok ? '#81c784' : '#ff9aa4', fontSize: 12.5 }}>{announceResult.text}</span>
-              )}
-            </div>
-          </div>
-        )}
+
                 {error && <div role="alert" style={{ ...panel, borderColor: 'rgba(220,53,69,.5)', color: '#ff9aa4' }}>{error}</div>}
         <div style={{ ...panel, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(120px,1fr))', gap: 12 }}>
           <div><div style={label}>ВСЕГО</div><div style={{ ...value, fontSize: 23, fontWeight: 800 }}>{total}</div></div>
