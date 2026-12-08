@@ -7,7 +7,7 @@ import {
   buildPromotionDecisionEmbed,
   DISCORD_ID_PATTERN
 } from '../../../lib/hr-audit-discord';
-import { hasHrAuditAccess } from '../../../lib/hr-audit-access';
+import { hasHrAuditAccess, filterAuditItemsForUser, canViewAuditItem } from '../../../lib/hr-audit-access';
 import { kv } from '../../../lib/redis.js';
 import { getDepartment, getReportWebhook, getTransferWebhook } from '../../../lib/departments';
 import { acquireHrAuditLock } from '../../../lib/hr-audit-locks';
@@ -719,21 +719,38 @@ export default async function handler(req, res) {
       const rawOffset = Number.parseInt(req.query?.offset, 10);
       const hasLimit = Number.isInteger(rawLimit) && rawLimit > 0 && rawLimit <= 200;
       const offset = Number.isInteger(rawOffset) && rawOffset >= 0 ? rawOffset : 0;
+      // Pagination is applied on the already access-filtered stream: the registry is walked
+      // in pages until the requested page of visible items is filled, so restricted items
+      // do not shrink the returned page below limit and offsets stay meaningful for the client.
+      const fetchRecords = async ids => {
+        const records = await kv.mget(ids.map(id => `lspd:hr-audit:item:${id}`));
+        return records.filter(isSupportedAuditItem);
+      };
       if (hasLimit) {
-        const pageIds = safeIds.slice(offset, offset + rawLimit);
-        // One Redis MGET round-trip instead of one network request per audit item.
-        const records = await kv.mget(pageIds.map(id => `lspd:hr-audit:item:${id}`));
+        const visible = [];
+        let cursor = offset;
+        let scanned = 0;
+        while (cursor < safeIds.length && visible.length < rawLimit && scanned < safeIds.length) {
+          const chunk = await fetchRecords(safeIds.slice(cursor, cursor + rawLimit));
+          for (const record of chunk) {
+            if (visible.length >= rawLimit) break;
+            if (canViewAuditItem(user, record)) visible.push(record);
+          }
+          cursor += rawLimit;
+          scanned += rawLimit;
+        }
+        const visibleBeforeOffset = Math.min(offset, safeIds.length);
         return res.status(200).json({
-          items: records.filter(isSupportedAuditItem),
+          items: visible,
           total: safeIds.length,
           offset,
           limit: rawLimit,
-          hasMore: offset + rawLimit < safeIds.length
+          hasMore: cursor < safeIds.length && visible.length >= rawLimit
         });
       }
-      const records = await kv.mget(safeIds.map(id => `lspd:hr-audit:item:${id}`));
+      const records = await fetchRecords(safeIds);
       return res.status(200).json({
-        items: records.filter(isSupportedAuditItem)
+        items: filterAuditItemsForUser(user, records)
       });
     } catch (error) {
       console.error('HR audit list failed:', error);
@@ -1035,6 +1052,9 @@ export default async function handler(req, res) {
     const item = await kv.get(itemKey);
     if (!item || !isSupportedAuditItem(item) || String(item.id) !== String(id)) {
       return res.status(404).json({ error: 'Заявка не найдена' });
+    }
+    if (!canViewAuditItem(user, item)) {
+      return res.status(403).json({ error: 'Нет доступа к заявке данного отдела' });
     }
     if (item.status !== 'pending') {
       return res.status(409).json({ error: 'По этой заявке уже принято решение' });

@@ -2,7 +2,7 @@
 // Точечное чтение одной кадровой заявки для отдельной страницы /audit/[id].
 // Бизнес-логика аудита не дублируется: используются те же ключи Redis и те же проверки доступа.
 import { verifySessionToken } from '../../../lib/discord';
-import { hasHrAuditAccess } from '../../../lib/hr-audit-access';
+import { hasHrAuditAccess, canViewAuditItem } from '../../../lib/hr-audit-access';
 import { kv } from '../../../lib/redis.js';
 
 const AUDIT_ITEM_ID_PATTERN = /^[1-9]\d{0,11}$/;
@@ -32,7 +32,7 @@ export default async function handler(req, res) {
 
   try {
     const item = await kv.get(`lspd:hr-audit:item:${rawId}`).catch(() => null);
-    if (!item || !SUPPORTED_TYPES.includes(item.type)) {
+    if (!item || !SUPPORTED_TYPES.includes(item.type) || !canViewAuditItem(user, item)) {
       return res.status(404).json({ error: 'Заявка не найдена' });
     }
     return res.status(200).json({ item });
