@@ -247,7 +247,8 @@ export default function HrAuditPage() {
 
   return (
     <PageLayout user={user}>
-        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 12 }}>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginBottom: 12 }}>
+          <Link href="/audit/compose" style={{ ...button('green'), textDecoration: 'none', display: 'inline-block' }}>СОСТАВИТЬ ЗАЯВКУ</Link>
           <button onClick={() => { setAnnounceOpen(v => !v); setAnnounceResult(null); }} style={button('green')}>
             {announceOpen ? 'ЗАКРЫТЬ ОКНО ОТПРАВКИ' : 'ОТПРАВИТЬ СООБЩЕНИЕ'}
           </button>
