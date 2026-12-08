@@ -23,6 +23,22 @@ const label = { color: '#91aeb5', fontSize: 12.5, letterSpacing: 1.2, fontFamily
 const input = { width: '100%', background: 'rgba(11,13,16,.7)', border: '1px solid rgba(63,111,214,.25)', borderRadius: 5, padding: '10px 12px', color: '#f3f4f6', fontSize: 14, fontFamily: 'inherit' };
 const btn = { background: 'rgba(63,111,214,.15)', border: '1px solid rgba(63,111,214,.5)', color: '#9dc0ff', borderRadius: 5, padding: '10px 18px', cursor: 'pointer', fontWeight: 700, fontFamily: "'DM Mono', monospace", fontSize: 12 };
 
+const actionCard = (active) => ({
+  display: 'flex', alignItems: 'center', gap: 12, textAlign: 'left',
+  background: active ? 'rgba(240,192,90,.10)' : 'rgba(63,111,214,.08)',
+  border: active ? '1px solid rgba(240,192,90,.7)' : '1px solid rgba(63,111,214,.28)',
+  color: active ? '#f0c05a' : '#c6d4e6',
+  borderRadius: 8, padding: '16px 18px', cursor: 'pointer',
+  fontWeight: 700, fontSize: 14, fontFamily: 'inherit',
+  transition: 'border-color .15s, background .15s'
+});
+const actionIcon = (active) => ({
+  width: 38, height: 38, borderRadius: 8, flexShrink: 0,
+  display: 'flex', alignItems: 'center', justifyContent: 'center',
+  background: active ? 'rgba(240,192,90,.16)' : 'rgba(63,111,214,.14)',
+  fontSize: 18
+});
+
 const DEPT_OPTIONS = DEPARTMENTS.map(d => ({ value: d.id, label: d.name }));
 
 
@@ -79,18 +95,16 @@ export default function AuditComposePage({ user }) {
 
   return (
     <PageLayout user={user}>
-      <AdminSectionHeader title="Ручное кадровое действие — кадровый аудит" description="Ручная отправка отчёта (как при одобрении заявки) в канал кадрового аудита. Не попадает в реестр /audit." backHref="/audit" backLabel="К РЕЕСТРУ" />
+      <AdminSectionHeader title="Ручное кадровое действие — кадровый аудит" description="Выберите тип действия и заполните данные сотрудника." backHref="/audit" backLabel="К РЕЕСТРУ" />
       {result && <div role="alert" style={{ ...panel, borderColor: result.ok ? 'rgba(76,175,80,.5)' : 'rgba(220,53,69,.5)', color: result.ok ? '#81c784' : '#ff9aa4' }}>{result.text}</div>}
 
       <div style={panel}>
         <div style={{ ...label, color: '#f0c05a' }}>РУЧНОЕ КАДРОВОЕ ДЕЙСТВИЕ</div>
-        <div style={{ color: '#8a9bb5', fontSize: 12, marginBottom: 14 }}>
-          Отправляет тот же отчёт, что и при одобрении заявки (Отчет о трудоустройстве/повышении/переводе и т.д.), без реестра.
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(220px,1fr))', gap: 8, marginBottom: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(260px,1fr))', gap: 12, marginBottom: 16 }}>
           {ACTION_TYPES.map(f => (
             <button key={f.id} type="button" onClick={() => { setActionType(f.id); setActionData({}); }}
-              style={{ ...btn, borderColor: actionType === f.id ? 'rgba(240,192,90,.7)' : 'rgba(63,111,214,.3)', color: actionType === f.id ? '#f0c05a' : '#9dc0ff', textAlign: 'left' }}>
+              style={actionCard(actionType === f.id)}>
+              <span style={actionIcon(actionType === f.id)}>{f.id === 'hiring' ? '🎯' : '📄'}</span>
               {f.title}
             </button>
           ))}
