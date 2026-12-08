@@ -60,7 +60,7 @@ const FIELD_LABELS = {
   workLinks: 'Ссылки на проделанную работу',
   rankRange: 'Диапазон рангов',
   workLink: 'Ссылка на проделанную работу',
-  reportLink: 'Ссылка на кадровый аудит',
+  reportLink: 'Причина',
   rank: 'Текущий ранг', currentDepartment: 'Текущий отдел', targetDepartment: 'Новый отдел', reason: 'Причина',
   approvalProof: 'Подтверждение одобрения', rankProof: 'Подтверждение ранга', age: 'Возраст', experience: 'Опыт',
   lawKnowledge: 'Знание законов', passport: 'Паспорт', militaryId: 'Военный билет', medical: 'Медицинская карта',
