@@ -135,7 +135,7 @@ export default function HrAuditPage() {
     router.replace({ pathname: '/audit/[id]', query: { id: String(legacyId) } }, undefined, { shallow: true });
   }, [router.isReady, router.query?.id]);
 
-  const PAGE_SIZE = 100;
+  const PAGE_SIZE = 35;
   const load = async () => {
     setError('');
     try {
