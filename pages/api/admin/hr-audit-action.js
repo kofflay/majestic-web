@@ -7,7 +7,7 @@ import { hasHrAuditAccess } from '../../../lib/hr-audit-access';
 import { buildPersonnelAuditPayload, validateEmbed, DISCORD_ID_PATTERN } from '../../../lib/hr-audit-discord';
 import { writeSystemLog } from '../../../lib/system-logs';
 
-const ACTION_TYPES = ['hiring', 'report', 'highrank', 'transfer', 'transfer-to-lspd', 'resignation', 'reinstatement'];
+const ACTION_TYPES = ['hiring', 'resignation'];
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
