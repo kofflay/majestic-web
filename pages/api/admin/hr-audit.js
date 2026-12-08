@@ -719,39 +719,20 @@ export default async function handler(req, res) {
       const rawOffset = Number.parseInt(req.query?.offset, 10);
       const hasLimit = Number.isInteger(rawLimit) && rawLimit > 0 && rawLimit <= 200;
       const offset = Number.isInteger(rawOffset) && rawOffset >= 0 ? rawOffset : 0;
-      // Pagination is applied on the already access-filtered stream: the registry is walked
-      // in pages until the requested page of visible items is filled, so restricted items
-      // do not shrink the returned page below limit and offsets stay meaningful for the client.
-      const fetchRecords = async ids => {
-        const records = await kv.mget(ids.map(id => `lspd:hr-audit:item:${id}`));
-        return records.filter(isSupportedAuditItem);
-      };
+      // One Redis MGET round-trip for the whole registry, then access filtering and slicing.
+      // This keeps pagination offsets and the visible total consistent for restricted users.
+      const records = await kv.mget(safeIds.map(id => `lspd:hr-audit:item:${id}`));
+      const visibleItems = filterAuditItemsForUser(user, records.filter(isSupportedAuditItem));
       if (hasLimit) {
-        const visible = [];
-        let cursor = offset;
-        let scanned = 0;
-        while (cursor < safeIds.length && visible.length < rawLimit && scanned < safeIds.length) {
-          const chunk = await fetchRecords(safeIds.slice(cursor, cursor + rawLimit));
-          for (const record of chunk) {
-            if (visible.length >= rawLimit) break;
-            if (canViewAuditItem(user, record)) visible.push(record);
-          }
-          cursor += rawLimit;
-          scanned += rawLimit;
-        }
-        const visibleBeforeOffset = Math.min(offset, safeIds.length);
         return res.status(200).json({
-          items: visible,
-          total: safeIds.length,
+          items: visibleItems.slice(offset, offset + rawLimit),
+          total: visibleItems.length,
           offset,
           limit: rawLimit,
-          hasMore: cursor < safeIds.length && visible.length >= rawLimit
+          hasMore: offset + rawLimit < visibleItems.length
         });
       }
-      const records = await fetchRecords(safeIds);
-      return res.status(200).json({
-        items: filterAuditItemsForUser(user, records)
-      });
+      return res.status(200).json({ items: visibleItems });
     } catch (error) {
       console.error('HR audit list failed:', error);
       return res.status(500).json({ error: 'Не удалось загрузить кадровый реестр' });
