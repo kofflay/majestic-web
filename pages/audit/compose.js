@@ -27,18 +27,13 @@ const DEPT_OPTIONS = DEPARTMENTS.map(d => ({ value: d.id, label: d.name }));
 
 // Типы форм, доступные для ручного составления.
 const FORM_TYPES = [
-  { id: 'promotion', title: 'Запрос на повышение' },
   { id: 'report', title: 'Отчёт о повышении' },
   { id: 'highrank', title: 'Отчёт High-Rank' },
   { id: 'transfer', title: 'Перевод между отделами' },
   { id: 'transfer-to-lspd', title: 'Перевод в LSPD' },
   { id: 'hiring', title: 'Трудоустройство в LSPD' },
   { id: 'resignation', title: 'Увольнение' },
-  { id: 'reinstatement', title: 'Восстановление в LSPD' },
-  { id: 'leave', title: 'Отпуск (IC/OOC)' },
-  { id: 'premium', title: 'Премия' },
-  { id: 'complaint', title: 'Жалоба на сотрудника' },
-  { id: 'weapon-request', title: 'Запрос на спец. вооружение' }
+  { id: 'reinstatement', title: 'Восстановление в LSPD' }
 ];
 
 const RANK_OPTIONS = ['1-2 ранг','2-3 ранг','3-4 ранг','4-5 ранг','5-6 ранг','6-7 ранг','7-8 ранг','8-9 ранг','9-10 ранг','10-11 ранг','11-12 ранг','12-13 ранг'];
@@ -61,7 +56,6 @@ function Text({ value, onChange, placeholder }) {
 export default function AuditComposePage({ user }) {
   const [type, setType] = useState('');
   const [data, setData] = useState({});
-  const [leaveType, setLeaveType] = useState('ic');
   const [department, setDepartment] = useState('');
   const [targetDepartment, setTargetDepartment] = useState('');
   const [sending, setSending] = useState(false);
@@ -69,7 +63,7 @@ export default function AuditComposePage({ user }) {
 
   const set = (key) => (e) => setData(prev => ({ ...prev, [key]: e.target.value }));
 
-  const resetForm = () => { setData({}); setDepartment(''); setTargetDepartment(''); setLeaveType('ic'); setResult(null); };
+  const resetForm = () => { setData({}); setDepartment(''); setTargetDepartment(''); setResult(null); };
 
   const pickType = (id) => { setType(id); resetForm(); };
 
@@ -118,7 +112,7 @@ export default function AuditComposePage({ user }) {
         <form onSubmit={submit} style={panel}>
           <div style={{ ...label, color: '#81c784' }}>{(FORM_TYPES.find(f => f.id === type) || {}).title}</div>
 
-          {(type === 'report' || type === 'leave' || type === 'premium' || type === 'weapon-request') && (
+          {type === 'report' && (
             <Field label="Отдел *">
               <select style={input} value={department} onChange={e => setDepartment(e.target.value)} required>
                 <option value="">-- Выберите отдел --</option>
@@ -144,23 +138,12 @@ export default function AuditComposePage({ user }) {
             </>
           )}
 
-          {type === 'leave' && (
-            <Field label="Тип отпуска *">
-              <select style={input} value={leaveType} onChange={e => setLeaveType(e.target.value)}>
-                <option value="ic">IC</option>
-                <option value="ooc">OOC</option>
-              </select>
-            </Field>
-          )}
-
           {/* ---- Общие поля ---- */}
-          {type !== 'premium' && type !== 'complaint' && (
-            <Field label="Имя Фамилия + Статик *">
+          <Field label="Имя Фамилия + Статик *">
               <Text value={d.fullName || ''} onChange={set('fullName')} placeholder="Например: Sanya Suspect 270726" />
-            </Field>
-          )}
+          </Field>
 
-          {(type === 'report' || type === 'highrank' || type === 'promotion') && (
+          {(type === 'report' || type === 'highrank') && (
             <Field label={type === 'report' ? 'Текущий ранг *' : 'Диапазон рангов *'}>
               {type === 'report'
                 ? <select style={input} value={d.currentRank || ''} onChange={set('currentRank')} required><option value="">-- Выберите ранг --</option>{RANKS_1_15.map(r => <option key={r} value={r}>{r} ранг</option>)}</select>
@@ -194,12 +177,6 @@ export default function AuditComposePage({ user }) {
           {type === 'highrank' && (
             <Field label="Ссылка на проделанную работу *">
               <Text value={d.workLink || ''} onChange={set('workLink')} placeholder="https://..." />
-            </Field>
-          )}
-
-          {type === 'promotion' && (
-            <Field label="Причина *">
-              <textarea style={{ ...input, minHeight: 80 }} value={d.reason || ''} onChange={set('reason')} required />
             </Field>
           )}
 
@@ -282,44 +259,6 @@ export default function AuditComposePage({ user }) {
               <Field label="Скриншот паспорта *"><Text value={d.passport || ''} onChange={set('passport')} placeholder="https://..." /></Field>
               <Field label="Скриншот военного билета *"><Text value={d.militaryId || ''} onChange={set('militaryId')} placeholder="https://..." /></Field>
               <Field label="Скриншот мед. справок *"><Text value={d.medical || ''} onChange={set('medical')} placeholder="https://..." /></Field>
-            </>
-          )}
-
-          {type === 'leave' && (
-            <>
-              <Field label="Причина отпуска *"><textarea style={{ ...input, minHeight: 70 }} value={d.reason || ''} onChange={set('reason')} required /></Field>
-              <Field label="Дата начала *"><input type="date" style={input} value={d.startDate || ''} onChange={set('startDate')} required /></Field>
-              <Field label="Дата окончания *"><input type="date" style={input} value={d.endDate || ''} onChange={set('endDate')} required /></Field>
-            </>
-          )}
-
-          {type === 'premium' && (
-            <>
-              <Field label="Участники *" hint="Формат строки: Имя | Ранг | Static ID | Недели — по одному в строке">
-                <textarea style={{ ...input, minHeight: 120 }} value={d.participants || ''} onChange={set('participants')} required placeholder={'Name|3|123456|4\nName2|5|654321|2'} />
-              </Field>
-            </>
-          )}
-
-          {type === 'complaint' && (
-            <>
-              <Field label="Ваше имя (заявитель) *"><Text value={d.complainantName || ''} onChange={set('complainantName')} /></Field>
-              <Field label="На кого жалоба *"><Text value={d.targetName || ''} onChange={set('targetName')} /></Field>
-              <Field label="Дата инцидента *"><input type="date" style={input} value={d.incidentDate || ''} onChange={set('incidentDate')} required /></Field>
-              <Field label="Описание *"><textarea style={{ ...input, minHeight: 90 }} value={d.description || ''} onChange={set('description')} required /></Field>
-              <Field label="Доказательства *"><textarea style={{ ...input, minHeight: 70 }} value={d.evidence || ''} onChange={set('evidence')} required /></Field>
-            </>
-          )}
-
-          {type === 'weapon-request' && (
-            <>
-              <Field label="Ваш ранг *">
-                <select style={input} value={d.rank || ''} onChange={set('rank')} required>
-                  <option value="">-- Выберите ранг --</option>
-                  {RANKS_1_15.map(r => <option key={r} value={r}>{r} ранг</option>)}
-                </select>
-              </Field>
-              <Field label="Запрашиваемое вооружение *"><Text value={d.weapon || ''} onChange={set('weapon')} placeholder="Например: Combat Shotgun" /></Field>
             </>
           )}
 
