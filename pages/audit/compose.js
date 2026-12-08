@@ -25,16 +25,6 @@ const btn = { background: 'rgba(63,111,214,.15)', border: '1px solid rgba(63,111
 
 const DEPT_OPTIONS = DEPARTMENTS.map(d => ({ value: d.id, label: d.name }));
 
-// Типы форм, доступные для ручного составления.
-const FORM_TYPES = [
-  { id: 'report', title: 'Отчёт о повышении' },
-  { id: 'highrank', title: 'Отчёт High-Rank' },
-  { id: 'transfer', title: 'Перевод между отделами' },
-  { id: 'transfer-to-lspd', title: 'Перевод в LSPD' },
-  { id: 'hiring', title: 'Трудоустройство в LSPD' },
-  { id: 'resignation', title: 'Увольнение' },
-  { id: 'reinstatement', title: 'Восстановление в LSPD' }
-];
 
 const RANK_OPTIONS = ['1-2 ранг','2-3 ранг','3-4 ранг','4-5 ранг','5-6 ранг','6-7 ранг','7-8 ранг','8-9 ранг','9-10 ранг','10-11 ранг','11-12 ранг','12-13 ранг'];
 const RANKS_1_15 = ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15'];
@@ -92,30 +82,6 @@ export default function AuditComposePage({ user }) {
       setSending(false);
     }
   };
-
-  const UNUSED = null; // submit removed
-    e.preventDefault();
-    if (!type || sending) return;
-    setSending(true);
-    setResult(null);
-    try {
-      const response = await fetch('/api/admin/hr-audit-compose', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type, data, department, targetDepartment })
-      });
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(payload.error || 'Не удалось отправить');
-      setResult({ ok: true, text: 'Отправлено в канал кадрового аудита' });
-      setData({});
-    } catch (err) {
-      setResult({ ok: false, text: err.message });
-    } finally {
-      setSending(false);
-    }
-  };
-
-  const d = data;
 
   return (
     <PageLayout user={user}>
