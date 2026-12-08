@@ -51,14 +51,8 @@ export default function AuditComposePage({ user }) {
 
   const ACTION_TYPES = [
     { id: 'hiring', title: 'Трудоустройство (принять на службу)' },
-    { id: 'report', title: 'Повышение' },
-    { id: 'highrank', title: 'Повышение (HIGH-RANK)' },
-    { id: 'transfer', title: 'Перевод между отделами' },
-    { id: 'transfer-to-lspd', title: 'Перевод в LSPD' },
-    { id: 'resignation', title: 'Увольнение' },
-    { id: 'reinstatement', title: 'Восстановление' }
+    { id: 'resignation', title: 'Увольнение' }
   ];
-  const RANKS_1_15_ACTION = RANKS_1_15;
   const setA = (key) => (e) => setActionData(prev => ({ ...prev, [key]: e.target.value }));
 
   const submitAction = async (e) => {
