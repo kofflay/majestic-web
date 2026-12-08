@@ -32,12 +32,6 @@ const actionCard = (active) => ({
   fontWeight: 700, fontSize: 14, fontFamily: 'inherit',
   transition: 'border-color .15s, background .15s'
 });
-const actionIcon = (active) => ({
-  width: 38, height: 38, borderRadius: 8, flexShrink: 0,
-  display: 'flex', alignItems: 'center', justifyContent: 'center',
-  background: active ? 'rgba(240,192,90,.16)' : 'rgba(63,111,214,.14)',
-  fontSize: 18
-});
 
 const DEPT_OPTIONS = DEPARTMENTS.map(d => ({ value: d.id, label: d.name }));
 
@@ -66,7 +60,7 @@ export default function AuditComposePage({ user }) {
   const [result, setResult] = useState(null);
 
   const ACTION_TYPES = [
-    { id: 'hiring', title: 'Трудоустройство (принять на службу)' },
+    { id: 'hiring', title: 'Трудоустройство' },
     { id: 'resignation', title: 'Увольнение' }
   ];
   const setA = (key) => (e) => setActionData(prev => ({ ...prev, [key]: e.target.value }));
@@ -100,11 +94,10 @@ export default function AuditComposePage({ user }) {
 
       <div style={panel}>
         <div style={{ ...label, color: '#f0c05a' }}>РУЧНОЕ КАДРОВОЕ ДЕЙСТВИЕ</div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(260px,1fr))', gap: 12, marginBottom: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, marginBottom: 16 }}>
           {ACTION_TYPES.map(f => (
             <button key={f.id} type="button" onClick={() => { setActionType(f.id); setActionData({}); }}
               style={actionCard(actionType === f.id)}>
-              <span style={actionIcon(actionType === f.id)}>{f.id === 'hiring' ? '🎯' : '📄'}</span>
               {f.title}
             </button>
           ))}
