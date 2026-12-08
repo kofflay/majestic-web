@@ -2350,7 +2350,6 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
 .profile-history-row__open { color: #5b9bff !important; }
 .profile-request-modal {
   border-color: rgba(63,111,214,.3) !important;
-  background: #111316 !important;
 }
 .profile-request-modal__header,
 .profile-request-section { border-color: rgba(63,111,214,.18) !important; }

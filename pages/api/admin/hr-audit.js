@@ -640,7 +640,7 @@ async function sendDecision(item, reviewer, decision, reason) {
         embeds: [{
           title: `${item.title || 'Заявка'} №${item.number}`,
           color: accepted ? 0x4CAF50 : 0xDC3545,
-          description: auditUrl,
+          description: `[Открыть заявку в HR-аудите](${(process.env.NEXT_PUBLIC_SITE_URL || 'https://suspect-famq.ru').replace(/\/$/, '')}/audit?id=${item.id})`,
           fields,
           timestamp: new Date().toISOString(),
           footer: { text: 'Suspect Forms • HR Audit' }

@@ -54,6 +54,4 @@ export default async function handler(req, res) {
     console.error('Blacklist operation failed:', error);
     return res.status(500).json({ error: 'Не удалось выполнить операцию с чёрным списком' });
   }
-
-  return res.status(405).json({ error: 'Method not allowed' });
 }
