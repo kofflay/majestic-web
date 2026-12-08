@@ -54,20 +54,10 @@ function Text({ value, onChange, placeholder }) {
 }
 
 export default function AuditComposePage({ user }) {
-  const [type, setType] = useState('');
-  const [data, setData] = useState({});
-  const [department, setDepartment] = useState('');
-  const [targetDepartment, setTargetDepartment] = useState('');
   const [actionType, setActionType] = useState('');
   const [actionData, setActionData] = useState({});
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState(null);
-
-  const set = (key) => (e) => setData(prev => ({ ...prev, [key]: e.target.value }));
-
-  const resetForm = () => { setData({}); setDepartment(''); setTargetDepartment(''); setResult(null); };
-
-  const pickType = (id) => { setType(id); resetForm(); };
 
   const ACTION_TYPES = [
     { id: 'hiring', title: 'Трудоустройство (принять на службу)' },
@@ -103,7 +93,7 @@ export default function AuditComposePage({ user }) {
     }
   };
 
-  const submit = async (e) => {
+  const UNUSED = null; // submit removed
     e.preventDefault();
     if (!type || sending) return;
     setSending(true);
@@ -129,20 +119,8 @@ export default function AuditComposePage({ user }) {
 
   return (
     <PageLayout user={user}>
-      <AdminSectionHeader title="Ручная заявка — кадровый аудит" description="Заполнение формы вручную и отправка в канал кадрового аудита. Заявка не попадает в реестр /audit." backHref="/audit" backLabel="К РЕЕСТРУ" />
+      <AdminSectionHeader title="Ручное кадровое действие — кадровый аудит" description="Ручная отправка отчёта (как при одобрении заявки) в канал кадрового аудита. Не попадает в реестр /audit." backHref="/audit" backLabel="К РЕЕСТРУ" />
       {result && <div role="alert" style={{ ...panel, borderColor: result.ok ? 'rgba(76,175,80,.5)' : 'rgba(220,53,69,.5)', color: result.ok ? '#81c784' : '#ff9aa4' }}>{result.text}</div>}
-
-      <div style={panel}>
-        <div style={label}>ТИП ФОРМЫ</div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(220px,1fr))', gap: 8 }}>
-          {FORM_TYPES.map(f => (
-            <button key={f.id} type="button" onClick={() => pickType(f.id)}
-              style={{ ...btn, borderColor: type === f.id ? 'rgba(76,175,80,.7)' : 'rgba(63,111,214,.3)', color: type === f.id ? '#81c784' : '#9dc0ff', textAlign: 'left' }}>
-              {f.title}
-            </button>
-          ))}
-        </div>
-      </div>
 
       <div style={panel}>
         <div style={{ ...label, color: '#f0c05a' }}>РУЧНОЕ КАДРОВОЕ ДЕЙСТВИЕ</div>
@@ -218,169 +196,7 @@ export default function AuditComposePage({ user }) {
         )}
       </div>
 
-            {type && (
-        <form onSubmit={submit} style={panel}>
-          <div style={{ ...label, color: '#81c784' }}>{(FORM_TYPES.find(f => f.id === type) || {}).title}</div>
-
-          {type === 'report' && (
-            <Field label="Отдел *">
-              <select style={input} value={department} onChange={e => setDepartment(e.target.value)} required>
-                <option value="">-- Выберите отдел --</option>
-                {DEPT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
-              </select>
-            </Field>
-          )}
-
-          {type === 'transfer' && (
-            <>
-              <Field label="Текущий отдел *">
-                <select style={input} value={department} onChange={e => setDepartment(e.target.value)} required>
-                  <option value="">-- Выберите отдел --</option>
-                  {DEPT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
-                </select>
-              </Field>
-              <Field label="Желаемый отдел *" hint="Для DB и SWAT появятся дополнительные поля">
-                <select style={input} value={targetDepartment} onChange={e => setTargetDepartment(e.target.value)} required>
-                  <option value="">-- Выберите отдел --</option>
-                  {DEPT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
-                </select>
-              </Field>
-            </>
-          )}
-
-          {/* ---- Общие поля ---- */}
-          <Field label="Имя Фамилия + Статик *">
-              <Text value={d.fullName || ''} onChange={set('fullName')} placeholder="Например: Sanya Suspect 270726" />
-          </Field>
-
-          {(type === 'report' || type === 'highrank') && (
-            <Field label={type === 'report' ? 'Текущий ранг *' : 'Диапазон рангов *'}>
-              {type === 'report'
-                ? <select style={input} value={d.currentRank || ''} onChange={set('currentRank')} required><option value="">-- Выберите ранг --</option>{RANKS_1_15.map(r => <option key={r} value={r}>{r} ранг</option>)}</select>
-                : <select style={input} value={d.rankRange || ''} onChange={set('rankRange')} required><option value="">-- Выберите диапазон --</option>{RANK_OPTIONS.map(r => <option key={r} value={r}>{r}</option>)}</select>}
-            </Field>
-          )}
-
-          {type === 'report' && (
-            <>
-              <Field label="Целевой ранг *">
-                <select style={input} value={d.targetRank || ''} onChange={set('targetRank')} required>
-                  <option value="">-- Выберите ранг --</option>
-                  {RANKS_1_15.map(r => <option key={r} value={r}>{r} ранг</option>)}
-                </select>
-              </Field>
-              {d.targetRank === '10' && (
-                <Field label="Назначение инструктором">
-                  <select style={input} value={d.isInstructor || ''} onChange={set('isInstructor')}>
-                    <option value="">-- Не указано --</option>
-                    <option value="yes">Да</option>
-                    <option value="no">Нет</option>
-                  </select>
-                </Field>
-              )}
-              <Field label="Ссылки на проделанную работу *">
-                <Text value={d.workLinks || ''} onChange={set('workLinks')} placeholder="https://..." />
-              </Field>
-            </>
-          )}
-
-          {type === 'highrank' && (
-            <Field label="Ссылка на проделанную работу *">
-              <Text value={d.workLink || ''} onChange={set('workLink')} placeholder="https://..." />
-            </Field>
-          )}
-
-          {type === 'transfer' && (
-            <>
-              <Field label="Ваш ранг *">
-                <select style={input} value={d.rank || ''} onChange={set('rank')} required>
-                  <option value="">-- Выберите ранг --</option>
-                  {RANKS_1_15.map(r => <option key={r} value={r}>{r} ранг</option>)}
-                </select>
-              </Field>
-              <Field label="Причина перевода *">
-                <textarea style={{ ...input, minHeight: 80 }} value={d.reason || ''} onChange={set('reason')} required />
-              </Field>
-              {targetDepartment === 'db' && (
-                <>
-                  <Field label="Чем занимается DB? *"><Text value={d.dbWhatIs || ''} onChange={set('dbWhatIs')} /></Field>
-                  <Field label="Опыт работы в DB? *"><Text value={d.dbExperience || ''} onChange={set('dbExperience')} /></Field>
-                  <Field label="Примеры работ *"><Text value={d.dbExamples || ''} onChange={set('dbExamples')} /></Field>
-                  <Field label="Серверы с DB *"><Text value={d.dbServers || ''} onChange={set('dbServers')} /></Field>
-                  <Field label="Знания по работе DB (1-10) *"><input type="number" min="1" max="10" style={input} value={d.dbKnowledge || ''} onChange={set('dbKnowledge')} required /></Field>
-                  <Field label="Знания по законке (1-10) *"><input type="number" min="1" max="10" style={input} value={d.dbLawKnowledge || ''} onChange={set('dbLawKnowledge')} required /></Field>
-                </>
-              )}
-              {targetDepartment === 'swat' && (
-                <>
-                  <Field label="Уровень тулева и знания механик игры (0-10) *"><input type="number" min="0" max="10" style={input} value={d.swatShooting || ''} onChange={set('swatShooting')} required /></Field>
-                  <Field label="Откат с ГГ *"><Text value={d.swatRollback || ''} onChange={set('swatRollback')} /></Field>
-                </>
-              )}
-            </>
-          )}
-
-          {type === 'resignation' && (
-            <>
-              <Field label="Ранг при увольнении *">
-                <select style={input} value={d.rankAtDismissal || ''} onChange={set('rankAtDismissal')} required>
-                  <option value="">-- Выберите ранг --</option>
-                  {RANKS_1_15.map(r => <option key={r} value={r}>{r} ранг</option>)}
-                </select>
-              </Field>
-              <Field label="Скриншот планшета *"><Text value={d.screenshot || ''} onChange={set('screenshot')} placeholder="https://..." /></Field>
-            </>
-          )}
-
-          {type === 'reinstatement' && (
-            <>
-              <Field label="Ранг на момент увольнения *">
-                <select style={input} value={d.rankAtDismissal || ''} onChange={set('rankAtDismissal')} required>
-                  <option value="">-- Выберите ранг --</option>
-                  {RANKS_1_15.map(r => <option key={r} value={r}>{r} ранг</option>)}
-                </select>
-              </Field>
-              <Field label="Доказательство ранга *"><Text value={d.rankProof || ''} onChange={set('rankProof')} placeholder="https://..." /></Field>
-              <Field label="Уволен после Ban/Warn *">
-                <select style={input} value={d.wasWarned || ''} onChange={set('wasWarned')} required>
-                  <option value="">-- Выберите --</option>
-                  <option value="yes">Да</option>
-                  <option value="no">Нет</option>
-                </select>
-              </Field>
-              {d.wasWarned === 'yes' && (
-                <Field label="Скрин одобрения State Fractions"><Text value={d.stateFractionsProof || ''} onChange={set('stateFractionsProof')} placeholder="https://..." /></Field>
-              )}
-            </>
-          )}
-
-          {type === 'transfer-to-lspd' && (
-            <>
-              <Field label="Одобрение перевода от начальства *"><Text value={d.approvalProof || ''} onChange={set('approvalProof')} placeholder="https://..." /></Field>
-              <Field label="Доказательство ранга *"><Text value={d.rankProof || ''} onChange={set('rankProof')} placeholder="https://..." /></Field>
-            </>
-          )}
-
-          {type === 'hiring' && (
-            <>
-              <Field label="Возраст (RP) *"><input type="number" style={input} value={d.age || ''} onChange={set('age')} required /></Field>
-              <Field label="Опыт работы в гос. структурах *"><textarea style={{ ...input, minHeight: 70 }} value={d.experience || ''} onChange={set('experience')} required /></Field>
-              <Field label="Знание законов RP (1-10) *"><input type="number" min="1" max="10" style={input} value={d.lawKnowledge || ''} onChange={set('lawKnowledge')} required /></Field>
-              <Field label="Скриншот паспорта *"><Text value={d.passport || ''} onChange={set('passport')} placeholder="https://..." /></Field>
-              <Field label="Скриншот военного билета *"><Text value={d.militaryId || ''} onChange={set('militaryId')} placeholder="https://..." /></Field>
-              <Field label="Скриншот мед. справок *"><Text value={d.medical || ''} onChange={set('medical')} placeholder="https://..." /></Field>
-            </>
-          )}
-
-          <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 8 }}>
-            <button type="submit" disabled={sending} style={{ ...btn, borderColor: 'rgba(76,175,80,.6)', color: '#81c784', opacity: sending ? 0.5 : 1 }}>
-              {sending ? 'ОТПРАВКА...' : 'ОТПРАВИТЬ В КАНАЛ АУДИТА'}
-            </button>
-            <button type="button" onClick={resetForm} style={btn}>ОЧИСТИТЬ</button>
-          </div>
-        </form>
-      )}
-    </PageLayout>
+          </PageLayout>
   );
 }
 
