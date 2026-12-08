@@ -20,7 +20,7 @@ export default async function handler(req, res) {
     return res.status(403).json({ error: 'Доступ разрешён только уполномоченному проверяющему' });
   }
 
-  const { type, data: rawData, employeeDiscordId, reviewerDiscordId, sourceLink } = req.body || {};
+  const { type, data: rawData, employeeDiscordId, reviewerDiscordId } = req.body || {};
   if (!ACTION_TYPES.includes(type)) {
     return res.status(400).json({ error: 'Неизвестный тип действия' });
   }
@@ -69,7 +69,8 @@ export default async function handler(req, res) {
     ? { id: String(reviewerDiscordId).trim(), username: data.reviewerName || user.username }
     : { id: user.id, username: user.username };
 
-  const payload = buildPersonnelAuditPayload(item, reviewer, sourceLink || null, null);
+  // Без ссылки на исходную заявку: ручное действие не связано с реестром
+  const payload = buildPersonnelAuditPayload(item, reviewer, null, null);
 
   const embedError = validateEmbed(payload.embeds?.[0] || {});
   if (embedError) return res.status(400).json({ error: embedError });
