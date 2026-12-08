@@ -24,7 +24,7 @@ const REQUIRED = {
   premium: ['department', 'participants'],
   complaint: ['complainantName', 'targetName', 'incidentDate', 'description', 'evidence'],
   leave: ['fullName', 'department', 'reason', 'startDate', 'endDate'],
-  promotion: ['fullName', 'rankRange', 'reportLink']
+  promotion: ['fullName', 'rankRange', 'reason']
 };
 
 const WEAPON_OPTIONS = [];
