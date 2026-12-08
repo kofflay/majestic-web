@@ -76,7 +76,7 @@ export default function AuditComposePage({ user }) {
       const response = await fetch('/api/admin/hr-audit-compose', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type, data, department, targetDepartment, leaveType })
+        body: JSON.stringify({ type, data, department, targetDepartment })
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error || 'Не удалось отправить');
