@@ -58,6 +58,8 @@ export default function AuditComposePage({ user }) {
   const [data, setData] = useState({});
   const [department, setDepartment] = useState('');
   const [targetDepartment, setTargetDepartment] = useState('');
+  const [actionType, setActionType] = useState('');
+  const [actionData, setActionData] = useState({});
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState(null);
 
@@ -66,6 +68,40 @@ export default function AuditComposePage({ user }) {
   const resetForm = () => { setData({}); setDepartment(''); setTargetDepartment(''); setResult(null); };
 
   const pickType = (id) => { setType(id); resetForm(); };
+
+  const ACTION_TYPES = [
+    { id: 'hiring', title: 'Трудоустройство (принять на службу)' },
+    { id: 'report', title: 'Повышение' },
+    { id: 'highrank', title: 'Повышение (HIGH-RANK)' },
+    { id: 'transfer', title: 'Перевод между отделами' },
+    { id: 'transfer-to-lspd', title: 'Перевод в LSPD' },
+    { id: 'resignation', title: 'Увольнение' },
+    { id: 'reinstatement', title: 'Восстановление' }
+  ];
+  const RANKS_1_15_ACTION = RANKS_1_15;
+  const setA = (key) => (e) => setActionData(prev => ({ ...prev, [key]: e.target.value }));
+
+  const submitAction = async (e) => {
+    e.preventDefault();
+    if (!actionType || sending) return;
+    setSending(true);
+    setResult(null);
+    try {
+      const response = await fetch('/api/admin/hr-audit-action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: actionType, data: actionData, employeeDiscordId: actionData.employeeDiscordId, reviewerDiscordId: actionData.reviewerDiscordId, sourceLink: actionData.sourceLink })
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || 'Не удалось отправить');
+      setResult({ ok: true, text: 'Кадровое действие отправлено в Discord' });
+      setActionData({});
+    } catch (err) {
+      setResult({ ok: false, text: err.message });
+    } finally {
+      setSending(false);
+    }
+  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -108,7 +144,85 @@ export default function AuditComposePage({ user }) {
         </div>
       </div>
 
-      {type && (
+      <div style={panel}>
+        <div style={{ ...label, color: '#f0c05a' }}>РУЧНОЕ КАДРОВОЕ ДЕЙСТВИЕ</div>
+        <div style={{ color: '#8a9bb5', fontSize: 12, marginBottom: 14 }}>
+          Отправляет тот же отчёт, что и при одобрении заявки (Отчет о трудоустройстве/повышении/переводе и т.д.), без реестра.
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(220px,1fr))', gap: 8, marginBottom: 16 }}>
+          {ACTION_TYPES.map(f => (
+            <button key={f.id} type="button" onClick={() => { setActionType(f.id); setActionData({}); }}
+              style={{ ...btn, borderColor: actionType === f.id ? 'rgba(240,192,90,.7)' : 'rgba(63,111,214,.3)', color: actionType === f.id ? '#f0c05a' : '#9dc0ff', textAlign: 'left' }}>
+              {f.title}
+            </button>
+          ))}
+        </div>
+
+        {actionType && (
+          <form onSubmit={submitAction}>
+            <Field label="Discord ID сотрудника *"><Text value={actionData.employeeDiscordId || ''} onChange={setA('employeeDiscordId')} placeholder="17–20 цифр" /></Field>
+            <Field label="Имя Фамилия сотрудника *"><Text value={actionData.fullName || ''} onChange={setA('fullName')} placeholder="Имя Фамилия" /></Field>
+            <Field label="Discord ID оформляющего" hint="Пусто = вы"><Text value={actionData.reviewerDiscordId || ''} onChange={setA('reviewerDiscordId')} placeholder="17–20 цифр" /></Field>
+            <Field label="Имя Фамилия оформляющего" hint="Пусто = ваш username"><Text value={actionData.reviewerName || ''} onChange={setA('reviewerName')} /></Field>
+            <Field label="Основание (ссылка на заявку/доказательство)"><Text value={actionData.sourceLink || ''} onChange={setA('sourceLink')} placeholder="https://..." /></Field>
+
+            {(actionType === 'report') && (
+              <>
+                <Field label="Повышен с ранга *">
+                  <select style={input} value={actionData.currentRank || ''} onChange={setA('currentRank')} required><option value="">-- Ранг --</option>{RANKS_1_15_ACTION.map(r => <option key={r} value={r}>{r}</option>)}</select>
+                </Field>
+                <Field label="Повышен до ранга *">
+                  <select style={input} value={actionData.targetRank || ''} onChange={setA('targetRank')} required><option value="">-- Ранг --</option>{RANKS_1_15_ACTION.map(r => <option key={r} value={r}>{r}</option>)}</select>
+                </Field>
+              </>
+            )}
+            {actionType === 'highrank' && (
+              <Field label="Диапазон рангов *">
+                <select style={input} value={actionData.rankRange || ''} onChange={setA('rankRange')} required><option value="">-- Диапазон --</option>{RANK_OPTIONS.map(r => <option key={r} value={r}>{r}</option>)}</select>
+              </Field>
+            )}
+            {actionType === 'hiring' && (
+              <>
+                <Field label="Возраст *"><input type="number" style={input} value={actionData.age || ''} onChange={setA('age')} required /></Field>
+                <Field label="Опыт *"><textarea style={{ ...input, minHeight: 60 }} value={actionData.experience || ''} onChange={setA('experience')} required /></Field>
+                <Field label="Знание законов (1-10) *"><input type="number" min="1" max="10" style={input} value={actionData.lawKnowledge || ''} onChange={setA('lawKnowledge')} required /></Field>
+              </>
+            )}
+            {(actionType === 'transfer' || actionType === 'transfer-to-lspd') && (
+              <>
+                <Field label="Ранг *">
+                  <select style={input} value={actionData.rank || ''} onChange={setA('rank')} required><option value="">-- Ранг --</option>{RANKS_1_15_ACTION.map(r => <option key={r} value={r}>{r}</option>)}</select>
+                </Field>
+                {actionType === 'transfer' && (
+                  <>
+                    <Field label="Текущий отдел *">
+                      <select style={input} value={actionData.currentDepartment || ''} onChange={setA('currentDepartment')} required><option value="">-- Отдел --</option>{DEPT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}</select>
+                    </Field>
+                    <Field label="Новый отдел *">
+                      <select style={input} value={actionData.targetDepartment || ''} onChange={setA('targetDepartment')} required><option value="">-- Отдел --</option>{DEPT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}</select>
+                    </Field>
+                  </>
+                )}
+                <Field label="Причина перевода *"><textarea style={{ ...input, minHeight: 60 }} value={actionData.reason || ''} onChange={setA('reason')} required /></Field>
+              </>
+            )}
+            {(actionType === 'resignation' || actionType === 'reinstatement') && (
+              <Field label={actionType === 'resignation' ? 'Уволен с ранга *' : 'Восстановлен на ранг *'}>
+                <select style={input} value={actionData.rankAtDismissal || ''} onChange={setA('rankAtDismissal')} required><option value="">-- Ранг --</option>{RANKS_1_15_ACTION.map(r => <option key={r} value={r}>{r}</option>)}</select>
+              </Field>
+            )}
+
+            <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 8 }}>
+              <button type="submit" disabled={sending} style={{ ...btn, borderColor: 'rgba(240,192,90,.6)', color: '#f0c05a', opacity: sending ? 0.5 : 1 }}>
+                {sending ? 'ОТПРАВКА...' : 'ОТПРАВИТЬ ДЕЙСТВИЕ'}
+              </button>
+              <button type="button" onClick={() => { setActionType(''); setActionData({}); }} style={btn}>ОЧИСТИТЬ</button>
+            </div>
+          </form>
+        )}
+      </div>
+
+            {type && (
         <form onSubmit={submit} style={panel}>
           <div style={{ ...label, color: '#81c784' }}>{(FORM_TYPES.find(f => f.id === type) || {}).title}</div>
 
