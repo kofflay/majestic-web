@@ -262,7 +262,7 @@ export default function HrAuditPage() {
               maxLength={2000}
               rows={5}
               placeholder="Текст сообщения (без связи с заявками). Максимум 2000 символов."
-              style={{ ...filterInput, width: '100%', minHeight: 120, resize: 'vertical', marginBottom: 10 }}
+              style={{ ...filterInputStyle, width: '100%', minHeight: 120, resize: 'vertical', marginBottom: 10 }}
             />
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
               <button onClick={sendAnnounce} disabled={announceSending || !announceText.trim()} style={{ ...button('green'), opacity: announceSending || !announceText.trim() ? 0.5 : 1 }}>
