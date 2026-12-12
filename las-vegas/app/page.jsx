@@ -27,8 +27,8 @@ const NAV = [
 const SERVICES = [
   ['Бухгалтерия под ключ', 'Первичные документы, отражение операций, сверки — весь учёт на нашей стороне.'],
   ['Нулевая отчётность', 'Подготовка и сдача нулевой декларации — быстро и в срок.'],
-  ['Расчёт зарплаты и кадры', 'Расчёт зарплаты, отпускных и больничных, кадровое делопроизводство.'],
   ['Восстановление учёта', 'Восстановим учёт за любой период, подготовим декларации за прошлые годы.'],
+  ['Расчёт зарплаты и кадры', 'Расчёт зарплаты, отпускных и больничных, кадровое делопроизводство.'],
   ['Регистрация ООО и ИП', 'Консультирование, подготовка документов, регистрация.'],
   ['Индивидуальные задачи', 'Опишите вашу ситуацию — предложим решение и назовём точную стоимость.'],
 ];
@@ -84,16 +84,59 @@ export default function HomePage() {
   const [modalOpen, setModalOpen] = useState(false);
 
   const openModal = (e) => {
-    e.preventDefault();
+    if (e) e.preventDefault();
     setModalOpen(true);
-    setTimeout(() => {
+  };
+
+  const closeModal = () => setModalOpen(false);
+
+  // Escape закрывает модалку, фокус trapped в диалоге, прокрутка страницы блокируется
+  useEffect(() => {
+    if (!modalOpen) return;
+    const modal = document.querySelector('.modal');
+    const overlay = document.querySelector('.modal-overlay');
+    const previouslyFocused = document.activeElement;
+    document.body.style.overflow = 'hidden';
+
+    const focusables = () => modal
+      ? Array.from(modal.querySelectorAll('button, input, select, textarea, a[href]'))
+        .filter((el) => !el.disabled)
+      : [];
+    const t = setTimeout(() => {
       const el = document.getElementById('name');
       if (el) el.focus();
     }, 50);
-  };
+
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setModalOpen(false);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const items = focusables();
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      clearTimeout(t);
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+      if (previouslyFocused && previouslyFocused.focus) previouslyFocused.focus();
+    };
+  }, [modalOpen]);
 
   useEffect(() => {
-    // Плашка согласия (152-ФЗ + cookie)
+    // Плашка согласия (152-ФЗ + cookie): сохраняем выбор, текст поясняет, что делает каждая кнопка
     const banner = document.getElementById('consent-banner');
     const KEY = 'fp_consent';
     let saved = null;
@@ -187,15 +230,14 @@ export default function HomePage() {
       <div id="consent-banner" className="consent-banner" role="dialog" aria-label="Согласие на обработку персональных данных">
         <div className="consent-inner">
           <p>
-            Мы используем файлы cookie и обрабатываем персональные данные (имя, телефон, e-mail),
-            которые вы оставляете в формах сайта, в соответствии с{' '}
+            Мы используем файлы cookie и обрабатываем персональные данные (имя, телефон),
+            которые вы оставляете в форме заявки, в соответствии с{' '}
             <a href={PRIVACY_HREF} target="_blank">Политикой обработки персональных данных</a>{' '}
-            и Федеральным законом №152-ФЗ «О персональных данных». Продолжая пользоваться сайтом
-            или отправляя заявку, вы <strong>даёте согласие на обработку своих персональных данных</strong>.
+            и Федеральным законом №152-ФЗ «О персональных данных».
           </p>
           <div className="consent-actions">
-            <button id="consent-accept" className="btn btn-primary">Принять и закрыть</button>
-            <button id="consent-decline" className="btn btn-ghost">Только необходимое</button>
+            <button id="consent-accept" className="btn btn-primary">Принять все cookies</button>
+            <button id="consent-decline" className="btn btn-ghost">Только технически необходимые</button>
           </div>
         </div>
       </div>
@@ -308,11 +350,11 @@ export default function HomePage() {
       {/* Модальное окно заявки */}
       <div
         className={'modal-overlay' + (modalOpen ? ' open' : '')}
-        onClick={(e) => { if (e.target === e.currentTarget) setModalOpen(false); }}
+        onClick={(e) => { if (e.target === e.currentTarget) closeModal(); }}
         role="presentation"
       >
         <div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-          <button className="modal-close" aria-label="Закрыть" onClick={() => setModalOpen(false)}>×</button>
+          <button className="modal-close" aria-label="Закрыть" onClick={closeModal}>×</button>
           <h2 id="modal-title">Получить расчёт стоимости</h2>
           <p className="modal-sub">Заполните форму — рассчитаем стоимость и проконсультируем.</p>
           <form className="form form-modal" onSubmit={submit} noValidate>
