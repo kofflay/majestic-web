@@ -1,1 +1,191 @@
-Cm5hbWU6IEJ1aWxkIGFuZCBkZXBsb3kgTGFzIFZlZ2FzCgpvbjoKICBwdXNoOgogICAgYnJhbmNoZXM6CiAgICAgIC0gbWFpbgogICAgICAtIHRlc3QvbGFzLXZlZ2FzCiAgICBwYXRoczoKICAgICAgLSAibGFzLXZlZ2FzLyoqIgogICAgICAtICIuZ2l0aHViL3dvcmtmbG93cy9kZXBsb3ktbGFzLXZlZ2FzLnltbCIKICBwdWxsX3JlcXVlc3Q6CiAgICBicmFuY2hlczoKICAgICAgLSBtYWluCiAgICBwYXRoczoKICAgICAgLSAibGFzLXZlZ2FzLyoqIgogICAgICAtICIuZ2l0aHViL3dvcmtmbG93cy9kZXBsb3ktbGFzLXZlZ2FzLnltbCIKICB3b3JrZmxvd19kaXNwYXRjaDoKICAgIGlucHV0czoKICAgICAgZGVwbG95OgogICAgICAgIGRlc2NyaXB0aW9uOiAiRGVwbG95IExhcyBWZWdhcyBvbmx5IGFmdGVyIGl0cyBpc29sYXRlZCBWUFMgc2VydmljZSBhbmQgTmdpbnggcm91dGUgYXJlIHByb3Zpc2lvbmVkIgogICAgICAgIHJlcXVpcmVkOiB0cnVlCiAgICAgICAgZGVmYXVsdDogZmFsc2UKICAgICAgICB0eXBlOiBib29sZWFuCgpwZXJtaXNzaW9uczoKICBjb250ZW50czogcmVhZAoKY29uY3VycmVuY3k6CiAgZ3JvdXA6IGxhcy12ZWdhcy0ke3sgZ2l0aHViLnJlZiB9fQogIGNhbmNlbC1pbi1wcm9ncmVzczogZmFsc2UKCmpvYnM6CiAgYnVpbGQ6CiAgICBuYW1lOiBJbnN0YWxsLCB0ZXN0IGFuZCBidWlsZCBMYXMgVmVnYXMKICAgIHJ1bnMtb246IHVidW50dS1sYXRlc3QKICAgIHRpbWVvdXQtbWludXRlczogMjAKICAgIHN0ZXBzOgogICAgICAtIG5hbWU6IENoZWNrIG91dCBzb3VyY2UKICAgICAgICB1c2VzOiBhY3Rpb25zL2NoZWNrb3V0QHY0CgogICAgICAtIG5hbWU6IFNldCB1cCBOb2RlLmpzCiAgICAgICAgdXNlczogYWN0aW9ucy9zZXR1cC1ub2RlQHY0CiAgICAgICAgd2l0aDoKICAgICAgICAgIG5vZGUtdmVyc2lvbjogMjQKCiAgICAgIC0gbmFtZTogVmFsaWRhdGUgTGFzIFZlZ2FzIGRlcGxveW1lbnQgc2hlbGwgc2NyaXB0cwogICAgICAgIHNoZWxsOiBiYXNoCiAgICAgICAgcnVuOiB8CiAgICAgICAgICBzZXQgLWV1byBwaXBlZmFpbAogICAgICAgICAgaWYgWyAtZCBsYXMtdmVnYXMvc2NyaXB0cyBdOyB0aGVuCiAgICAgICAgICAgIHdoaWxlIElGUz0gcmVhZCAtciAtZCAnJyBzY3JpcHQ7IGRvCiAgICAgICAgICAgICAgYmFzaCAtbiAiJHNjcmlwdCIKICAgICAgICAgICAgZG9uZSA8IDwoZmluZCBsYXMtdmVnYXMvc2NyaXB0cyAtbWF4ZGVwdGggMSAtdHlwZSBmIC1wcmludDApCiAgICAgICAgICBmaQoKICAgICAgLSBuYW1lOiBJbnN0YWxsIExhcyBWZWdhcyBkZXBlbmRlbmNpZXMKICAgICAgICB3b3JraW5nLWRpcmVjdG9yeTogbGFzLXZlZ2FzCiAgICAgICAgcnVuOiBucG0gaW5zdGFsbCAtLW5vLWF1ZGl0IC0tbm8tZnVuZAoKICAgICAgLSBuYW1lOiBSdW4gTGFzIFZlZ2FzIHVuaXQgdGVzdHMKICAgICAgICB3b3JraW5nLWRpcmVjdG9yeTogbGFzLXZlZ2FzCiAgICAgICAgcnVuOiBub2RlIC0tdGVzdCB0ZXN0cy8qLnRlc3QubWpzCgogICAgICAtIG5hbWU6IEJ1aWxkIExhcyBWZWdhcyBzdGFuZGFsb25lIGFwcAogICAgICAgIHdvcmtpbmctZGlyZWN0b3J5OiBsYXMtdmVnYXMKICAgICAgICBydW46IG5wbSBydW4gYnVpbGQKICAgICAgICBlbnY6CiAgICAgICAgICBORVhUX1RFTEVNRVRSWV9ESVNBQkxFRDogMQogICAgICAgICAgTk9ERV9FTlY6IHByb2R1Y3Rpb24KCiAgICAgIC0gbmFtZTogQXNzZW1ibGUgaXNvbGF0ZWQgTGFzIFZlZ2FzIHJlbGVhc2UgYXJjaGl2ZQogICAgICAgIHNoZWxsOiBiYXNoCiAgICAgICAgd29ya2luZy1kaXJlY3Rvcnk6IGxhcy12ZWdhcwogICAgICAgIHJ1bjogfAogICAgICAgICAgc2V0IC1ldW8gcGlwZWZhaWwKICAgICAgICAgIHRlc3QgLWYgLm5leHQvQlVJTERfSUQKICAgICAgICAgIHRlc3QgLWYgLm5leHQvc3RhbmRhbG9uZS9zZXJ2ZXIuanMKCiAgICAgICAgICByZWxlYXNlPSIkUlVOTkVSX1RFTVAvbGFzLXZlZ2FzLXJlbGVhc2UiCiAgICAgICAgICBybSAtcmYgIiRyZWxlYXNlIgogICAgICAgICAgbWtkaXIgLXAgIiRyZWxlYXNlLy5uZXh0L3N0YXRpYyIKICAgICAgICAgIGNwIC1hIC5uZXh0L3N0YW5kYWxvbmUvLiAiJHJlbGVhc2UvIgogICAgICAgICAgbm9kZSBwcmVwYXJlLXJlbGVhc2UubWpzICIkcmVsZWFzZS9zZXJ2ZXIuanMiCiAgICAgICAgICBpZiBbIC1kIC5uZXh0L3N0YXRpYyBdOyB0aGVuCiAgICAgICAgICAgIGNwIC1hIC5uZXh0L3N0YXRpYy8uICIkcmVsZWFzZS8ubmV4dC9zdGF0aWMvIgogICAgICAgICAgZmkKICAgICAgICAgIGlmIFsgLWQgcHVibGljIF07IHRoZW4KICAgICAgICAgICAgbWtkaXIgLXAgIiRyZWxlYXNlL3B1YmxpYyIKICAgICAgICAgICAgY3AgLWEgcHVibGljLy4gIiRyZWxlYXNlL3B1YmxpYy8iCiAgICAgICAgICBmaQoKICAgICAgICAgIHRhciAtY3pmICIkUlVOTkVSX1RFTVAvbGFzLXZlZ2FzLSRHSVRIVUJfU0hBLnRhci5neiIgLUMgIiRyZWxlYXNlIiAuCiAgICAgICAgICB0ZXN0IC1zICIkUlVOTkVSX1RFTVAvbGFzLXZlZ2FzLSRHSVRIVUJfU0hBLnRhci5neiIKICAgICAgICAgIGxzIC1saCAiJFJVTk5FUl9URU1QL2xhcy12ZWdhcy0kR0lUSFVCX1NIQS50YXIuZ3oiCgogICAgICAtIG5hbWU6IFVwbG9hZCBMYXMgVmVnYXMgcmVsZWFzZSBhcnRpZmFjdAogICAgICAgIHVzZXM6IGFjdGlvbnMvdXBsb2FkLWFydGlmYWN0QHY0CiAgICAgICAgd2l0aDoKICAgICAgICAgIG5hbWU6IGxhcy12ZWdhcy0ke3sgZ2l0aHViLnNoYSB9fQogICAgICAgICAgcGF0aDogJHt7IHJ1bm5lci50ZW1wIH19L2xhcy12ZWdhcy0ke3sgZ2l0aHViLnNoYSB9fS50YXIuZ3oKICAgICAgICAgIGlmLW5vLWZpbGVzLWZvdW5kOiBlcnJvcgogICAgICAgICAgcmV0ZW50aW9uLWRheXM6IDcKCiAgZGVwbG95OgogICAgbmFtZTogRGVwbG95IGlzb2xhdGVkIExhcyBWZWdhcyBzZXJ2aWNlCiAgICBuZWVkczogYnVpbGQKICAgIGlmOiB8CiAgICAgIHZhcnMuTEFTX1ZFR0FTX0RFUExPWV9SRUFEWSA9PSAndHJ1ZScgJiYKICAgICAgKAogICAgICAgIChnaXRodWIuZXZlbnRfbmFtZSA9PSAncHVzaCcgJiYgZ2l0aHViLnJlZiA9PSAncmVmcy9oZWFkcy9tYWluJykgfHwKICAgICAgICAoZ2l0aHViLmV2ZW50X25hbWUgPT0gJ3dvcmtmbG93X2Rpc3BhdGNoJyAmJiBpbnB1dHMuZGVwbG95ID09IHRydWUpCiAgICAgICkKICAgIHJ1bnMtb246IHVidW50dS1sYXRlc3QKICAgIHRpbWVvdXQtbWludXRlczogMTUKICAgIHN0ZXBzOgogICAgICAtIG5hbWU6IERvd25sb2FkIExhcyBWZWdhcyByZWxlYXNlIGFydGlmYWN0CiAgICAgICAgdXNlczogYWN0aW9ucy9kb3dubG9hZC1hcnRpZmFjdEB2NAogICAgICAgIHdpdGg6CiAgICAgICAgICBuYW1lOiBsYXMtdmVnYXMtJHt7IGdpdGh1Yi5zaGEgfX0KICAgICAgICAgIHBhdGg6ICR7eyBydW5uZXIudGVtcCB9fS9yZWxlYXNlCgogICAgICAtIG5hbWU6IFVwbG9hZCBhbmQgYWN0aXZhdGUgTGFzIFZlZ2FzIHJlbGVhc2UKICAgICAgICBzaGVsbDogYmFzaAogICAgICAgIGVudjoKICAgICAgICAgIERFUExPWV9IT1NUOiAke3sgc2VjcmV0cy5MQVNfVkVHQVNfREVQTE9ZX0hPU1QgfX0KICAgICAgICAgIERFUExPWV9VU0VSOiAke3sgc2VjcmV0cy5MQVNfVkVHQVNfREVQTE9ZX1VTRVIgfX0KICAgICAgICAgIERFUExPWV9TU0hfS0VZOiAke3sgc2VjcmV0cy5MQVNfVkVHQVNfREVQTE9ZX1NTSF9LRVkgfX0KICAgICAgICAgIERFUExPWV9LTk9XTl9IT1NUUzogJHt7IHNlY3JldHMuTEFTX1ZFR0FTX0RFUExPWV9LTk9XTl9IT1NUUyB9fQogICAgICAgICAgREVQTE9ZX0JBU0VfVVJMOiBodHRwczovL3N1c3BlY3QtZmFtcS5ydQogICAgICAgIHJ1bjogfAogICAgICAgICAgc2V0IC1ldW8gcGlwZWZhaWwKICAgICAgICAgIHVtYXNrIDA3NwoKICAgICAgICAgIDogIiR7REVQTE9ZX0hPU1Q6P0dpdEh1YiBTZWNyZXQgTEFTX1ZFR0FTX0RFUExPWV9IT1NUIGlzIG1pc3Npbmcgb3IgZW1wdHl9IgogICAgICAgICAgOiAiJHtERVBMT1lfVVNFUjo/R2l0SHViIFNlY3JldCBMQVNfVkVHQVNfREVQTE9ZX1VTRVIgaXMgbWlzc2luZyBvciBlbXB0eX0iCiAgICAgICAgICA6ICIke0RFUExPWV9TU0hfS0VZOj9HaXRIdWIgU2VjcmV0IExBU19WRUdBU19ERVBMT1lfU1NIX0tFWSBpcyBtaXNzaW5nIG9yIGVtcHR5fSIKICAgICAgICAgIDogIiR7REVQTE9ZX0tOT1dOX0hPU1RTOj9HaXRIdWIgU2VjcmV0IExBU19WRUdBU19ERVBMT1lfS05PV05fSE9TVFMgaXMgbWlzc2luZyBvciBlbXB0eX0iCgogICAgICAgICAga2V5X2ZpbGU9IiRSVU5ORVJfVEVNUC9sYXMtdmVnYXMtZGVwbG95LWtleSIKICAgICAgICAgIGhvc3RzX2ZpbGU9IiRSVU5ORVJfVEVNUC9sYXMtdmVnYXMta25vd24taG9zdHMiCiAgICAgICAgICBhcmNoaXZlPSIkUlVOTkVSX1RFTVAvcmVsZWFzZS9sYXMtdmVnYXMtJEdJVEhVQl9TSEEudGFyLmd6IgogICAgICAgICAgdHJhcCAncm0gLWYgIiRrZXlfZmlsZSIgIiRob3N0c19maWxlIicgRVhJVAoKICAgICAgICAgIHByaW50ZiAnJXMnICIkREVQTE9ZX1NTSF9LRVkiIHwgYmFzZTY0IC0tZGVjb2RlID4gIiRrZXlfZmlsZSIKICAgICAgICAgIHByaW50ZiAnJXNcbicgIiRERVBMT1lfS05PV05fSE9TVFMiIHwgdHIgLWQgJ1xyJyA+ICIkaG9zdHNfZmlsZSIKICAgICAgICAgIGNobW9kIDYwMCAiJGtleV9maWxlIiAiJGhvc3RzX2ZpbGUiCiAgICAgICAgICB0ZXN0IC1zICIkYXJjaGl2ZSIKICAgICAgICAgIHNzaC1rZXlnZW4gLXkgLWYgIiRrZXlfZmlsZSIgPi9kZXYvbnVsbAoKICAgICAgICAgIHNzaF9vcHRzPSgKICAgICAgICAgICAgLWkgIiRrZXlfZmlsZSIKICAgICAgICAgICAgLW8gSWRlbnRpdGllc09ubHk9eWVzCiAgICAgICAgICAgIC1vIEJhdGNoTW9kZT15ZXMKICAgICAgICAgICAgLW8gU3RyaWN0SG9zdEtleUNoZWNraW5nPXllcwogICAgICAgICAgICAtbyBVc2VyS25vd25Ib3N0c0ZpbGU9IiRob3N0c19maWxlIgogICAgICAgICAgICAtbyBDb25uZWN0VGltZW91dD0xMAogICAgICAgICAgKQoKICAgICAgICAgICMgVGhpcyBoZWxwZXIgbmFtZSBhbmQgaW5jb21pbmcgZGlyZWN0b3J5IGFyZSByZXNlcnZlZCBmb3IgTGFzIFZlZ2FzLgogICAgICAgICAgc3NoICIke3NzaF9vcHRzW0BdfSIgIiRERVBMT1lfVVNFUkAkREVQTE9ZX0hPU1QiIFwKICAgICAgICAgICAgc3VkbyAtbiAvdXNyL2xvY2FsL3NiaW4vbGFzLXZlZ2FzLWRlcGxveSAtLWNoZWNrCgogICAgICAgICAgc2NwICIke3NzaF9vcHRzW0BdfSIgIiRhcmNoaXZlIiBcCiAgICAgICAgICAgICIkREVQTE9ZX1VTRVJAJERFUExPWV9IT1NUOi92YXIvbGliL2xhcy12ZWdhcy1kZXBsb3kvaW5jb21pbmcvJEdJVEhVQl9TSEEudGFyLmd6IgoKICAgICAgICAgIHNzaCAiJHtzc2hfb3B0c1tAXX0iICIkREVQTE9ZX1VTRVJAJERFUExPWV9IT1NUIiBcCiAgICAgICAgICAgIHN1ZG8gLW4gL3Vzci9sb2NhbC9zYmluL2xhcy12ZWdhcy1kZXBsb3kgIiRHSVRIVUJfU0hBIgoKICAgICAgICAgICMg0JTQuNCw0LPQvdC+0YHRgtC40LrQsCDQsdC10Lcg0YHQtdC60YDQtdGC0L7Qsjog0YLQvtC70YzQutC+INGB0YLQsNGC0YPRgdGLINGB0LXRgNCy0LjRgdC+0LIsINCx0LXQtyBlbnYsINC20YPRgNC90LDQu9C+0LIg0Lgg0LDRgNCz0YPQvNC10L3RgtC+0LIg0L/RgNC+0YbQtdGB0YHQvtCyCiAgICAgICAgICBzc2ggIiR7c3NoX29wdHNbQF19IiAiJERFUExPWV9VU0VSQCRERVBMT1lfSE9TVCIgJ3NldCArZQogICAgICAgICAgICBlY2hvICI9PT0gTEFTIFZFR0FTIFNFUlZJQ0UgU1RBVFVTID09PSIKICAgICAgICAgICAgZm9yIHVuaXQgaW4gJChzeXN0ZW1jdGwgbGlzdC11bml0cyAtLWFsbCAtLXR5cGU9c2VydmljZSAtLW5vLWxlZ2VuZCB8IGF3ayAie3ByaW50IFxcJDF9IiB8IGdyZXAgLUVpICJsYXN8dmVnYXMiKTsgZG8KICAgICAgICAgICAgICBzeXN0ZW1jdGwgc2hvdyAiJHVuaXQiIC1wIEFjdGl2ZVN0YXRlIC1wIFN1YlN0YXRlCiAgICAgICAgICAgIGRvbmUKICAgICAgICAgICcKCiAgICAgICAgICBpZiAhIGN1cmwgLS1mYWlsIC0tc2lsZW50IC0tc2hvdy1lcnJvciAtLWxvY2F0aW9uIFwKICAgICAgICAgICAgICAtLXJldHJ5IDggLS1yZXRyeS1kZWxheSAyIC0tcmV0cnktYWxsLWVycm9ycyAtLW1heC10aW1lIDI1IFwKICAgICAgICAgICAgICAiJERFUExPWV9CQVNFX1VSTC9sYXMtdmVnYXMvIiAtbyAvZGV2L251bGw7IHRoZW4KICAgICAgICAgICAgZWNobyAiOjplcnJvcjo6TGFzIFZlZ2FzIHB1YmxpYyBoZWFsdGggY2hlY2sgZmFpbGVkOyByZXF1ZXN0aW5nIExWLW9ubHkgcm9sbGJhY2suIgogICAgICAgICAgICBzc2ggIiR7c3NoX29wdHNbQF19IiAiJERFUExPWV9VU0VSQCRERVBMT1lfSE9TVCIgXAogICAgICAgICAgICAgIHN1ZG8gLW4gL3Vzci9sb2NhbC9zYmluL2xhcy12ZWdhcy1kZXBsb3kgLS1yb2xsYmFjayB8fCBcCiAgICAgICAgICAgICAgZWNobyAiOjplcnJvcjo6TGFzIFZlZ2FzIHJvbGxiYWNrIGNvbW1hbmQgZmFpbGVkOyBpbnNwZWN0IHRoZSBpc29sYXRlZCBMViBzZXJ2aWNlLiIKICAgICAgICAgICAgZXhpdCAxCiAgICAgICAgICBmaQoKICAgICAgICAgIHNzaCAiJHtzc2hfb3B0c1tAXX0iICIkREVQTE9ZX1VTRVJAJERFUExPWV9IT1NUIiBcCiAgICAgICAgICAgIHN1ZG8gLW4gL3Vzci9sb2NhbC9zYmluL2xhcy12ZWdhcy1kZXBsb3kgLS1jb21taXQgIiRHSVRIVUJfU0hBIgoKICAgICAgICAgIGVjaG8gIkxhcyBWZWdhcyBkZXBsb3ltZW50ICRHSVRIVUJfU0hBIHBhc3NlZCBpdHMgcHVibGljIHJvdXRlIGhlYWx0aCBjaGVjay4iCg==
+
+name: Build and deploy Las Vegas
+
+on:
+  push:
+    branches:
+      - main
+      - test/las-vegas
+    paths:
+      - "las-vegas/**"
+      - ".github/workflows/deploy-las-vegas.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "las-vegas/**"
+      - ".github/workflows/deploy-las-vegas.yml"
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Deploy Las Vegas only after its isolated VPS service and Nginx route are provisioned"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: las-vegas-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Install, test and build Las Vegas
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Validate Las Vegas deployment shell scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -d las-vegas/scripts ]; then
+            while IFS= read -r -d '' script; do
+              bash -n "$script"
+            done < <(find las-vegas/scripts -maxdepth 1 -type f -print0)
+          fi
+
+      - name: Install Las Vegas dependencies
+        working-directory: las-vegas
+        run: npm install --no-audit --no-fund
+
+      - name: Run Las Vegas unit tests
+        working-directory: las-vegas
+        run: node --test tests/*.test.mjs
+
+      - name: Build Las Vegas standalone app
+        working-directory: las-vegas
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+          NODE_ENV: production
+
+      - name: Assemble isolated Las Vegas release archive
+        shell: bash
+        working-directory: las-vegas
+        run: |
+          set -euo pipefail
+          test -f .next/BUILD_ID
+          test -f .next/standalone/server.js
+
+          release="$RUNNER_TEMP/las-vegas-release"
+          rm -rf "$release"
+          mkdir -p "$release/.next/static"
+          cp -a .next/standalone/. "$release/"
+          node prepare-release.mjs "$release/server.js"
+          if [ -d .next/static ]; then
+            cp -a .next/static/. "$release/.next/static/"
+          fi
+          if [ -d public ]; then
+            mkdir -p "$release/public"
+            cp -a public/. "$release/public/"
+          fi
+
+          tar -czf "$RUNNER_TEMP/las-vegas-$GITHUB_SHA.tar.gz" -C "$release" .
+          test -s "$RUNNER_TEMP/las-vegas-$GITHUB_SHA.tar.gz"
+          ls -lh "$RUNNER_TEMP/las-vegas-$GITHUB_SHA.tar.gz"
+
+      - name: Upload Las Vegas release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: las-vegas-${{ github.sha }}
+          path: ${{ runner.temp }}/las-vegas-${{ github.sha }}.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: Deploy isolated Las Vegas service
+    needs: build
+    if: |
+      vars.LAS_VEGAS_DEPLOY_READY == 'true' &&
+      (
+        (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+        (github.event_name == 'workflow_dispatch' && inputs.deploy == true)
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download Las Vegas release artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: las-vegas-${{ github.sha }}
+          path: ${{ runner.temp }}/release
+
+      - name: Upload and activate Las Vegas release
+        shell: bash
+        env:
+          DEPLOY_HOST: ${{ secrets.LAS_VEGAS_DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.LAS_VEGAS_DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.LAS_VEGAS_DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.LAS_VEGAS_DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_BASE_URL: https://suspect-famq.ru
+        run: |
+          set -euo pipefail
+          umask 077
+
+          : "${DEPLOY_HOST:?GitHub Secret LAS_VEGAS_DEPLOY_HOST is missing or empty}"
+          : "${DEPLOY_USER:?GitHub Secret LAS_VEGAS_DEPLOY_USER is missing or empty}"
+          : "${DEPLOY_SSH_KEY:?GitHub Secret LAS_VEGAS_DEPLOY_SSH_KEY is missing or empty}"
+          : "${DEPLOY_KNOWN_HOSTS:?GitHub Secret LAS_VEGAS_DEPLOY_KNOWN_HOSTS is missing or empty}"
+
+          key_file="$RUNNER_TEMP/las-vegas-deploy-key"
+          hosts_file="$RUNNER_TEMP/las-vegas-known-hosts"
+          archive="$RUNNER_TEMP/release/las-vegas-$GITHUB_SHA.tar.gz"
+          trap 'rm -f "$key_file" "$hosts_file"' EXIT
+
+          printf '%s' "$DEPLOY_SSH_KEY" | base64 --decode > "$key_file"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" | tr -d '\r' > "$hosts_file"
+          chmod 600 "$key_file" "$hosts_file"
+          test -s "$archive"
+          ssh-keygen -y -f "$key_file" >/dev/null
+
+          ssh_opts=(
+            -i "$key_file"
+            -o IdentitiesOnly=yes
+            -o BatchMode=yes
+            -o StrictHostKeyChecking=yes
+            -o UserKnownHostsFile="$hosts_file"
+            -o ConnectTimeout=10
+          )
+
+          # This helper name and incoming directory are reserved for Las Vegas.
+          ssh "${ssh_opts[@]}" "$DEPLOY_USER@$DEPLOY_HOST" \
+            sudo -n /usr/local/sbin/las-vegas-deploy --check
+
+          scp "${ssh_opts[@]}" "$archive" \
+            "$DEPLOY_USER@$DEPLOY_HOST:/var/lib/las-vegas-deploy/incoming/$GITHUB_SHA.tar.gz"
+
+          ssh "${ssh_opts[@]}" "$DEPLOY_USER@$DEPLOY_HOST" \
+            sudo -n /usr/local/sbin/las-vegas-deploy "$GITHUB_SHA"
+
+          # Диагностика без секретов: только статусы сервисов, без env, журналов и аргументов процессов
+          ssh "${ssh_opts[@]}" "$DEPLOY_USER@$DEPLOY_HOST" 'set +e
+            echo "=== LAS VEGAS SERVICE STATUS ==="
+            for unit in $(systemctl list-units --all --type=service --no-legend | awk "{print \\$1}" | grep -Ei "las|vegas"); do
+              systemctl show "$unit" -p ActiveState -p SubState
+            done
+          '
+
+          if ! curl --fail --silent --show-error --location \
+              --retry 8 --retry-delay 2 --retry-all-errors --max-time 25 \
+              "$DEPLOY_BASE_URL/las-vegas/" -o /dev/null; then
+            echo "::error::Las Vegas public health check failed; requesting LV-only rollback."
+            ssh "${ssh_opts[@]}" "$DEPLOY_USER@$DEPLOY_HOST" \
+              sudo -n /usr/local/sbin/las-vegas-deploy --rollback || \
+              echo "::error::Las Vegas rollback command failed; inspect the isolated LV service."
+            exit 1
+          fi
+
+          ssh "${ssh_opts[@]}" "$DEPLOY_USER@$DEPLOY_HOST" \
+            sudo -n /usr/local/sbin/las-vegas-deploy --commit "$GITHUB_SHA"
+
+          echo "Las Vegas deployment $GITHUB_SHA passed its public route health check."
