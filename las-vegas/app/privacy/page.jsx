@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import './globals.css';
+import '../globals.css';
 
 const PHONE = '+7 914 402-79-97';
 const PHONE_HREF = 'tel:+79144027997';
