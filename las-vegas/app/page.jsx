@@ -33,29 +33,19 @@ const SERVICES = [
   ['Индивидуальные задачи', 'Опишите вашу ситуацию — предложим решение и назовём точную стоимость.'],
 ];
 
-const PLANS = [
-  {
-    name: 'Нулевая отчётность',
-    price: '800 ₽',
-    per: '/декларация',
-    featured: false,
-    points: ['Подготовка нулевой декларации', 'Сдача в налоговую в срок', 'Расчёт и напоминания о налогах'],
-  },
-  {
-    name: 'Бухгалтерия под ключ',
-    price: 'по запросу',
-    per: '',
-    featured: true,
-    points: [
-      'Первичные документы и отражение операций',
-      'Вся отчётность в срок',
-      'Сверки с налоговой',
-      'Расчёт зарплаты (опционально)',
-      'Точная цена фиксируется до начала работы',
-    ],
-  },
+const TARIFFS = [
+  { id: 'osn', label: 'ОСН', prices: [3500, 7000, 10000, 13000, 15000, 20000, 25000] },
+  { id: 'usn6', label: 'УСН 6%', prices: [3000, 6000, 8500, 10000, 13000, 17000, 22000] },
+  { id: 'usn15', label: 'УСН 15%', prices: [3000, 6000, 8500, 10000, 13000, 17000, 22000] },
+  { id: 'usn-vat5', label: 'УСН + НДС (5%)', prices: [3500, 7000, 9000, 12000, 14000, 19000, 24000] },
 ];
 
+const OPERATION_TIERS = [10, 20, 30, 50, 100, 150, 200].map((max) => ({
+  max,
+  label: 'до ' + max,
+}));
+
+const formatRubles = (amount) => new Intl.NumberFormat('ru-RU').format(amount) + ' ₽';
 const FAQ = [
   ['Что нужно, чтобы начать работу?', 'Позвоните нам или оставьте заявку на сайте — обсудим задачи и назовём точную стоимость.'],
   ['Сколько стоит нулевая отчётность?', 'Подготовка и сдача нулевой декларации — 800 ₽.'],
@@ -83,6 +73,8 @@ export default function HomePage() {
   const [status, setStatus] = useState({ kind: '', text: '' });
   const [sending, setSending] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const [taxSystem, setTaxSystem] = useState('');
+  const [operations, setOperations] = useState('');
 
   const openModal = (e) => {
     if (e) e.preventDefault();
@@ -181,6 +173,27 @@ export default function HomePage() {
     setForm((f) => ({ ...f, phone: value }));
   };
 
+  const selectedTariff = TARIFFS.find((tariff) => tariff.id === taxSystem);
+  const operationCount = operations === '' ? NaN : Number(operations);
+  const operationTier = Number.isInteger(operationCount) && operationCount > 0
+    ? OPERATION_TIERS.find((tier) => operationCount <= tier.max)
+    : undefined;
+  const hasValidEstimate = Boolean(selectedTariff) && Number.isInteger(operationCount) && operationCount > 0;
+  const isCustomRange = hasValidEstimate && operationCount > 200 && operationCount <= 400;
+  const isOutsideTable = hasValidEstimate && operationCount > 400;
+
+  const requestEstimate = (e) => {
+    e.preventDefault();
+    if (!hasValidEstimate) return;
+    let priceNote = operationTier
+      ? formatRubles(selectedTariff.prices[OPERATION_TIERS.indexOf(operationTier)]) + ' в месяц по тарифной сетке'
+      : isCustomRange
+        ? 'по договорённости для диапазона до 400 операций'
+        : 'индивидуальный расчёт: объём больше 400 операций';
+    const summary = 'Расчёт тарифа: ' + selectedTariff.label + ', ' + operationCount + ' операций в месяц; ' + priceNote + '.';
+    setForm((f) => ({ ...f, service: 'Бухгалтерия под ключ', message: summary }));
+    setModalOpen(true);
+  };
   const submit = async (e) => {
     e.preventDefault();
     setStatus({ kind: '', text: '' });
@@ -267,19 +280,94 @@ export default function HomePage() {
         <section className="section section-alt" id="pricing">
           <div className="container">
             <h2>Тарифы</h2>
-            <p className="section-sub">Прозрачные цены без скрытых платежей. Итоговая стоимость зависит от объёма задач — назовём точную цену до начала работы.</p>
-            <div className="cards pricing-cards">
-              {PLANS.map((p) => (
-                <article className={'card pricing-card' + (p.featured ? ' featured' : '')} key={p.name}>
-                  {p.featured && <span className="ribbon">Популярный</span>}
-                  <h3>{p.name}</h3>
-                  <p className="price">{p.price}{p.per && <span>{p.per}</span>}</p>
-                  <ul>{p.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
-                  <a href="#contacts" className={'btn ' + (p.featured ? 'btn-primary' : 'btn-ghost')} data-plan={p.name}>Выбрать</a>
-                </article>
-              ))}
+            <p className="section-sub">
+              Выберите систему налогообложения и количество операций за месяц — калькулятор покажет стоимость бухгалтерского обслуживания в месяц.
+            </p>
+
+            <div className="tariff-calculator">
+              <div className="tariff-controls">
+                <div className="tariff-field">
+                  <label htmlFor="tax-system">Система налогообложения</label>
+                  <select id="tax-system" value={taxSystem} onChange={(e) => setTaxSystem(e.target.value)}>
+                    <option value="">Выберите систему</option>
+                    {TARIFFS.map((tariff) => <option key={tariff.id} value={tariff.id}>{tariff.label}</option>)}
+                  </select>
+                </div>
+                <div className="tariff-field">
+                  <label htmlFor="operations">Операций за месяц</label>
+                  <input
+                    id="operations"
+                    type="number"
+                    min="1"
+                    max="100000"
+                    step="1"
+                    inputMode="numeric"
+                    placeholder="Например, 25"
+                    value={operations}
+                    onChange={(e) => setOperations(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="tariff-result" aria-live="polite" aria-atomic="true">
+                {!hasValidEstimate ? (
+                  <p className="tariff-result__prompt">Выберите систему и укажите число операций, чтобы увидеть расчёт.</p>
+                ) : (
+                  <>
+                    <div className="tariff-result__copy">
+                      <p className="tariff-result__label">Стоимость бухгалтерского обслуживания в месяц</p>
+                      <p className="tariff-result__price">
+                        {operationTier
+                          ? formatRubles(selectedTariff.prices[OPERATION_TIERS.indexOf(operationTier)]) + ' / месяц'
+                          : isCustomRange
+                            ? 'По договорённости'
+                            : 'Индивидуальный расчёт'}
+                      </p>
+                      <p className="tariff-result__detail">
+                        {operationTier
+                          ? selectedTariff.label + ' · ' + operationTier.label + ' операций'
+                          : isCustomRange
+                            ? selectedTariff.label + ' · от 201 до 400 операций'
+                            : selectedTariff.label + ' · более 400 операций — объём не указан в сетке тарифов'}
+                      </p>
+                    </div>
+                    <button type="button" className="btn btn-primary" onClick={requestEstimate}>Оставить заявку</button>
+                  </>
+                )}
+              </div>
+
+              <p className="tariff-calculator__note">
+                Для 201–400 операций стоимость согласуется индивидуально. Если не уверены в количестве операций, оставьте заявку — поможем уточнить расчёт.
+              </p>
             </div>
-            <p className="pricing-note">Нужен индивидуальный расчёт? Оставьте заявку или позвоните: {PHONE}.</p>
+
+            <details className="tariff-table-disclosure">
+              <summary>Посмотреть всю тарифную сетку</summary>
+              <div className="tariff-table-scroll">
+                <table className="tariff-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Операций за месяц</th>
+                      {TARIFFS.map((tariff) => <th scope="col" key={tariff.id}>{tariff.label}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {OPERATION_TIERS.map((tier, tierIndex) => (
+                      <tr key={tier.max}>
+                        <th scope="row">{tier.label}</th>
+                        {TARIFFS.map((tariff) => (
+                          <td key={tariff.id}>{formatRubles(tariff.prices[tierIndex])}</td>
+                        ))}
+                      </tr>
+                    ))}
+                    <tr>
+                      <th scope="row">до 400</th>
+                      <td colSpan="4">По договорённости</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
           </div>
         </section>
 

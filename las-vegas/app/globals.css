@@ -216,3 +216,82 @@ a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visib
   opacity: .65;
   transform: none;
 }
+
+/* Калькулятор месячной стоимости услуг */
+.tariff-calculator {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 26px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.tariff-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.tariff-field { display: flex; flex-direction: column; gap: 7px; }
+.tariff-field label { color: var(--dark); font-size: 14px; font-weight: 650; }
+.tariff-field select, .tariff-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+}
+.tariff-field select:focus, .tariff-field input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(30, 94, 255, .12);
+}
+.tariff-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 22px;
+  padding: 20px 22px;
+  border: 1px solid #d7e3ff;
+  border-radius: 12px;
+  background: #f3f7ff;
+}
+.tariff-result__label { margin: 0 0 3px; color: var(--muted); font-size: 13px; }
+.tariff-result__price { margin: 0; color: var(--primary-dark); font-size: clamp(26px, 4vw, 36px); font-weight: 800; line-height: 1.2; }
+.tariff-result__detail { margin: 6px 0 0; color: var(--text); font-size: 14px; }
+.tariff-result__prompt { margin: 0; color: var(--muted); }
+.tariff-result .btn { flex: 0 0 auto; }
+.tariff-calculator__note { margin: 14px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.tariff-table-disclosure {
+  max-width: 860px;
+  margin: 18px auto 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+}
+.tariff-table-disclosure summary {
+  padding: 16px 20px;
+  color: var(--primary-dark);
+  font-weight: 650;
+  cursor: pointer;
+}
+.tariff-table-disclosure summary:focus-visible { outline: 3px solid rgba(30, 94, 255, .35); outline-offset: -3px; }
+.tariff-table-scroll { overflow-x: auto; }
+.tariff-table { width: 100%; min-width: 680px; border-collapse: collapse; }
+.tariff-table th, .tariff-table td { padding: 12px 14px; border-top: 1px solid var(--border); text-align: right; white-space: nowrap; }
+.tariff-table th { color: var(--dark); font-size: 14px; font-weight: 700; }
+.tariff-table thead th { background: var(--bg-alt); }
+.tariff-table th:first-child { text-align: left; }
+.tariff-table td[colspan] { text-align: center; color: var(--muted); font-weight: 600; }
+
+@media (max-width: 600px) {
+  .tariff-calculator { padding: 18px; }
+  .tariff-controls { grid-template-columns: 1fr; gap: 14px; }
+  .tariff-result { align-items: stretch; flex-direction: column; padding: 18px; }
+  .tariff-result .btn { width: 100%; }
+}
