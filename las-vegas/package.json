@@ -1,16 +1,1 @@
-{
-  "name": "balance-accounting-site",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "test": "node --test tests/*.test.mjs"
-  },
-  "dependencies": {
-    "next": "15.5.29",
-    "react": "18.2.0",
-    "react-dom": "18.2.0"
-  }
-}
+ewogICJuYW1lIjogImJ1aGdhbHRlcnIyNy1zaXRlIiwKICAidmVyc2lvbiI6ICIxLjAuMCIsCiAgInByaXZhdGUiOiB0cnVlLAogICJzY3JpcHRzIjogewogICAgImRldiI6ICJuZXh0IGRldiIsCiAgICAiYnVpbGQiOiAibmV4dCBidWlsZCIsCiAgICAic3RhcnQiOiAibmV4dCBzdGFydCIsCiAgICAidGVzdCI6ICJub2RlIC0tdGVzdCB0ZXN0cy8qLnRlc3QubWpzIgogIH0sCiAgImRlcGVuZGVuY2llcyI6IHsKICAgICJuZXh0IjogIjE1LjUuMjkiLAogICAgIm5vZGVtYWlsZXIiOiAiXjYuOS4xNCIsCiAgICAicmVhY3QiOiAiMTguMi4wIiwKICAgICJyZWFjdC1kb20iOiAiMTguMi4wIgogIH0KfQo=
