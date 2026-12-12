@@ -296,28 +296,26 @@ a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visib
   .tariff-result .btn { width: 100%; }
 }
 
-/* Вторичный финансовый акцент только для блока тарифов */
-#pricing.section-alt { background: #f2f6f2; }
-#pricing .tariff-calculator { border-top: 3px solid #477c63; }
+/* Тёплая песочная палитра только для блока тарифов */
+#pricing.section-alt { background: #f7f4ec; }
+#pricing .tariff-calculator { border-top: 3px solid #b68735; }
 #pricing .tariff-field select:focus,
 #pricing .tariff-field input:focus {
-  border-color: #34745a;
-  box-shadow: 0 0 0 3px rgba(52, 116, 90, .14);
+  border-color: #8f682b;
+  box-shadow: 0 0 0 3px rgba(143, 104, 43, .16);
 }
 #pricing .tariff-result {
-  border-color: #cfe0d3;
-  background: #edf5ef;
+  border-color: #e9dab9;
+  background: #fcf7e9;
 }
-#pricing .tariff-result__price { color: #245c47; }
-#pricing .tariff-result .btn-primary { background: #28664f; }
-#pricing .tariff-result .btn-primary:hover { background: #1d513d; }
-#pricing .tariff-table-disclosure summary { color: #245c47; }
+#pricing .tariff-result__price { color: #6e5123; }
+#pricing .tariff-table-disclosure summary { color: #725420; }
 #pricing .tariff-table-disclosure summary:focus-visible {
-  outline-color: rgba(52, 116, 90, .4);
+  outline-color: rgba(143, 104, 43, .48);
 }
-#pricing .tariff-table thead th { background: #edf3ee; }
+#pricing .tariff-table thead th { background: #f1ecdf; }
 #pricing .tariff-table tbody tr:last-child th,
 #pricing .tariff-table tbody tr:last-child td {
-  background: #fbf6e8;
+  background: #fbf3df;
 }
-#pricing .tariff-table tbody tr:last-child td { color: #786331; }
+#pricing .tariff-table tbody tr:last-child td { color: #6f5427; }
