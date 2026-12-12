@@ -8,7 +8,6 @@ const EMAIL = 'fin_direkt@mail.ru';
 const NAV = [
   ['/las-vegas/#services', 'Услуги'],
   ['/las-vegas/#pricing', 'Тарифы'],
-  ['/las-vegas/#about', 'О нас'],
   ['/las-vegas/#faq', 'Вопросы'],
   ['/las-vegas/#contacts', 'Контакты'],
 ];
@@ -33,7 +32,7 @@ export default function PrivacyPage() {
           </nav>
           <div className="header-actions">
             <a href={PHONE_HREF} className="header-phone">{PHONE}</a>
-            <a href="/las-vegas/#request" className="btn btn-primary btn-sm">Оставить заявку</a>
+            <a href="/las-vegas/#contacts" className="btn btn-primary btn-sm">Контакты и заявка</a>
           </div>
         </div>
       </header>
