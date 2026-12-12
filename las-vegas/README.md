@@ -1,1 +1,48 @@
-IyDQkdCj0KXQk9CQ0JvQotCV0KDQoCAyNyDigJQg0YHQsNC50YIg0LHRg9GF0LPQsNC70YLQtdGA0YHQutC40YUg0YPRgdC70YPQswoKTmV4dC5qcy3Qv9GA0LjQu9C+0LbQtdC90LjQtTog0LvQtdC90LTQuNC90LMsINC/0L7Qu9C40YLQuNC60LAg0L7QsdGA0LDQsdC+0YLQutC4INCf0JQgKDE1Mi3QpNCXKSwg0L/RgNC40ZHQvCDQt9Cw0Y/QstC+0LoK0YEg0L7RgtC/0YDQsNCy0LrQvtC5INC/0LjRgdC10LwgKNC/0YDQvtC00LDQstGG0YMg0Lgg0LrQvtC/0LjQuCDQutC70LjQtdC90YLRgykg0YfQtdGA0LXQtyBub2RlbWFpbGVyLgoKIyMg0JvQvtC60LDQu9GM0L3Ri9C5INC30LDQv9GD0YHQugoKYGBgYmFzaApucG0gaW5zdGFsbApucG0gcnVuIGRldgpgYGAKClByb2R1Y3Rpb24t0YHQsdC+0YDQutCwOgoKYGBgYmFzaApucG0gcnVuIGJ1aWxkCm5wbSBzdGFydApgYGAKCtCh0LDQudGCINC00L7RgdGC0YPQv9C10L0g0L/QviDQsNC00YDQtdGB0YMgYC9sYXMtdmVnYXMvYCAoYmFzZVBhdGgg0L3QsNGB0YLRgNC+0LXQvSDQsiBgbmV4dC5jb25maWcubWpzYCkuCgojIyDQndCw0YHRgtGA0L7QudC60LAg0L/QvtGH0YLRiyAo0L7QsdGP0LfQsNGC0LXQu9GM0L3QviDQtNC70Y8g0L/RgNC+0LTQsNC60YjQtdC90LApCgrQn9C10YDQtdC80LXQvdC90YvQtSDQvtC60YDRg9C20LXQvdC40Y86CgpgYGAKU01UUF9IT1NUPXNtdHAueWFuZGV4LnJ1ClNNVFBfUE9SVD00NjUKU01UUF9TRUNVUkU9dHJ1ZQpTTVRQX1VTRVI9ZmluX2RpcmVrdEBtYWlsLnJ1ClNNVFBfUEFTUz3Qv9Cw0YDQvtC70Ywt0L/RgNC40LvQvtC20LXQvdC40Y8KTEVBRFNfRU1BSUw9ZmluX2RpcmVrdEBtYWlsLnJ1ICAgIyDQutGD0LTQsCDQv9GA0LjRhdC+0LTRj9GCINC30LDRj9Cy0LrQuApgYGAKCtCU0LvRjyDQr9C90LTQtdC60YEvR29vZ2xlINC90YPQttC10L0gKirQv9Cw0YDQvtC70Ywg0L/RgNC40LvQvtC20LXQvdC40Y8qKiAo0L3QtSDQvtGB0L3QvtCy0L3QvtC5INC/0LDRgNC+0LvRjCkuCtCR0LXQtyBgU01UUF9IT1NUYCDQv9C40YHRjNC80LAg0LLRi9Cy0L7QtNGP0YLRgdGPINCyINC70L7QsyDRgdC10YDQstC10YDQsCAo0YDQtdC20LjQvCDRgNCw0LfRgNCw0LHQvtGC0LrQuCkuCgojIyDQodC+0L7RgtCy0LXRgtGB0YLQstC40LUgMTUyLdCk0JcKCi0g0J/RgNC4INC/0LXRgNCy0L7QvCDQt9Cw0YXQvtC00LUg4oCUINC/0LvQsNGI0LrQsCDRgdC+0LPQu9Cw0YHQuNGPIChjb29raWUgKyDQn9CUKSwg0LLRi9Cx0L7RgCDRgdC+0YXRgNCw0L3Rj9C10YLRgdGPINCyIGxvY2FsU3RvcmFnZS4KLSDQkiDRhNC+0YDQvNC1INC30LDRj9Cy0LrQuCDigJQg0L7QsdGP0LfQsNGC0LXQu9GM0L3Ri9C5INGH0LXQutCx0L7QutGBINGB0L7Qs9C70LDRgdC40Y8g0YHQviDRgdGB0YvQu9C60L7QuSDQvdCwINC/0L7Qu9C40YLQuNC60YMuCi0gYC9sYXMtdmVnYXMvcHJpdmFjeS9gIOKAlCDQv9C+0LvQvdCw0Y8g0L/QvtC70LjRgtC40LrQsCDQvtCx0YDQsNCx0L7RgtC60Lgg0J/QlC4KLSDQodC+0LPQu9Cw0YHQuNC1INGE0LjQutGB0LjRgNGD0LXRgtGB0Y8g0YEg0LTQsNGC0L7QuS/QstGA0LXQvNC10L3QtdC8INC4IElQINCyINC30LDRj9Cy0LrQtS4KCiMjINCf0LXRgNC10LQg0L/Rg9Cx0LvQuNC60LDRhtC40LXQuQoKLSDQndCw0YHRgtGA0L7QuNGC0YwgU01UUCAo0YHQvC4g0LLRi9GI0LUpINC4IEhUVFBTIChyZXZlcnNlLXByb3h5ICsgTGV0J3MgRW5jcnlwdCkuCi0g0JTQvtCx0LDQstC40YLRjCDRgNC10LDQu9GM0L3Ri9C1INGA0LXQutCy0LjQt9C40YLRiyDRjtGA0LvQuNGG0LAgKNCY0J3QnS/QntCT0KDQnSksINC10YHQu9C4INC10YHRgtGMLgo=
+# БУХГАЛТЕРР 27 — сайт бухгалтерских услуг
+
+Next.js-приложение: лендинг, политика обработки ПД (152-ФЗ), приём заявок
+с отправкой писем (продавцу и копии клиенту) через nodemailer.
+
+## Локальный запуск
+
+```bash
+npm install
+npm run dev
+```
+
+Production-сборка:
+
+```bash
+npm run build
+npm start
+```
+
+Сайт доступен по адресу `/las-vegas/` (basePath настроен в `next.config.mjs`).
+
+## Настрокар почты (обязательно для продакшена)
+
+Переменные окружения:
+
+```
+SMTP_HOST=smtp.yandex.ru
+SMTP_PORT=465
+SMTP_SECURE=true
+SMTP_USER=fin_direkt@mail.ru
+SMTP_PASS=пароль-приложения
+LEADS_EMAIL=fin_direkt@mail.ru   # куда приходят заявки
+```
+
+Для Яндекс/Google нужен **пароль приложения** (не основной пароль).
+Без `SMTP_HOST` письма выводятся в лог сервера (режим разработки).
+
+## Соответствие 152-ФЗ
+
+- При первом заходе — плашка согласия (cookie + ПД), выбор сохраняется в localStorage.
+- В форме заявки — обязательный чекбокс согласия со ссылкой на политику.
+- `/las-vegas/privacy/` — полная политика обработки ПД.
+- Согласие фиксируется с датой/временем и IP в заявке.
+
+## Перед публикацией
+
+- Настроить SMTP (см. выше) и HTTPS (reverse-proxy + Let's Encrypt).
+- Добавить реальные реквизиты юрлица (ИНН/ОГРН), если есть.

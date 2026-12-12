@@ -1,1 +1,23 @@
-aW1wb3J0ICcuL2dsb2JhbHMuY3NzJzsKCmV4cG9ydCBjb25zdCBtZXRhZGF0YSA9IHsKICB0aXRsZTogJ9CR0KPQpdCT0JDQm9Ci0JXQoNCgIDI3IOKAlCDQsdGD0YXQs9Cw0LvRgtC10YDRgdC60LjQtSDRg9GB0LvRg9Cz0Lgg0LIg0KXQsNCx0LDRgNC+0LLRgdC60LUnLAogIGRlc2NyaXB0aW9uOgogICAgJ9CR0YPRhdCz0LDQu9GC0LXRgNGB0LrQvtC1INGB0L7Qv9GA0L7QstC+0LbQtNC10L3QuNC1INCY0J8g0Lgg0J7QntCeINCyINCl0LDQsdCw0YDQvtCy0YHQutC1OiDQvtGC0YfRkdGC0L3QvtGB0YLRjCwg0L3QsNC70L7Qs9C4LCDQt9Cw0YDQv9C70LDRgtCwLCDQvdGD0LvQtdCy0LDRjyDQvtGC0YfRkdGC0L3QvtGB0YLRjCDQt9CwIDUwMCDigr0uINCf0LXRgNCy0LDRjyDQstGB0YLRgNC10YfQsCDQsdC10YHQv9C70LDRgtC90L4uJywKfTsKCmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIFJvb3RMYXlvdXQoeyBjaGlsZHJlbiB9KSB7CiAgcmV0dXJuICgKICAgIDxodG1sIGxhbmc9InJ1Ij4KICAgICAgPGhlYWQ+CiAgICAgICAgPGxpbmsgcmVsPSJwcmVjb25uZWN0IiBocmVmPSJodHRwczovL2ZvbnRzLmdvb2dsZWFwaXMuY29tIiAvPgogICAgICAgIDxsaW5rIHJlbD0icHJlY29ubmVjdCIgaHJlZj0iaHR0cHM6Ly9mb250cy5nc3RhdGljLmNvbSIgY3Jvc3NPcmlnaW49ImFub255bW91cyIgLz4KICAgICAgICA8bGluawogICAgICAgICAgaHJlZj0iaHR0cHM6Ly9mb250cy5nb29nbGVhcGlzLmNvbS9jc3MyP2ZhbWlseT1JbnRlcjp3Z2h0QDQwMDs1MDA7NjAwOzcwMDs4MDAmZGlzcGxheT1zd2FwIgogICAgICAgICAgcmVsPSJzdHlsZXNoZWV0IgogICAgICAgIC8+CiAgICAgIDwvaGVhZD4KICAgICAgPGJvZHk+e2NoaWxkcmVufTwvYm9keT4KICAgIDwvaHRtbD4KICApOwp9Cg==
+import './globals.css';
+
+export const metadata = {
+  title: 'БУХГАЛТЕРР 27 — бухгалтерские услуги в Хабаровске',
+  description:
+    'Бухгалтерское сопровождение ИП и ООО в Хабаровске: отчётность, налоги, зарплата, нулевая отчётность за 500 ₽. Первая встреча бесплатно.',
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="ru">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
