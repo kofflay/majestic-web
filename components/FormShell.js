@@ -59,6 +59,9 @@ export default function FormShell({
             </div>
           </header>
           <div className="form-card__body">
+            <aside className="form-data-notice" role="note">
+              Это ролевая форма: указывайте только вымышленные данные персонажа. Не вводите реальные паспортные данные, номера документов, адреса, контакты, сведения о здоровье или данные третьих лиц. Если форма просит скриншот, используйте только внутриигровое изображение.
+            </aside>
             {submissionsBlocked && (
               <div role="status" style={{ marginBottom: '20px', padding: '14px 16px', borderRadius: '10px', border: '1px solid rgba(255,107,107,0.35)', background: 'rgba(255,107,107,0.08)', color: '#ffb4b4', lineHeight: 1.5 }}>
                 Приём новых заявок временно приостановлен. Уже отправленные заявки продолжают обрабатываться.

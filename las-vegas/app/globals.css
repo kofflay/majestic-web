@@ -17,7 +17,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 body {
-  font-family: Inter, system-ui, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);
   line-height: 1.6;
@@ -53,7 +53,6 @@ a:hover { text-decoration: underline; }
 .btn:focus-visible, .modal-close:focus-visible, .nav a:focus-visible, .burger:focus-visible {
   outline: 2px solid var(--primary); outline-offset: 2px;
 }
-.consent-banner .btn:focus-visible { outline-color: #8fb3ff; }
 
 /* Шапка */
 .header {
@@ -175,19 +174,6 @@ a:hover { text-decoration: underline; }
 .modal-alt-contact { text-align: center; color: var(--muted); margin-top: 14px; font-size: 14px; }
 .contacts-cta { text-align: center; margin-top: 26px; }
 
-/* Плашка согласия */
-.consent-banner {
-  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
-  background: rgba(15, 30, 61, .97); color: #dbe2f0;
-  padding: 16px 0; transform: translateY(0); transition: transform .4s;
-}
-.consent-banner.hidden { transform: translateY(110%); }
-.consent-inner { max-width: 1160px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-.consent-inner p { font-size: 13px; margin: 0; flex: 1; min-width: 280px; }
-.consent-inner a { color: #8fb3ff; text-decoration: underline; }
-.consent-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.consent-banner .btn-ghost { color: #dbe2f0; border-color: #5a6a8c; }
-
 /* Подвал */
 .footer { background: var(--dark); color: #b9c2d6; padding: 48px 0 24px; margin-top: 40px; }
 .footer a { color: #b9c2d6; }
@@ -217,4 +203,16 @@ a:hover { text-decoration: underline; }
   .nav.open { display: flex; }
   .burger { display: block; }
   .header-phone { display: none; }
+}
+
+/* Доступность клавиатурной навигации и состояния кнопок */
+a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgba(30, 94, 255, .45);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.btn:disabled {
+  cursor: wait;
+  opacity: .65;
+  transform: none;
 }

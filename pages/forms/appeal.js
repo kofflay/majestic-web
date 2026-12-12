@@ -114,9 +114,7 @@ export default function AppealForm() {
 
   return (
     <FormShell user={user} title="Обжалование наказания" icon="📜" accent="#9C27B0">
-        <div style={{ marginBottom:'20px', padding:'12px 16px', background:'rgba(255,193,7,.12)', border:'1px solid rgba(255,193,7,.4)', borderRadius:'8px', fontSize:'14px', lineHeight:1.5 }}>
-          Это ролевая (RP) форма: указывайте только игровые данные вашего персонажа. Не отправляйте здесь реальные персональные данные — паспорт, военный билет, медицинские документы и реальные ссылки загружать не нужно.
-        </div>
+        
       <form onSubmit={handleSubmit}>
         {/* Подсказка */}
         <div

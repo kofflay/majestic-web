@@ -1,47 +1,21 @@
-# Automatic production deployment
+# Production-деплой
 
-## Trigger and safety gates
+В репозитории есть два независимых production-приложения. Основные правила поведения определяются workflows и deploy scripts; этот файл — краткая карта для оператора.
 
-A push to `main` runs the deployment workflow. It installs dependencies, runs the Node test suite, builds the Next.js standalone release, and only then connects to the VPS over SSH.
+## Корневое приложение (LSPD)
 
-Before tests/build/deployment, every push to `main` creates a unique branch named `backup/main-before-<new-commit-sha>` pointing to the exact previous `main` commit. This preserves the full previous source tree even when the new build or deployment fails. Pull requests do not create backups or deploy.
+Изменения корневого приложения в `main` запускают `.github/workflows/deploy-main.yml` (путь `las-vegas/**` исключён). Workflow создаёт резервную ссылку на предыдущий коммит, ставит Node.js 24 и зависимости из lock-файла, запускает Node-тесты и production-сборку, затем использует ограниченный SSH deploy-helper, проверяет публичный health route и запрашивает rollback при провале проверки.
 
-Pull requests to `main` run validation and build checks only; they never deploy. Older queued commits are skipped when `main` has already advanced. Deployments are serialized.
+Подробности переключения blue-green слотов см. в [blue-green deployment](blue-green-deployment.md). Команды и имена сервисов в этом файле должны сверяться с текущими `scripts/memphis-deploy`, `scripts/install-memphis-deploy.sh` и workflow перед ручной операцией на VPS.
 
-The workflow uploads a commit-specific archive to `/var/lib/memphis-deploy/incoming`, runs the restricted root helper, then checks both `http://127.0.0.1:3000/start` on the VPS and the public `https://suspect-famq.ru/start` URL. A failed health check requests rollback to the previous release.
+## Бухгалтерский сайт Las Vegas
 
-## One-time VPS provisioning
+Изменения под `las-vegas/**` запускают отдельный workflow `.github/workflows/deploy-las-vegas.yml`: `npm ci`, тесты, standalone build и подготовка отдельного релизного архива.
 
-The existing SSH account can upload files to `/var/lib/memphis-deploy/incoming`, but it does not have passwordless sudo. The installer therefore needs to be run once by an administrator from a trusted, root-owned copy of these two repository files:
+Деплой включается только при repository variable `LAS_VEGAS_DEPLOY_READY=true` и наличии необходимых secrets `LAS_VEGAS_DEPLOY_HOST`, `LAS_VEGAS_DEPLOY_USER`, `LAS_VEGAS_DEPLOY_SSH_KEY`, `LAS_VEGAS_DEPLOY_KNOWN_HOSTS`. Workflow использует выделенный helper `/usr/local/sbin/las-vegas-deploy`, проверяет маршрут `/las-vegas/` и вызывает LV-only rollback при неудаче. Не включайте gate, пока изолированный сервис, Nginx route и helper не подготовлены.
 
-- `scripts/memphis-deploy`
-- `scripts/install-memphis-deploy.sh`
+## Ручные действия
 
-The files can first be transferred to `/var/lib/memphis-deploy/incoming/bootstrap/` by the staging workflow. From the existing root shell, copy them into a root-owned directory and run the installer:
-
-```bash
-install -d -o root -g root -m 0700 /root/memphis-deploy-setup
-install -o root -g root -m 0750 /var/lib/memphis-deploy/incoming/bootstrap/install-memphis-deploy.sh /root/memphis-deploy-setup/install-memphis-deploy.sh
-install -o root -g root -m 0750 /var/lib/memphis-deploy/incoming/bootstrap/memphis-deploy /root/memphis-deploy-setup/memphis-deploy
-bash /root/memphis-deploy-setup/install-memphis-deploy.sh /root/memphis-deploy-setup/memphis-deploy
-```
-
-Do not execute either script directly from the deploy user's writable `incoming` directory. The installer verifies that both scripts are root-owned and not group/world-writable.
-
-The installer verifies the existing `memphis-lspd.service`, the `memphis` service account, the external environment file, the current local health check, and the upload account. It installs a root-owned helper and grants the upload account passwordless sudo for that helper only. It does not restart or modify the live application.
-
-## First automatic deployment
-
-On the first successful push to `main`, the helper creates a versioned release under `/var/lib/memphis-deploy/releases/<commit-sha>` and an atomic `current` symlink. It adds a systemd drop-in that starts Next.js through the standalone `server.js` entry point on `127.0.0.1:3000`, while retaining the existing `/etc/memphis-lspd/memphis.env` environment file. Existing non-conflicting drop-ins such as `proxy.conf` are preserved unchanged; release storage is added to `ReadWritePaths` so Next.js can write its cache without weakening the service's other sandbox restrictions.
-
-The original `/opt/memphis-lspd` directory is left in place and is used as the first rollback target. Subsequent rollback targets are previous versioned releases. The helper keeps the five most recent releases and always retains the immediately previous release.
-
-The application stores profile and avatar data in Redis; these are not stored in the release directories.
-
-## Manual rollback
-
-After provisioning, an administrator can request rollback to the last recorded working release with:
-
-```bash
-sudo /usr/local/sbin/memphis-deploy --rollback
-```
+- Проверяйте статусы всех workflow после коммита в `main`; успешная сборка не означает, что условный деплой Las Vegas запускался.
+- Не копируйте секреты в репозиторий, артефакты, журналы или команды.
+- Для ручного rollback используйте соответствующий helper и инструкции владельца VPS. Не запускайте старые команды, пока не сверите их с актуальным helper на сервере.

@@ -1,186 +1,157 @@
+import { createHash } from 'node:crypto';
 import nodemailer from 'nodemailer';
+import { validateLead } from '../../../lib/lead-validation.mjs';
 
 const SELLER_EMAIL = process.env.LEADS_EMAIL || 'fin_direkt@mail.ru';
-
-function esc(s) {
-  return String(s).replace(/[&<>"']/g, (c) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-  }[c]));
-}
-
-function getTransporter() {
-  const host = process.env.SMTP_HOST;
-  if (!host) {
-    // Режим без SMTP: письма «отправляются» в лог (для разработки)
-    console.warn('[lead] SMTP не настроен (SMTP_HOST). Письма выводятся в лог.');
-    return nodemailer.createTransport({ jsonTransport: true });
-  }
-  return nodemailer.createTransport({
-    host,
-    port: Number(process.env.SMTP_PORT || 465),
-    secure: (process.env.SMTP_SECURE || 'true') === 'true',
-    auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
-    },
-  });
-}
-
-function saveLead(lead) {
-  // Заявки логируются в stdout; для продакшена подключите БД.
-  // IP и User-Agent не логируем и не храним.
-  console.log('[lead]', JSON.stringify({
-    name: lead.name,
-    phone: lead.phone,
-    service: lead.service,
-    consentAt: lead.consentAt,
-    submittedAt: lead.submittedAt,
-  }));
-}
-
-// Простой rate-limit по IP: не более 5 заявок за 10 минут с одного адреса.
+const MAX_BODY_BYTES = 16 * 1024;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT = 5;
+const MAX_RATE_KEYS = 10_000;
 const rateMap = new Map();
-setInterval(() => rateMap.clear(), RATE_WINDOW_MS).unref?.();
 
-function isRateLimited(ip) {
+function clearExpiredRateKeys() {
+  const cutoff = Date.now() - RATE_WINDOW_MS;
+  for (const [key, times] of rateMap) {
+    const recent = times.filter((time) => time > cutoff);
+    if (recent.length) rateMap.set(key, recent);
+    else rateMap.delete(key);
+  }
+}
+
+const cleanupTimer = setInterval(clearExpiredRateKeys, RATE_WINDOW_MS);
+cleanupTimer.unref?.();
+
+async function readJsonBody(request) {
+  const reader = request.body?.getReader();
+  if (!reader) throw new Error('empty_body');
+
+  const chunks = [];
+  let size = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_BODY_BYTES) {
+      await reader.cancel();
+      throw new Error('body_too_large');
+    }
+    chunks.push(value);
+  }
+
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+function clientKey(request) {
+  // Proxy должен перезаписывать эти заголовки, иначе клиент может подменить адрес.
+  const forwarded = request.headers.get('x-real-ip')
+    || request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
+  return forwarded ? createHash('sha256').update(forwarded).digest('hex') : 'anonymous';
+}
+
+function isRateLimited(key) {
   const now = Date.now();
-  const hits = (rateMap.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
-  if (hits.length >= RATE_LIMIT) {
-    rateMap.set(ip, hits);
+  const recent = (rateMap.get(key) || []).filter((time) => now - time < RATE_WINDOW_MS);
+  if (recent.length >= RATE_LIMIT) {
+    rateMap.set(key, recent);
     return true;
   }
-  hits.push(now);
-  rateMap.set(ip, hits);
+  recent.push(now);
+  rateMap.set(key, recent);
+
+  if (rateMap.size > MAX_RATE_KEYS) {
+    for (const [storedKey, times] of rateMap) {
+      if (!times.some((time) => now - time < RATE_WINDOW_MS)) rateMap.delete(storedKey);
+      if (rateMap.size <= MAX_RATE_KEYS) break;
+    }
+    if (rateMap.size > MAX_RATE_KEYS) {
+      const oldestKey = rateMap.keys().next().value;
+      if (oldestKey) rateMap.delete(oldestKey);
+    }
+  }
   return false;
 }
 
-function sellerEmail(lead) {
+function mailerConfig() {
+  const host = process.env.SMTP_HOST?.trim();
+  const user = process.env.SMTP_USER?.trim();
+  const pass = process.env.SMTP_PASS;
+  const port = Number(process.env.SMTP_PORT || 465);
+  if (!host || !user || !pass || !Number.isInteger(port) || port < 1 || port > 65535) return null;
   return {
-    from: `"БУХГАЛТЕРР 27" <${process.env.SMTP_USER || SELLER_EMAIL}>`,
-    to: SELLER_EMAIL,
-    replyTo: lead.email || undefined,
-    subject: `Новая заявка с сайта: ${lead.service}`,
-    text: [
-      'Новая заявка с сайта',
-      '',
-      `Имя: ${lead.name}`,
-      `Телефон: ${lead.phone}`,
-      `E-mail: ${lead.email || '—'}`,
-      `Компания: ${lead.company || '—'}`,
-      `Услуга: ${lead.service}`,
-      `Комментарий: ${lead.message || '—'}`,
-      `Согласие на обработку ПД (152-ФЗ): получено ${lead.consentAt}`,
-      `Время: ${lead.submittedAt}`,
-    ].join('\n'),
-    html: `
-      <h2 style="color:#1e5eff">Новая заявка с сайта</h2>
-      <table cellpadding="6" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">
-        <tr><td><b>Имя:</b></td><td>${esc(lead.name)}</td></tr>
-        <tr><td><b>Телефон:</b></td><td><a href="tel:${esc(lead.phone)}">${esc(lead.phone)}</a></td></tr>
-        <tr><td><b>E-mail:</b></td><td>${lead.email ? `<a href="mailto:${esc(lead.email)}">${esc(lead.email)}</a>` : '—'}</td></tr>
-        <tr><td><b>Компания:</b></td><td>${esc(lead.company || '—')}</td></tr>
-        <tr><td><b>Услуга:</b></td><td>${esc(lead.service)}</td></tr>
-        <tr><td><b>Комментарий:</b></td><td>${esc(lead.message || '—')}</td></tr>
-        <tr><td><b>Согласие (152-ФЗ):</b></td><td>получено ${esc(lead.consentAt)}</td></tr>
-        <tr><td><b>Время:</b></td><td>${esc(lead.submittedAt)}</td></tr>
-      </table>`,
-  };
-}
-
-function clientEmail(lead) {
-  return {
-    from: `"БУХГАЛТЕРР 27" <${process.env.SMTP_USER || SELLER_EMAIL}>`,
-    to: lead.email,
-    subject: 'Ваша заявка принята — БУХГАЛТЕРР 27',
-    text: [
-      `Здравствуйте, ${lead.name}!`,
-      '',
-      'Спасибо за обращение в БУХГАЛТЕРР 27. Ваша заявка принята:',
-      '',
-      `Услуга: ${lead.service}`,
-      `Телефон: ${lead.phone}`,
-      `E-mail: ${lead.email}`,
-      '',
-      'Мы свяжемся с вами в ближайшее время.',
-      '',
-      'С уважением,',
-      'БУХГАЛТЕРР 27',
-      '+7 914 402-79-97 · fin_direkt@mail.ru',
-      '',
-      'Вы получили это письмо, потому что отправили заявку на сайте',
-      'и дали согласие на обработку персональных данных (ФЗ-152).',
-    ].join('\n'),
+    host,
+    port,
+    secure: (process.env.SMTP_SECURE || (port === 465 ? 'true' : 'false')) === 'true',
+    auth: { user, pass },
   };
 }
 
 export async function POST(request) {
-  const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
-  if (isRateLimited(ip)) {
+  if (isRateLimited(clientKey(request))) {
     return Response.json(
       { success: false, error: 'Слишком много заявок. Попробуйте позже или позвоните нам.' },
       { status: 429 },
     );
   }
 
-  let b;
+  const config = mailerConfig();
+  if (!config) {
+    return Response.json(
+      { success: false, error: 'Форма временно недоступна. Позвоните нам: +7 914 402-79-97.' },
+      { status: 503 },
+    );
+  }
+
+  let body;
   try {
-    b = await request.json();
-  } catch (e) {
-    return Response.json({ success: false, error: 'Некорректный запрос' }, { status: 400 });
+    body = await readJsonBody(request);
+  } catch (error) {
+    const status = error?.message === 'body_too_large' ? 413 : 400;
+    return Response.json(
+      { success: false, error: status === 413 ? 'Форма слишком большая' : 'Некорректный запрос' },
+      { status },
+    );
   }
 
-  const name = String(b.name || '').trim();
-  const phone = String(b.phone || '').trim();
-  const email = String(b.email || '').trim();
-  const company = String(b.company || '').trim().slice(0, 200);
-  const service = String(b.service || '').trim().slice(0, 200);
-  const message = String(b.message || '').trim().slice(0, 2000);
-  const consent = b.consent === true;
-
-  const errors = {};
-  if (name.length < 2 || name.length > 100) errors.name = 'Некорректное имя';
-  if (phone.replace(/\D/g, '').length !== 11) errors.phone = 'Некорректный телефон';
-  if (email && (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 200)) errors.email = 'Некорректный e-mail';
-  if (!consent) errors.consent = 'Требуется согласие на обработку персональных данных';
-
+  const { errors, value } = validateLead(body);
   if (Object.keys(errors).length) {
-    return Response.json({ success: false, error: Object.values(errors).join('; ') }, { status: 400 });
+    return Response.json({ success: false, errors, error: Object.values(errors).join('; ') }, { status: 400 });
   }
 
-  const now = new Date();
-  const lead = {
-    name, phone, email, company, service, message,
-    consent: true,
-    consentAt: now.toISOString(),
-    submittedAt: now.toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' }),
-  };
+  const consentAt = new Date().toISOString();
+  const consentVersion = '2026-12-12-v1';
+  const submittedAt = new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' });
+  const text = [
+    'Новая заявка с сайта БУХГАЛТЕРР 27',
+    '',
+    `Имя: ${value.name}`,
+    `Телефон: ${value.phone}`,
+    `Услуга: ${value.service}`,
+    `Комментарий: ${value.message || '—'}`,
+    `Согласие на обработку ПД: версия ${consentVersion}, ${consentAt}`,
+    `Заявка отправлена: ${submittedAt}`,
+  ].join('\n');
 
-  saveLead(lead);
-
-  const transporter = getTransporter();
-  const sendJobs = [transporter.sendMail(sellerEmail(lead))];
-  // Письмо клиенту отправляем только если он указал e-mail.
-  if (email) sendJobs.push(transporter.sendMail(clientEmail(lead)));
-  const results = await Promise.allSettled(sendJobs);
-
-  const sellerOk = results[0].status === 'fulfilled';
-  const clientOk = email ? results[1].status === 'fulfilled' : null;
-  if (!sellerOk) console.error('[lead] Ошибка письма продавцу:', results[0].reason);
-  if (email && clientOk === false) console.error('[lead] Ошибка письма клиенту:', results[1].reason);
-
-  if (!sellerOk) {
-    // Заявка сохранена в логах, но уведомление не доставлено — честно сообщаем об ошибке.
-    return Response.json({
-      success: false,
-      error: 'Заявка принята, но уведомление не доставлено. Позвоните нам: +7 914 402-79-97.',
-    }, { status: 502 });
+  try {
+    await nodemailer.createTransport(config).sendMail({
+      from: `"БУХГАЛТЕРР 27" <${config.auth.user}>`,
+      to: SELLER_EMAIL,
+      subject: `Новая заявка с сайта: ${value.service}`,
+      text,
+    });
+  } catch {
+    // Не записываем текст заявки, контакты, IP или детали SMTP-ошибки в application log.
+    console.error('[lead] SMTP delivery failed');
+    return Response.json(
+      { success: false, error: 'Не удалось отправить заявку. Позвоните нам: +7 914 402-79-97.' },
+      { status: 502 },
+    );
   }
 
-  return Response.json({
-    success: true,
-    clientEmailOk: clientOk,
-    sentTo: email || null,
-  });
+  return Response.json({ success: true });
 }

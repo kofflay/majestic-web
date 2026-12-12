@@ -56,7 +56,7 @@ jobs:
 
       - name: Install Las Vegas dependencies
         working-directory: las-vegas
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Run Las Vegas unit tests
         working-directory: las-vegas

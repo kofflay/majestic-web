@@ -2910,3 +2910,15 @@ tbody tr:hover { background: rgba(63,111,214,.07); }
 .hr-audit-main { min-height: 165vh; }
 @media (max-width: 760px) { .hr-audit-main { min-height: 0; } }
 
+
+/* Shared reminder on RP forms */
+.form-data-notice {
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 193, 7, .38);
+  border-radius: 10px;
+  background: rgba(255, 193, 7, .08);
+  color: #e7d8a5;
+  font-size: 13px;
+  line-height: 1.65;
+}

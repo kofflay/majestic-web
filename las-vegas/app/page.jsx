@@ -73,6 +73,7 @@ const SERVICE_OPTIONS = [
 ];
 
 const PRIVACY_HREF = '/las-vegas/privacy/';
+const CONSENT_HREF = '/las-vegas/privacy/consent/';
 
 export default function HomePage() {
   const [form, setForm] = useState({
@@ -136,46 +137,19 @@ export default function HomePage() {
   }, [modalOpen]);
 
   useEffect(() => {
-    // Плашка согласия (152-ФЗ + cookie): сохраняем выбор, текст поясняет, что делает каждая кнопка
-    const banner = document.getElementById('consent-banner');
-    const KEY = 'fp_consent';
-    let saved = null;
-    try { saved = localStorage.getItem(KEY); } catch (e) {}
-    if (saved) banner.classList.add('hidden');
-    const hide = () => banner.classList.add('hidden');
-    const accept = () => { try { localStorage.setItem(KEY, 'all'); } catch (e) {} hide(); };
-    const decline = () => { try { localStorage.setItem(KEY, 'necessary'); } catch (e) {} hide(); };
-    document.getElementById('consent-accept').addEventListener('click', accept);
-    document.getElementById('consent-decline').addEventListener('click', decline);
-
     // Мобильное меню
     const burger = document.getElementById('burger');
     const nav = document.getElementById('nav');
+    if (!burger || !nav) return undefined;
     const toggle = () => nav.classList.toggle('open');
     const closeNav = (e) => { if (e.target.tagName === 'A') nav.classList.remove('open'); };
     burger.addEventListener('click', toggle);
     nav.addEventListener('click', closeNav);
 
-    // Маска телефона
-    const phoneInput = document.getElementById('phone');
-    const mask = () => {
-      let d = phoneInput.value.replace(/\D/g, '');
-      if (d[0] === '8') d = '7' + d.slice(1);
-      if (d[0] !== '7') d = '7' + d;
-      d = d.slice(0, 11);
-      let out = '+7';
-      if (d.length > 1) out += ' (' + d.slice(1, 4);
-      if (d.length >= 4) out += ')';
-      if (d.length > 4) out += ' ' + d.slice(4, 7);
-      if (d.length > 7) out += '-' + d.slice(7, 9);
-      if (d.length > 9) out += '-' + d.slice(9, 11);
-      phoneInput.value = out;
-    };
-    phoneInput.addEventListener('input', mask);
-
     // Кнопки тарифов подставляют услугу в форму
     const planBtns = Array.from(document.querySelectorAll('[data-plan]'));
     const onPlan = (e) => {
+      e.preventDefault();
       const btn = e.currentTarget;
       const match = SERVICE_OPTIONS.find((o) => o.indexOf(btn.dataset.plan) !== -1);
       if (match) setForm((f) => ({ ...f, service: match }));
@@ -184,17 +158,28 @@ export default function HomePage() {
     planBtns.forEach((b) => b.addEventListener('click', onPlan));
 
     return () => {
-      document.getElementById('consent-accept').removeEventListener('click', accept);
-      document.getElementById('consent-decline').removeEventListener('click', decline);
       burger.removeEventListener('click', toggle);
       nav.removeEventListener('click', closeNav);
-      phoneInput.removeEventListener('input', mask);
       planBtns.forEach((b) => b.removeEventListener('click', onPlan));
     };
   }, []);
 
   const set = (k) => (e) =>
     setForm((f) => ({ ...f, [k]: k === 'consent' ? e.target.checked : e.target.value }));
+
+  const setPhone = (e) => {
+    let digits = e.target.value.replace(/\D/g, '');
+    if (digits[0] === '8') digits = '7' + digits.slice(1);
+    if (digits[0] !== '7') digits = '7' + digits;
+    digits = digits.slice(0, 11);
+    let value = '+7';
+    if (digits.length > 1) value += ' (' + digits.slice(1, 4);
+    if (digits.length >= 4) value += ')';
+    if (digits.length > 4) value += ' ' + digits.slice(4, 7);
+    if (digits.length > 7) value += '-' + digits.slice(7, 9);
+    if (digits.length > 9) value += '-' + digits.slice(9, 11);
+    setForm((f) => ({ ...f, phone: value }));
+  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -226,22 +211,6 @@ export default function HomePage() {
 
   return (
     <div className="page">
-      {/* Плашка согласия на обработку данных и cookies (152-ФЗ) */}
-      <div id="consent-banner" className="consent-banner" role="dialog" aria-label="Согласие на обработку персональных данных">
-        <div className="consent-inner">
-          <p>
-            Мы используем файлы cookie и обрабатываем персональные данные (имя, телефон),
-            которые вы оставляете в форме заявки, в соответствии с{' '}
-            <a href={PRIVACY_HREF} target="_blank">Политикой обработки персональных данных</a>{' '}
-            и Федеральным законом №152-ФЗ «О персональных данных».
-          </p>
-          <div className="consent-actions">
-            <button id="consent-accept" className="btn btn-primary">Принять все cookies</button>
-            <button id="consent-decline" className="btn btn-ghost">Только технически необходимые</button>
-          </div>
-        </div>
-      </div>
-
       <header className="header">
         <div className="container header-inner">
           <a href="/las-vegas/" className="logo">
@@ -365,7 +334,7 @@ export default function HomePage() {
               </div>
               <div className="field">
                 <label htmlFor="phone">Телефон <span className="req">*</span></label>
-                <input type="tel" id="phone" value={form.phone} onChange={set('phone')} placeholder="+7 (___) ___-__-__" autoComplete="tel" />
+                <input type="tel" id="phone" value={form.phone} onChange={setPhone} placeholder="+7 (___) ___-__-__" autoComplete="tel" inputMode="tel" />
               </div>
               <div className="field">
                 <label htmlFor="service">Интересующая услуга</label>
@@ -381,8 +350,9 @@ export default function HomePage() {
             <label className="checkbox">
               <input type="checkbox" checked={form.consent} onChange={set('consent')} />
               <span>
-                Я даю <a href={PRIVACY_HREF} target="_blank">согласие на обработку моих персональных данных</a> (ФЗ-152)
-                и согласен с <a href={PRIVACY_HREF} target="_blank">политикой конфиденциальности</a>. <span className="req">*</span>
+                Я даю согласие на обработку персональных данных для ответа на заявку.{' '}
+                <a href={CONSENT_HREF} target="_blank" rel="noopener noreferrer">Текст согласия</a> ·{' '}
+                <a href={PRIVACY_HREF} target="_blank" rel="noopener noreferrer">Политика обработки</a>. <span className="req">*</span>
               </span>
             </label>
             <button type="submit" className="btn btn-primary btn-lg" disabled={sending}>
@@ -416,7 +386,7 @@ export default function HomePage() {
           </div>
           <div>
             <a href={PRIVACY_HREF}>Политика обработки ПД</a><br />
-            <a href={PRIVACY_HREF}>Согласие на обработку ПД</a>
+            <a href={CONSENT_HREF}>Согласие на обработку ПД</a>
           </div>
         </div>
         <div className="container footer-bottom">
