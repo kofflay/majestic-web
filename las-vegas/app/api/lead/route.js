@@ -28,26 +28,50 @@ function getTransporter() {
 
 function saveLead(lead) {
   // Заявки логируются в stdout; для продакшена подключите БД.
-  console.log('[lead]', JSON.stringify(lead));
+  // IP и User-Agent не логируем и не храним.
+  console.log('[lead]', JSON.stringify({
+    name: lead.name,
+    phone: lead.phone,
+    service: lead.service,
+    consentAt: lead.consentAt,
+    submittedAt: lead.submittedAt,
+  }));
+}
+
+// Простой rate-limit по IP: не более 5 заявок за 10 минут с одного адреса.
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT = 5;
+const rateMap = new Map();
+setInterval(() => rateMap.clear(), RATE_WINDOW_MS).unref?.();
+
+function isRateLimited(ip) {
+  const now = Date.now();
+  const hits = (rateMap.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (hits.length >= RATE_LIMIT) {
+    rateMap.set(ip, hits);
+    return true;
+  }
+  hits.push(now);
+  rateMap.set(ip, hits);
+  return false;
 }
 
 function sellerEmail(lead) {
   return {
     from: `"БУХГАЛТЕРР 27" <${process.env.SMTP_USER || SELLER_EMAIL}>`,
     to: SELLER_EMAIL,
-    replyTo: lead.email,
+    replyTo: lead.email || undefined,
     subject: `Новая заявка с сайта: ${lead.service}`,
     text: [
       'Новая заявка с сайта',
       '',
       `Имя: ${lead.name}`,
       `Телефон: ${lead.phone}`,
-      `E-mail: ${lead.email}`,
+      `E-mail: ${lead.email || '—'}`,
       `Компания: ${lead.company || '—'}`,
       `Услуга: ${lead.service}`,
       `Комментарий: ${lead.message || '—'}`,
       `Согласие на обработку ПД (152-ФЗ): получено ${lead.consentAt}`,
-      `IP: ${lead.ip}`,
       `Время: ${lead.submittedAt}`,
     ].join('\n'),
     html: `
@@ -55,12 +79,11 @@ function sellerEmail(lead) {
       <table cellpadding="6" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">
         <tr><td><b>Имя:</b></td><td>${esc(lead.name)}</td></tr>
         <tr><td><b>Телефон:</b></td><td><a href="tel:${esc(lead.phone)}">${esc(lead.phone)}</a></td></tr>
-        <tr><td><b>E-mail:</b></td><td><a href="mailto:${esc(lead.email)}">${esc(lead.email)}</a></td></tr>
+        <tr><td><b>E-mail:</b></td><td>${lead.email ? `<a href="mailto:${esc(lead.email)}">${esc(lead.email)}</a>` : '—'}</td></tr>
         <tr><td><b>Компания:</b></td><td>${esc(lead.company || '—')}</td></tr>
         <tr><td><b>Услуга:</b></td><td>${esc(lead.service)}</td></tr>
         <tr><td><b>Комментарий:</b></td><td>${esc(lead.message || '—')}</td></tr>
         <tr><td><b>Согласие (152-ФЗ):</b></td><td>получено ${esc(lead.consentAt)}</td></tr>
-        <tr><td><b>IP:</b></td><td>${esc(lead.ip)}</td></tr>
         <tr><td><b>Время:</b></td><td>${esc(lead.submittedAt)}</td></tr>
       </table>`,
   };
@@ -93,6 +116,14 @@ function clientEmail(lead) {
 }
 
 export async function POST(request) {
+  const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
+  if (isRateLimited(ip)) {
+    return Response.json(
+      { success: false, error: 'Слишком много заявок. Попробуйте позже или позвоните нам.' },
+      { status: 429 },
+    );
+  }
+
   let b;
   try {
     b = await request.json();
@@ -124,26 +155,31 @@ export async function POST(request) {
     consent: true,
     consentAt: now.toISOString(),
     submittedAt: now.toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' }),
-    ip: (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || '',
-    userAgent: String(request.headers.get('user-agent') || '').slice(0, 300),
   };
 
   saveLead(lead);
 
   const transporter = getTransporter();
-  const results = await Promise.allSettled([
-    transporter.sendMail(sellerEmail(lead)),
-    transporter.sendMail(clientEmail(lead)),
-  ]);
+  const sendJobs = [transporter.sendMail(sellerEmail(lead))];
+  // Письмо клиенту отправляем только если он указал e-mail.
+  if (email) sendJobs.push(transporter.sendMail(clientEmail(lead)));
+  const results = await Promise.allSettled(sendJobs);
 
   const sellerOk = results[0].status === 'fulfilled';
-  const clientOk = results[1].status === 'fulfilled';
+  const clientOk = email ? results[1].status === 'fulfilled' : null;
   if (!sellerOk) console.error('[lead] Ошибка письма продавцу:', results[0].reason);
-  if (!clientOk) console.error('[lead] Ошибка письма клиенту:', results[1].reason);
+  if (email && clientOk === false) console.error('[lead] Ошибка письма клиенту:', results[1].reason);
+
+  if (!sellerOk) {
+    // Заявка сохранена в логах, но уведомление не доставлено — честно сообщаем об ошибке.
+    return Response.json({
+      success: false,
+      error: 'Заявка принята, но уведомление не доставлено. Позвоните нам: +7 914 402-79-97.',
+    }, { status: 502 });
+  }
 
   return Response.json({
     success: true,
-    sellerEmailOk: sellerOk,
     clientEmailOk: clientOk,
     sentTo: email || null,
   });
