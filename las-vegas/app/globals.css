@@ -53,6 +53,26 @@ a:hover { text-decoration: underline; }
 .btn:focus-visible, .modal-close:focus-visible, .nav a:focus-visible, .burger:focus-visible {
   outline: 2px solid var(--primary); outline-offset: 2px;
 }
+.btn.btn-shine {
+  background-image: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, .55) 50%, transparent 62%);
+  background-repeat: no-repeat;
+  background-size: 55% 100%;
+  animation: button-shine 4s ease-in-out infinite;
+}
+.btn-ghost.btn-shine {
+  background-image: linear-gradient(110deg, transparent 38%, rgba(30, 94, 255, .14) 50%, transparent 62%);
+}
+.btn-ghost.btn-shine:hover,
+.btn-ghost.btn-shine:focus-visible {
+  background-image: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, .55) 50%, transparent 62%);
+}
+@keyframes button-shine {
+  0%, 68% { background-position: -150% 0; }
+  100% { background-position: 250% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn.btn-shine { animation: none; background-image: none; }
+}
 
 /* Шапка */
 .header {
@@ -72,7 +92,7 @@ a:hover { text-decoration: underline; }
 
 /* Герой */
 .hero { background: linear-gradient(135deg, #f4f7fc 0%, #e8efff 100%); padding: 80px 0; }
-.hero-inner { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: center; }
+.hero-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; align-items: center; }
 .badge {
   display: inline-block; background: #dbe6ff; color: var(--primary-dark);
   padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 18px;
@@ -81,12 +101,6 @@ a:hover { text-decoration: underline; }
 .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 26px; }
 .hero-points { list-style: none; }
 .hero-points li { padding: 4px 0; color: var(--dark); font-weight: 500; }
-.hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.stat {
-  background: #fff; border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); text-align: center;
-}
-.stat b { display: block; font-size: 30px; color: var(--primary); }
-.stat span { font-size: 13px; color: var(--muted); }
 
 /* Карточки */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
@@ -114,12 +128,6 @@ a:hover { text-decoration: underline; }
 /* Преимущества */
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
 .feature { background: var(--bg-alt); border-radius: var(--radius); padding: 24px; }
-
-/* FAQ */
-.faq-container { max-width: 800px; }
-.faq { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; margin-bottom: 12px; }
-.faq summary { cursor: pointer; font-weight: 600; color: var(--dark); }
-.faq p { margin-top: 10px; color: var(--muted); }
 
 /* Форма */
 .form-container { max-width: 760px; }
