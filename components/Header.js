@@ -169,7 +169,6 @@ export default function Header({ user }) {
                 {item.label}
               </button>
             ))}
-
             {isAdmin && (
               <button
                 className={`site-nav__mobile-only ${router.pathname.startsWith('/admin') ? 'is-active' : ''}`}
@@ -305,6 +304,14 @@ export default function Header({ user }) {
         }
 
         .brand,
+.site-nav .hr-audit-nav-btn {
+          color: #83b8ff;
+        }
+
+        .site-nav .hr-audit-nav-btn.is-active {
+          color: #b7d5ff;
+        }
+
         .site-nav button,
         .profile-link,
         .profile-avatar-button,
@@ -319,6 +326,10 @@ export default function Header({ user }) {
         }
 
         .brand {
+          appearance: none;
+          -webkit-appearance: none;
+          border: 0;
+          background: transparent;
           grid-column: 1;
           justify-self: start;
           width: 100%;
