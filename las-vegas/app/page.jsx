@@ -221,7 +221,6 @@ export default function HomePage() {
         <section className="hero">
           <div className="container hero-inner">
             <div className="hero-text">
-              <span className="badge">онлайн · без визита в офис</span>
               <h1>Бухгалтерия под ключ <br />для вашего бизнеса</h1>
               <p className="lead">
                 Берём на себя отчётность, налоги и зарплату. Точную цену называем
@@ -231,10 +230,6 @@ export default function HomePage() {
                 <a href="#request" className="btn btn-primary btn-lg" onClick={openModal}>Получить расчёт стоимости</a>
                 <a href="#pricing" className="btn btn-ghost btn-lg">Смотреть тарифы</a>
               </div>
-              <ul className="hero-points">
-                <li>Нулевая отчётность — 800 ₽</li>
-                <li>Точная цена до начала работы</li>
-              </ul>
             </div>
             <div className="hero-stats">
               <div className="stat"><b>800 ₽</b><span>нулевая отчётность</span></div>
