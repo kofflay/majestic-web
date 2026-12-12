@@ -234,7 +234,6 @@ export default function HomePage() {
               <ul className="hero-points">
                 <li>Первая встреча — бесплатно</li>
                 <li>Нулевая отчётность — 800 ₽</li>
-                <li>Хабаровск и Дальний Восток</li>
               </ul>
             </div>
             <div className="hero-stats">
