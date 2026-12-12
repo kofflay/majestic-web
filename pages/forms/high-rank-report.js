@@ -57,6 +57,9 @@ export default function HighRankReportForm() {
   if (!hasAccess) {
     return (
       <FormShell user={user} title="Доступ запрещен" icon="⛔">
+        <div style={{ marginBottom:'20px', padding:'12px 16px', background:'rgba(255,193,7,.12)', border:'1px solid rgba(255,193,7,.4)', borderRadius:'8px', fontSize:'14px', lineHeight:1.5 }}>
+          Это ролевая (RP) форма: указывайте только игровые данные вашего персонажа. Не отправляйте здесь реальные персональные данные — паспорт, военный билет, медицинские документы и реальные ссылки загружать не нужно.
+        </div>
         <div style={{ textAlign: 'center', padding: '30px' }}>
           <h2 style={{ color: '#ff2640', marginBottom: '16px', fontSize: '24px' }}>ACCESS DENIED</h2>
           <p style={{ color: '#9ca3af', marginBottom: '24px' }}>У вас нет необходимой роли для подачи отчета на повышение (Хай Ранги).</p>
@@ -71,6 +74,9 @@ export default function HighRankReportForm() {
 
   return (
     <FormShell user={user} title="Хай Ранги" icon="🌟">
+        <div style={{ marginBottom:'20px', padding:'12px 16px', background:'rgba(255,193,7,.12)', border:'1px solid rgba(255,193,7,.4)', borderRadius:'8px', fontSize:'14px', lineHeight:1.5 }}>
+          Это ролевая (RP) форма: указывайте только игровые данные вашего персонажа. Не отправляйте здесь реальные персональные данные — паспорт, военный билет, медицинские документы и реальные ссылки загружать не нужно.
+        </div>
       <form onSubmit={handleSubmit}>
         <div style={{ marginBottom:'20px' }}>
           <label style={lbl}>Имя Фамилия + Статик *</label>
