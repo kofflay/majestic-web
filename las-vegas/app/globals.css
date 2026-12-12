@@ -277,7 +277,33 @@ a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visib
 .tariff-result__label { margin: 0 0 3px; color: var(--muted); font-size: 13px; }
 .tariff-result__price { margin: 0; color: var(--primary-dark); font-size: clamp(26px, 4vw, 36px); font-weight: 800; line-height: 1.2; }
 .tariff-result__detail { margin: 6px 0 0; color: var(--text); font-size: 14px; }
-.tariff-result__prompt { margin: 0; color: var(--muted); }
+.tariff-result--prompt {
+  justify-content: flex-start;
+  border-left: 3px solid var(--primary);
+  background: #eef4ff;
+}
+.tariff-result__prompt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--dark);
+  font-size: 15px;
+  font-weight: 600;
+}
+.tariff-result__prompt::before {
+  content: "→";
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #dbe6ff;
+  color: var(--primary-dark);
+  font-size: 18px;
+  font-weight: 800;
+}
 .tariff-result .btn { flex: 0 0 auto; }
 .tariff-calculator__note { margin: 14px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
 .tariff-table-disclosure {
