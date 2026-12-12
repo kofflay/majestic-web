@@ -111,7 +111,7 @@ export async function POST(request) {
   const errors = {};
   if (name.length < 2 || name.length > 100) errors.name = 'Некорректное имя';
   if (phone.replace(/\D/g, '').length !== 11) errors.phone = 'Некорректный телефон';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 200) errors.email = 'Некорректный e-mail';
+  if (email && (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 200)) errors.email = 'Некорректный e-mail';
   if (!consent) errors.consent = 'Требуется согласие на обработку персональных данных';
 
   if (Object.keys(errors).length) {
@@ -145,6 +145,6 @@ export async function POST(request) {
     success: true,
     sellerEmailOk: sellerOk,
     clientEmailOk: clientOk,
-    sentTo: email,
+    sentTo: email || null,
   });
 }
