@@ -57,7 +57,7 @@ const PLANS = [
 ];
 
 const FAQ = [
-  ['Что нужно, чтобы начать работу?', 'Позвоните нам или оставьте заявку на сайте. Первая встреча бесплатная — обсудим задачи и назовём точную стоимость.'],
+  ['Что нужно, чтобы начать работу?', 'Позвоните нам или оставьте заявку на сайте — обсудим задачи и назовём точную стоимость.'],
   ['Сколько стоит нулевая отчётность?', 'Подготовка и сдача нулевой декларации — 800 ₽.'],
   ['Можно ли перейти к вам в середине года?', 'Да, достаточно оставить заявку — обсудим текущее состояние учёта и возьмём всё на себя.'],
   ['Как обеспечивается защита моих данных?', 'Мы обрабатываем персональные данные строго в соответствии с ФЗ-152 «О персональных данных». Политика обработки опубликована на сайте.'],
@@ -224,21 +224,20 @@ export default function HomePage() {
               <span className="badge">Хабаровск · Дальний Восток · онлайн</span>
               <h1>Бухгалтерия под ключ <br />для вашего бизнеса</h1>
               <p className="lead">
-                Берём на себя отчётность, налоги и зарплату. Первая встреча — бесплатно,
-                точную цену называем до начала работы, без скрытых платежей.
+                Берём на себя отчётность, налоги и зарплату. Точную цену называем
+                до начала работы, без скрытых платежей.
               </p>
               <div className="hero-cta">
                 <a href="#request" className="btn btn-primary btn-lg" onClick={openModal}>Получить расчёт стоимости</a>
                 <a href="#pricing" className="btn btn-ghost btn-lg">Смотреть тарифы</a>
               </div>
               <ul className="hero-points">
-                <li>Первая встреча — бесплатно</li>
                 <li>Нулевая отчётность — 800 ₽</li>
+                <li>Точная цена до начала работы</li>
               </ul>
             </div>
             <div className="hero-stats">
               <div className="stat"><b>800 ₽</b><span>нулевая отчётность</span></div>
-              <div className="stat"><b>Бесплатно</b><span>первая встреча</span></div>
               <div className="stat"><b>Хабаровск</b><span>и весь Дальний Восток</span></div>
               <div className="stat"><b>ИП и ООО</b><span>все системы налогообложения</span></div>
             </div>
@@ -321,7 +320,7 @@ export default function HomePage() {
         <div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
           <button className="modal-close" aria-label="Закрыть" onClick={() => setModalOpen(false)}>×</button>
           <h2 id="modal-title">Получить расчёт стоимости</h2>
-          <p className="modal-sub">Заполните форму — рассчитаем стоимость и бесплатно проконсультируем.</p>
+          <p className="modal-sub">Заполните форму — рассчитаем стоимость и проконсультируем.</p>
           <form className="form form-modal" onSubmit={submit} noValidate>
             <div className="form-grid">
               <div className="field">
