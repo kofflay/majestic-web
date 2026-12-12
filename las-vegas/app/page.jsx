@@ -11,7 +11,6 @@ const WHATSAPP = 'https://wa.me/79144027997';
 const NAV = [
   ['#services', 'Услуги'],
   ['#pricing', 'Тарифы'],
-  ['#about', 'О нас'],
   ['#faq', 'Вопросы'],
   ['#contacts', 'Контакты'],
 ];
@@ -55,13 +54,6 @@ const PLANS = [
   },
 ];
 
-const FEATURES = [
-  ['Начало работы', 'Первая встреча — бесплатно. Назваем точную цену до начала работы, без скрытых платежей. Нулевая отчётность — 500 ₽.'],
-  ['Конфиденциальность', 'Персональные данные обрабатываются строго по 152-ФЗ, политика обработки опубликована на сайте.'],
-  ['Прозрачные цены', 'Стоимость фиксируется до начала работы. Никаких скрытых платежей и доплат по факту.'],
-  ['Всё онлайн', 'Связь по телефону и WhatsApp, работаем с клиентами из Хабаровска и всего Дальнего Востока.'],
-];
-
 const FAQ = [
   ['Что нужно, чтобы начать работу?', 'Позвоните нам или оставьте заявку на сайте. Первая встреча бесплатная — обсудим задачи и назовём точную стоимость.'],
   ['Сколько стоит нулевая отчётность?', 'Подготовка и сдача нулевой декларации — 500 ₽.'],
@@ -87,6 +79,16 @@ export default function HomePage() {
   });
   const [status, setStatus] = useState({ kind: '', text: '' });
   const [sending, setSending] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const openModal = (e) => {
+    e.preventDefault();
+    setModalOpen(true);
+    setTimeout(() => {
+      const el = document.getElementById('name');
+      if (el) el.focus();
+    }, 50);
+  };
 
   useEffect(() => {
     // Плашка согласия (152-ФЗ + cookie)
@@ -132,6 +134,7 @@ export default function HomePage() {
       const btn = e.currentTarget;
       const match = SERVICE_OPTIONS.find((o) => o.indexOf(btn.dataset.plan) !== -1);
       if (match) setForm((f) => ({ ...f, service: match }));
+      setModalOpen(true);
     };
     planBtns.forEach((b) => b.addEventListener('click', onPlan));
 
@@ -207,7 +210,7 @@ export default function HomePage() {
           </nav>
           <div className="header-actions">
             <a href={PHONE_HREF} className="header-phone">{PHONE}</a>
-            <a href="#request" className="btn btn-primary btn-sm">Оставить заявку</a>
+            <a href="#request" className="btn btn-primary btn-sm" onClick={openModal}>Оставить заявку</a>
             <button className="burger" id="burger" aria-label="Меню">☰</button>
           </div>
         </div>
@@ -224,7 +227,7 @@ export default function HomePage() {
                 точную цену называем до начала работы, без скрытых платежей.
               </p>
               <div className="hero-cta">
-                <a href="#request" className="btn btn-primary btn-lg">Получить расчёт стоимости</a>
+                <a href="#request" className="btn btn-primary btn-lg" onClick={openModal}>Получить расчёт стоимости</a>
                 <a href="#pricing" className="btn btn-ghost btn-lg">Смотреть тарифы</a>
               </div>
               <ul className="hero-points">
@@ -276,20 +279,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section" id="about">
-          <div className="container">
-            <h2>Почему нам доверяют</h2>
-            <div className="features">
-              {FEATURES.map(([t, d]) => (
-                <div className="feature" key={t}>
-                  <h3>{t}</h3>
-                  <p>{d}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section className="section section-alt" id="faq">
           <div className="container faq-container">
             <h2>Частые вопросы</h2>
@@ -302,57 +291,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section" id="request">
-          <div className="container form-container">
-            <h2>Оставьте заявку</h2>
-            <p className="section-sub">Рассчитаем стоимость и бесплатно проконсультируем. Оставьте заявку или позвоните: {PHONE}.</p>
-            <form className="form" onSubmit={submit} noValidate>
-              <div className="form-grid">
-                <div className="field">
-                  <label htmlFor="name">Ваше имя <span className="req">*</span></label>
-                  <input type="text" id="name" value={form.name} onChange={set('name')} placeholder="Иван Иванов" />
-                </div>
-                <div className="field">
-                  <label htmlFor="phone">Телефон <span className="req">*</span></label>
-                  <input type="tel" id="phone" value={form.phone} onChange={set('phone')} placeholder="+7 (___) ___-__-__" autoComplete="tel" />
-                </div>
-                <div className="field">
-                  <label htmlFor="email">E-mail <span className="req">*</span></label>
-                  <input type="email" id="email" value={form.email} onChange={set('email')} placeholder="you@company.ru" autoComplete="email" />
-                </div>
-                <div className="field">
-                  <label htmlFor="company">Компания / ИП</label>
-                  <input type="text" id="company" value={form.company} onChange={set('company')} placeholder="ООО «Ромашка»" />
-                </div>
-                <div className="field">
-                  <label htmlFor="service">Интересующая услуга</label>
-                  <select id="service" value={form.service} onChange={set('service')}>
-                    {SERVICE_OPTIONS.map((o) => <option key={o}>{o}</option>)}
-                  </select>
-                </div>
-                <div className="field">
-                  <label htmlFor="message">Комментарий</label>
-                  <textarea id="message" rows="3" value={form.message} onChange={set('message')} placeholder="Коротко опишите задачу" />
-                </div>
-              </div>
-              <label className="checkbox">
-                <input type="checkbox" checked={form.consent} onChange={set('consent')} />
-                <span>
-                  Я даю <a href={PRIVACY_HREF} target="_blank">согласие на обработку моих персональных данных</a> (ФЗ-152)
-                  и согласен с <a href={PRIVACY_HREF} target="_blank">политикой конфиденциальности</a>. <span className="req">*</span>
-                </span>
-              </label>
-              <button type="submit" className="btn btn-primary btn-lg" disabled={sending}>
-                {sending ? 'Отправляем…' : 'Отправить заявку'}
-              </button>
-              {status.text && (
-                <div className={'form-status ' + status.kind} role="status">{status.text}</div>
-              )}
-            </form>
-          </div>
-        </section>
-
-        <section className="section section-alt" id="contacts">
+        <section className="section" id="contacts">
           <div className="container">
             <h2>Контакты</h2>
             <div className="cards contact-cards">
@@ -369,9 +308,69 @@ export default function HomePage() {
                 <p>{ADDRESS}</p>
               </div>
             </div>
+            <p className="contacts-cta">
+              <a href="#request" className="btn btn-primary btn-lg" onClick={openModal}>Получить расчёт стоимости</a>
+            </p>
           </div>
         </section>
       </main>
+
+      {/* Модальное окно заявки */}
+      <div
+        className={'modal-overlay' + (modalOpen ? ' open' : '')}
+        onClick={(e) => { if (e.target === e.currentTarget) setModalOpen(false); }}
+        role="presentation"
+      >
+        <div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <button className="modal-close" aria-label="Закрыть" onClick={() => setModalOpen(false)}>×</button>
+          <h2 id="modal-title">Получить расчёт стоимости</h2>
+          <p className="modal-sub">Заполните форму — рассчитаем стоимость и бесплатно проконсультируем.</p>
+          <form className="form form-modal" onSubmit={submit} noValidate>
+            <div className="form-grid">
+              <div className="field">
+                <label htmlFor="name">Ваше имя <span className="req">*</span></label>
+                <input type="text" id="name" value={form.name} onChange={set('name')} placeholder="Иван Иванов" />
+              </div>
+              <div className="field">
+                <label htmlFor="phone">Телефон <span className="req">*</span></label>
+                <input type="tel" id="phone" value={form.phone} onChange={set('phone')} placeholder="+7 (___) ___-__-__" autoComplete="tel" />
+              </div>
+              <div className="field">
+                <label htmlFor="email">E-mail <span className="req">*</span></label>
+                <input type="email" id="email" value={form.email} onChange={set('email')} placeholder="you@company.ru" autoComplete="email" />
+              </div>
+              <div className="field">
+                <label htmlFor="company">Компания / ИП</label>
+                <input type="text" id="company" value={form.company} onChange={set('company')} placeholder="ООО «Ромашка»" />
+              </div>
+              <div className="field">
+                <label htmlFor="service">Интересующая услуга</label>
+                <select id="service" value={form.service} onChange={set('service')}>
+                  {SERVICE_OPTIONS.map((o) => <option key={o}>{o}</option>)}
+                </select>
+              </div>
+              <div className="field">
+                <label htmlFor="message">Комментарий</label>
+                <textarea id="message" rows="3" value={form.message} onChange={set('message')} placeholder="Коротко опишите задачу" />
+              </div>
+            </div>
+            <label className="checkbox">
+              <input type="checkbox" checked={form.consent} onChange={set('consent')} />
+              <span>
+                Я даю <a href={PRIVACY_HREF} target="_blank">согласие на обработку моих персональных данных</a> (ФЗ-152)
+                и согласен с <a href={PRIVACY_HREF} target="_blank">политикой конфиденциальности</a>. <span className="req">*</span>
+              </span>
+            </label>
+            <button type="submit" className="btn btn-primary btn-lg" disabled={sending}>
+              {sending ? 'Отправляем…' : 'Отправить заявку'}
+            </button>
+            {status.text && (
+              <div className={'form-status ' + status.kind} role="status">{status.text}</div>
+            )}
+            <p className="modal-alt-contact">Или позвоните нам: <a href={PHONE_HREF}>{PHONE}</a></p>
+          </form>
+        </div>
+      </div>
 
       <footer className="footer">
         <div className="container footer-inner">
