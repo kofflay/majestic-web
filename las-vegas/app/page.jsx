@@ -253,7 +253,7 @@ export default function HomePage() {
           </nav>
           <div className="header-actions">
             <a href={PHONE_HREF} className="header-phone">{PHONE}</a>
-            <a href="#request" className="btn btn-primary btn-sm" onClick={openModal}>Оставить заявку</a>
+            <a href="#contacts" className="btn btn-primary btn-sm" onClick={openModal}>Оставить заявку</a>
             <button className="burger" id="burger" aria-label="Меню">☰</button>
           </div>
         </div>
@@ -269,7 +269,7 @@ export default function HomePage() {
                 до начала работы, без скрытых платежей.
               </p>
               <div className="hero-cta">
-                <a href="#request" className="btn btn-primary btn-lg" onClick={openModal}>Получить расчёт стоимости</a>
+                <a href="#contacts" className="btn btn-primary btn-lg" onClick={openModal}>Получить расчёт стоимости</a>
                 <a href="#pricing" className="btn btn-ghost btn-lg">Смотреть тарифы</a>
               </div>
             </div>
@@ -306,7 +306,7 @@ export default function HomePage() {
                   <h3>{p.name}</h3>
                   <p className="price">{p.price}{p.per && <span>{p.per}</span>}</p>
                   <ul>{p.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
-                  <a href="#request" className={'btn ' + (p.featured ? 'btn-primary' : 'btn-ghost')} data-plan={p.name}>Выбрать</a>
+                  <a href="#contacts" className={'btn ' + (p.featured ? 'btn-primary' : 'btn-ghost')} data-plan={p.name}>Выбрать</a>
                 </article>
               ))}
             </div>
