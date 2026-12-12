@@ -54,21 +54,27 @@ a:hover { text-decoration: underline; }
   outline: 2px solid var(--primary); outline-offset: 2px;
 }
 .btn.btn-shine {
-  background-image: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, .55) 50%, transparent 62%);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, 0) 58%),
+    linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, .55) 50%, transparent 62%);
   background-repeat: no-repeat;
-  background-size: 55% 100%;
-  animation: button-shine 4s ease-in-out infinite;
+  background-size: 100% 100%, 55% 100%;
+  animation: button-shine 3.6s ease-in-out infinite;
 }
 .btn-ghost.btn-shine {
-  background-image: linear-gradient(110deg, transparent 38%, rgba(30, 94, 255, .14) 50%, transparent 62%);
+  background-image:
+    linear-gradient(180deg, rgba(30, 94, 255, .06), transparent 62%),
+    linear-gradient(110deg, transparent 38%, rgba(30, 94, 255, .16) 50%, transparent 62%);
 }
 .btn-ghost.btn-shine:hover,
 .btn-ghost.btn-shine:focus-visible {
-  background-image: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, .55) 50%, transparent 62%);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, .18), transparent 58%),
+    linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, .55) 50%, transparent 62%);
 }
 @keyframes button-shine {
-  0%, 68% { background-position: -150% 0; }
-  100% { background-position: 250% 0; }
+  0%, 68% { background-position: 0 0, -150% 0; }
+  100% { background-position: 0 0, 250% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn.btn-shine { animation: none; background-image: none; }
