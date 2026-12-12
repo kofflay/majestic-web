@@ -1,1 +1,399 @@
-J3VzZSBjbGllbnQnOwoKaW1wb3J0IHsgdXNlRWZmZWN0LCB1c2VTdGF0ZSB9IGZyb20gJ3JlYWN0JzsKCmNvbnN0IFBIT05FID0gJys3IDkxNCA0MDItNzktOTcnOwpjb25zdCBQSE9ORV9IUkVGID0gJ3RlbDorNzkxNDQwMjc5OTcnOwpjb25zdCBFTUFJTCA9ICdmaW5fZGlyZWt0QG1haWwucnUnOwpjb25zdCBBRERSRVNTID0gJ9CzLiDQpdCw0LHQsNGA0L7QstGB0LosINGD0LsuINCU0LfQtdGA0LbQuNC90YHQutC+0LPQviwgNjUsINC+0YQuIDEzMTMnOwpjb25zdCBXSEFUU0FQUCA9ICdodHRwczovL3dhLm1lLzc5MTQ0MDI3OTk3JzsKCmNvbnN0IE5BViA9IFsKICBbJyNzZXJ2aWNlcycsICfQo9GB0LvRg9Cz0LgnXSwKICBbJyNwcmljaW5nJywgJ9Ci0LDRgNC40YTRiyddLAogIFsnI2Fib3V0JywgJ9CeINC90LDRgSddLAogIFsnI2ZhcScsICfQktC+0L/RgNC+0YHRiyddLAogIFsnI2NvbnRhY3RzJywgJ9Ca0L7QvdGC0LDQutGC0YsnXSwKXTsKCmNvbnN0IFNFUlZJQ0VTID0gWwogIFsn0JHRg9GF0LPQsNC70YLQtdGA0LjRjyDQv9C+0LQg0LrQu9GO0YcnLCAn0J/QtdGA0LLQuNGH0L3Ri9C1INC00L7QutGD0LzQtdC90YLRiywg0L7RgtGA0LDQttC10L3QuNC1INC+0L/QtdGA0LDRhtC40LksINGB0LLQtdGA0LrQuCDigJQg0LLQtdGB0Ywg0YPRh9GR0YIg0L3QsCDQvdCw0YjQtdC5INGB0YLQvtGA0L7QvdC1LiddLAogIFsn0J3Rg9C70LXQstCw0Y8g0L7RgtGH0ZHRgtC90L7RgdGC0YwnLCAn0J/QvtC00LPQvtGC0L7QstC60LAg0Lgg0YHQtNCw0YfQsCDQvdGD0LvQtdCy0L7QuSDQtNC10LrQu9Cw0YDQsNGG0LjQuCDigJQg0LHRi9GB0YLRgNC+INC4INCyINGB0YDQvtC6LiddLAogIFsn0KDQsNGB0YfRkdGCINC30LDRgNC/0LvQsNGC0Ysg0Lgg0LrQsNC00YDRiycsICfQoNCw0YHRh9GR0YIg0LfQsNGA0L/Qu9Cw0YLRiywg0L7RgtC/0YPRgdC60L3Ri9GFINC4INCx0L7Qu9GM0L3QuNGH0L3Ri9GFLCDQutCw0LTRgNC+0LLQvtC1INC00LXQu9C+0L/RgNC+0LjQt9Cy0L7QtNGB0YLQstC+LiddLAogIFsn0JLQvtGB0YHRgtCw0L3QvtCy0LvQtdC90LjQtSDRg9GH0ZHRgtCwJywgJ9CS0L7RgdGB0YLQsNC90L7QstC40Lwg0YPRh9GR0YIg0LfQsCDQu9GO0LHQvtC5INC/0LXRgNC40L7QtCwg0L/QvtC00LPQvtGC0L7QstC40Lwg0LTQtdC60LvQsNGA0LDRhtC40Lgg0LfQsCDQv9GA0L7RiNC70YvQtSDQs9C+0LTRiy4nXSwKICBbJ9Ca0L7QvdGB0YPQu9GM0YLQsNGG0LjQuCcsICfQntGC0LLQtdGC0LjQvCDQvdCwINCy0L7Qv9GA0L7RgdGLINC/0L4g0YPRh9GR0YLRgywg0L3QsNC70L7Qs9Cw0Lwg0Lgg0L7RgtGH0ZHRgtC90L7RgdGC0LguINCf0LXRgNCy0LDRjyDQstGB0YLRgNC10YfQsCDigJQg0LHQtdGB0L/Qu9Cw0YLQvdC+LiddLAogIFsn0JjQvdC00LjQstC40LTRg9Cw0LvRjNC90YvQtSDQt9Cw0LTQsNGH0LgnLCAn0J7Qv9C40YjQuNGC0LUg0LLQsNGI0YMg0YHQuNGC0YPQsNGG0LjRjiDigJQg0L/RgNC10LTQu9C+0LbQuNC8INGA0LXRiNC10L3QuNC1INC4INC90LDQt9C+0LLRkdC8INGC0L7Rh9C90YPRjiDRgdGC0L7QuNC80L7RgdGC0YwuJ10sCl07Cgpjb25zdCBQTEFOUyA9IFsKICB7CiAgICBuYW1lOiAn0J3Rg9C70LXQstCw0Y8g0L7RgtGH0ZHRgtC90L7RgdGC0YwnLAogICAgcHJpY2U6ICc1MDAg4oK9JywKICAgIHBlcjogJy/QtNC10LrQu9Cw0YDQsNGG0LjRjycsCiAgICBmZWF0dXJlZDogZmFsc2UsCiAgICBwb2ludHM6IFsn0J/QvtC00LPQvtGC0L7QstC60LAg0L3Rg9C70LXQstC+0Lkg0LTQtdC60LvQsNGA0LDRhtC40LgnLCAn0KHQtNCw0YfQsCDQsiDQvdCw0LvQvtCz0L7QstGD0Y4g0LIg0YHRgNC+0LonLCAn0KDQsNGB0YfRkdGCINC4INC90LDQv9C+0LzQuNC90LDQvdC40Y8g0L4g0L3QsNC70L7Qs9Cw0YUnXSwKICB9LAogIHsKICAgIG5hbWU6ICfQkdGD0YXQs9Cw0LvRgtC10YDQuNGPINC/0L7QtCDQutC70Y7RhycsCiAgICBwcmljZTogJ9C/0L4g0LfQsNC/0YDQvtGB0YMnLAogICAgcGVyOiAnJywKICAgIGZlYXR1cmVkOiB0cnVlLAogICAgcG9pbnRzOiBbCiAgICAgICfQn9C10YDQstC40YfQvdGL0LUg0LTQvtC60YPQvNC10L3RgtGLINC4INC+0YLRgNCw0LbQtdC90LjQtSDQvtC/0LXRgNCw0YbQuNC5JywKICAgICAgJ9CS0YHRjyDQvtGC0YfRkdGC0L3QvtGB0YLRjCDQsiDRgdGA0L7QuicsCiAgICAgICfQodCy0LXRgNC60Lgg0YEg0L3QsNC70L7Qs9C+0LLQvtC5JywKICAgICAgJ9Cg0LDRgdGH0ZHRgiDQt9Cw0YDQv9C70LDRgtGLICjQvtC/0YbQuNC+0L3QsNC70YzQvdC+KScsCiAgICAgICfQotC+0YfQvdCw0Y8g0YbQtdC90LAg0YTQuNC60YHQuNGA0YPQtdGC0YHRjyDQtNC+INC90LDRh9Cw0LvQsCDRgNCw0LHQvtGC0YsnLAogICAgXSwKICB9LAogIHsKICAgIG5hbWU6ICfQmtC+0L3RgdGD0LvRjNGC0LDRhtC40Y8nLAogICAgcHJpY2U6ICfQsdC10YHQv9C70LDRgtC90L4nLAogICAgcGVyOiAnJywKICAgIGZlYXR1cmVkOiBmYWxzZSwKICAgIHBvaW50czogWyfQn9C10YDQstCw0Y8g0LLRgdGC0YDQtdGH0LAg4oCUINCx0LXRgdC/0LvQsNGC0L3QvicsICfQoNCw0LfQsdC+0YAg0LLQsNGI0LXQuSDRgdC40YLRg9Cw0YbQuNC4JywgJ9Cf0YDQtdC00LvQvtC20LXQvdC40LUg0L/QviDQstC10LTQtdC90LjRjiDRg9GH0ZHRgtCwJywgJ9Cg0LDRgdGH0ZHRgiDRgdGC0L7QuNC80L7RgdGC0Lgg0L3QsCDQvNC10YHRgtC1J10sCiAgfSwKXTsKCmNvbnN0IEZFQVRVUkVTID0gWwogIFsn0J3QsNGH0LDQu9C+INGA0LDQsdC+0YLRiycsICfQn9C10YDQstCw0Y8g0LLRgdGC0YDQtdGH0LAg4oCUINCx0LXRgdC/0LvQsNGC0L3Qvi4g0J3QsNC30LLQsNC10Lwg0YLQvtGH0L3Rg9GOINGG0LXQvdGDINC00L4g0L3QsNGH0LDQu9CwINGA0LDQsdC+0YLRiywg0LHQtdC3INGB0LrRgNGL0YLRi9GFINC/0LvQsNGC0LXQttC10LkuINCd0YPQu9C10LLQsNGPINC+0YLRh9GR0YLQvdC+0YHRgtGMIOKAlCA1MDAg4oK9LiddLAogIFsn0JrQvtC90YTQuNC00LXQvdGG0LjQsNC70YzQvdC+0YHRgtGMJywgJ9Cf0LXRgNGB0L7QvdCw0LvRjNC90YvQtSDQtNCw0L3QvdGL0LUg0L7QsdGA0LDQsdCw0YLRi9Cy0LDRjtGC0YHRjyDRgdGC0YDQvtCz0L4g0L/QviAxNTIt0KTQlywg0L/QvtC70LjRgtC40LrQsCDQvtCx0YDQsNCx0L7RgtC60Lgg0L7Qv9GD0LHQu9C40LrQvtCy0LDQvdCwINC90LAg0YHQsNC50YLQtS4nXSwKICBbJ9Cf0YDQvtC30YDQsNGH0L3Ri9C1INGG0LXQvdGLJywgJ9Ch0YLQvtC40LzQvtGB0YLRjCDRhNC40LrRgdC40YDRg9C10YLRgdGPINC00L4g0L3QsNGH0LDQu9CwINGA0LDQsdC+0YLRiy4g0J3QuNC60LDQutC40YUg0YHQutGA0YvRgtGL0YUg0L/Qu9Cw0YLQtdC20LXQuSDQuCDQtNC+0L/Qu9Cw0YIg0L/QviDRhNCw0LrRgtGDLiddLAogIFsn0JLRgdGRINC+0L3Qu9Cw0LnQvScsICfQodCy0Y/Qt9GMINC/0L4g0YLQtdC70LXRhNC+0L3RgyDQuCBXaGF0c0FwcCwg0YDQsNCx0L7RgtCw0LXQvCDRgSDQutC70LjQtdC90YLQsNC80Lgg0LjQtyDQpdCw0LHQsNGA0L7QstGB0LrQsCDQuCDQstGB0LXQs9C+INCU0LDQu9GM0L3QtdCz0L4g0JLQvtGB0YLQvtC60LAuJ10sCl07Cgpjb25zdCBGQVEgPSBbCiAgWyfQp9GC0L4g0L3Rg9C20L3Qviwg0YfRgtC+0LHRiyDQvdCw0YfQsNGC0Ywg0YDQsNCx0L7RgtGDPycsICfQn9C+0LfQstC+0L3QuNGC0LUg0L3QsNC8INC40LvQuCDQvtGB0YLQsNCy0YzRgtC1INC30LDRj9Cy0LrRgyDQvdCwINGB0LDQudGC0LUuINCf0LXRgNCy0LDRjyDQstGB0YLRgNC10YfQsCDQsdC10YHQv9C70LDRgtC90LDRjyDigJQg0L7QsdGB0YPQtNC40Lwg0LfQsNC00LDRh9C4INC4INC90LDQt9C+0LLRkdC8INGC0L7Rh9C90YPRjiDRgdGC0L7QuNC80L7RgdGC0YwuJ10sCiAgWyfQodC60L7Qu9GM0LrQviDRgdGC0L7QuNGCINC90YPQu9C10LLQsNGPINC+0YLRh9GR0YLQvdC+0YHRgtGMPycsICfQn9C+0LTQs9C+0YLQvtCy0LrQsCDQuCDRgdC00LDRh9CwINC90YPQu9C10LLQvtC5INC00LXQutC70LDRgNCw0YbQuNC4IOKAlCA1MDAg4oK9LiddLAogIFsn0JzQvtC20L3QviDQu9C4INC/0LXRgNC10LnRgtC4INC6INCy0LDQvCDQsiDRgdC10YDQtdC00LjQvdC1INCz0L7QtNCwPycsICfQlNCwLCDQtNC+0YHRgtCw0YLQvtGH0L3QviDQvtGB0YLQsNCy0LjRgtGMINC30LDRj9Cy0LrRgyDigJQg0L7QsdGB0YPQtNC40Lwg0YLQtdC60YPRidC10LUg0YHQvtGB0YLQvtGP0L3QuNC1INGD0YfRkdGC0LAg0Lgg0LLQvtC30YzQvNGR0Lwg0LLRgdGRINC90LAg0YHQtdCx0Y8uJ10sCiAgWyfQmtCw0Log0L7QsdC10YHQv9C10YfQuNCy0LDQtdGC0YHRjyDQt9Cw0YnQuNGC0LAg0LzQvtC40YUg0LTQsNC90L3Ri9GFPycsICfQnNGLINC+0LHRgNCw0LHQsNGC0YvQstCw0LXQvCDQv9C10YDRgdC+0L3QsNC70YzQvdGL0LUg0LTQsNC90L3Ri9C1INGB0YLRgNC+0LPQviDQsiDRgdC+0L7RgtCy0LXRgtGB0YLQstC40Lgg0YEg0KTQly0xNTIgwqvQniDQv9C10YDRgdC+0L3QsNC70YzQvdGL0YUg0LTQsNC90L3Ri9GFwrsuINCf0L7Qu9C40YLQuNC60LAg0L7QsdGA0LDQsdC+0YLQutC4INC+0L/Rg9Cx0LvQuNC60L7QstCw0L3QsCDQvdCwINGB0LDQudGC0LUuJ10sCl07Cgpjb25zdCBTRVJWSUNFX09QVElPTlMgPSBbCiAgJ9CR0YPRhdCz0LDQu9GC0LXRgNC40Y8g0L/QvtC0INC60LvRjtGHJywKICAn0J3Rg9C70LXQstCw0Y8g0L7RgtGH0ZHRgtC90L7RgdGC0YwnLAogICfQoNCw0YHRh9GR0YIg0LfQsNGA0L/Qu9Cw0YLRiyDQuCDQutCw0LTRgNGLJywKICAn0JLQvtGB0YHRgtCw0L3QvtCy0LvQtdC90LjQtSDRg9GH0ZHRgtCwJywKICAn0JrQvtC90YHRg9C70YzRgtCw0YbQuNC4JywKICAn0JjQvdC00LjQstC40LTRg9Cw0LvRjNC90YvQtSDQt9Cw0LTQsNGH0LgnLApdOwoKY29uc3QgUFJJVkFDWV9IUkVGID0gJy9sYXMtdmVnYXMvcHJpdmFjeS8nOwoKZXhwb3J0IGRlZmF1bHQgZnVuY3Rpb24gSG9tZVBhZ2UoKSB7CiAgY29uc3QgW2Zvcm0sIHNldEZvcm1dID0gdXNlU3RhdGUoewogICAgbmFtZTogJycsIHBob25lOiAnJywgZW1haWw6ICcnLCBjb21wYW55OiAnJywKICAgIHNlcnZpY2U6IFNFUlZJQ0VfT1BUSU9OU1swXSwgbWVzc2FnZTogJycsIGNvbnNlbnQ6IGZhbHNlLAogIH0pOwogIGNvbnN0IFtzdGF0dXMsIHNldFN0YXR1c10gPSB1c2VTdGF0ZSh7IGtpbmQ6ICcnLCB0ZXh0OiAnJyB9KTsKICBjb25zdCBbc2VuZGluZywgc2V0U2VuZGluZ10gPSB1c2VTdGF0ZShmYWxzZSk7CgogIHVzZUVmZmVjdCgoKSA9PiB7CiAgICAvLyDQn9C70LDRiNC60LAg0YHQvtCz0LvQsNGB0LjRjyAoMTUyLdCk0JcgKyBjb29raWUpCiAgICBjb25zdCBiYW5uZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnY29uc2VudC1iYW5uZXInKTsKICAgIGNvbnN0IEtFWSA9ICdmcF9jb25zZW50JzsKICAgIGxldCBzYXZlZCA9IG51bGw7CiAgICB0cnkgeyBzYXZlZCA9IGxvY2FsU3RvcmFnZS5nZXRJdGVtKEtFWSk7IH0gY2F0Y2ggKGUpIHt9CiAgICBpZiAoc2F2ZWQpIGJhbm5lci5jbGFzc0xpc3QuYWRkKCdoaWRkZW4nKTsKICAgIGNvbnN0IGhpZGUgPSAoKSA9PiBiYW5uZXIuY2xhc3NMaXN0LmFkZCgnaGlkZGVuJyk7CiAgICBjb25zdCBhY2NlcHQgPSAoKSA9PiB7IHRyeSB7IGxvY2FsU3RvcmFnZS5zZXRJdGVtKEtFWSwgJ2FsbCcpOyB9IGNhdGNoIChlKSB7fSBoaWRlKCk7IH07CiAgICBjb25zdCBkZWNsaW5lID0gKCkgPT4geyB0cnkgeyBsb2NhbFN0b3JhZ2Uuc2V0SXRlbShLRVksICduZWNlc3NhcnknKTsgfSBjYXRjaCAoZSkge30gaGlkZSgpOyB9OwogICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2NvbnNlbnQtYWNjZXB0JykuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCBhY2NlcHQpOwogICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2NvbnNlbnQtZGVjbGluZScpLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJywgZGVjbGluZSk7CgogICAgLy8g0JzQvtCx0LjQu9GM0L3QvtC1INC80LXQvdGOCiAgICBjb25zdCBidXJnZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnYnVyZ2VyJyk7CiAgICBjb25zdCBuYXYgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnbmF2Jyk7CiAgICBjb25zdCB0b2dnbGUgPSAoKSA9PiBuYXYuY2xhc3NMaXN0LnRvZ2dsZSgnb3BlbicpOwogICAgY29uc3QgY2xvc2VOYXYgPSAoZSkgPT4geyBpZiAoZS50YXJnZXQudGFnTmFtZSA9PT0gJ0EnKSBuYXYuY2xhc3NMaXN0LnJlbW92ZSgnb3BlbicpOyB9OwogICAgYnVyZ2VyLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJywgdG9nZ2xlKTsKICAgIG5hdi5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsIGNsb3NlTmF2KTsKCiAgICAvLyDQnNCw0YHQutCwINGC0LXQu9C10YTQvtC90LAKICAgIGNvbnN0IHBob25lSW5wdXQgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgncGhvbmUnKTsKICAgIGNvbnN0IG1hc2sgPSAoKSA9PiB7CiAgICAgIGxldCBkID0gcGhvbmVJbnB1dC52YWx1ZS5yZXBsYWNlKC9cRC9nLCAnJyk7CiAgICAgIGlmIChkWzBdID09PSAnOCcpIGQgPSAnNycgKyBkLnNsaWNlKDEpOwogICAgICBpZiAoZFswXSAhPT0gJzcnKSBkID0gJzcnICsgZDsKICAgICAgZCA9IGQuc2xpY2UoMCwgMTEpOwogICAgICBsZXQgb3V0ID0gJys3JzsKICAgICAgaWYgKGQubGVuZ3RoID4gMSkgb3V0ICs9ICcgKCcgKyBkLnNsaWNlKDEsIDQpOwogICAgICBpZiAoZC5sZW5ndGggPj0gNCkgb3V0ICs9ICcpJzsKICAgICAgaWYgKGQubGVuZ3RoID4gNCkgb3V0ICs9ICcgJyArIGQuc2xpY2UoNCwgNyk7CiAgICAgIGlmIChkLmxlbmd0aCA+IDcpIG91dCArPSAnLScgKyBkLnNsaWNlKDcsIDkpOwogICAgICBpZiAoZC5sZW5ndGggPiA5KSBvdXQgKz0gJy0nICsgZC5zbGljZSg5LCAxMSk7CiAgICAgIHBob25lSW5wdXQudmFsdWUgPSBvdXQ7CiAgICB9OwogICAgcGhvbmVJbnB1dC5hZGRFdmVudExpc3RlbmVyKCdpbnB1dCcsIG1hc2spOwoKICAgIC8vINCa0L3QvtC/0LrQuCDRgtCw0YDQuNGE0L7QsiDQv9C+0LTRgdGC0LDQstC70Y/RjtGCINGD0YHQu9GD0LPRgyDQsiDRhNC+0YDQvNGDCiAgICBjb25zdCBwbGFuQnRucyA9IEFycmF5LmZyb20oZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnW2RhdGEtcGxhbl0nKSk7CiAgICBjb25zdCBvblBsYW4gPSAoZSkgPT4gewogICAgICBjb25zdCBidG4gPSBlLmN1cnJlbnRUYXJnZXQ7CiAgICAgIGNvbnN0IG1hdGNoID0gU0VSVklDRV9PUFRJT05TLmZpbmQoKG8pID0+IG8uaW5kZXhPZihidG4uZGF0YXNldC5wbGFuKSAhPT0gLTEpOwogICAgICBpZiAobWF0Y2gpIHNldEZvcm0oKGYpID0+ICh7IC4uLmYsIHNlcnZpY2U6IG1hdGNoIH0pKTsKICAgIH07CiAgICBwbGFuQnRucy5mb3JFYWNoKChiKSA9PiBiLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJywgb25QbGFuKSk7CgogICAgcmV0dXJuICgpID0+IHsKICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2NvbnNlbnQtYWNjZXB0JykucmVtb3ZlRXZlbnRMaXN0ZW5lcignY2xpY2snLCBhY2NlcHQpOwogICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnY29uc2VudC1kZWNsaW5lJykucmVtb3ZlRXZlbnRMaXN0ZW5lcignY2xpY2snLCBkZWNsaW5lKTsKICAgICAgYnVyZ2VyLnJlbW92ZUV2ZW50TGlzdGVuZXIoJ2NsaWNrJywgdG9nZ2xlKTsKICAgICAgbmF2LnJlbW92ZUV2ZW50TGlzdGVuZXIoJ2NsaWNrJywgY2xvc2VOYXYpOwogICAgICBwaG9uZUlucHV0LnJlbW92ZUV2ZW50TGlzdGVuZXIoJ2lucHV0JywgbWFzayk7CiAgICAgIHBsYW5CdG5zLmZvckVhY2goKGIpID0+IGIucmVtb3ZlRXZlbnRMaXN0ZW5lcignY2xpY2snLCBvblBsYW4pKTsKICAgIH07CiAgfSwgW10pOwoKICBjb25zdCBzZXQgPSAoaykgPT4gKGUpID0+CiAgICBzZXRGb3JtKChmKSA9PiAoeyAuLi5mLCBba106IGsgPT09ICdjb25zZW50JyA/IGUudGFyZ2V0LmNoZWNrZWQgOiBlLnRhcmdldC52YWx1ZSB9KSk7CgogIGNvbnN0IHN1Ym1pdCA9IGFzeW5jIChlKSA9PiB7CiAgICBlLnByZXZlbnREZWZhdWx0KCk7CiAgICBzZXRTdGF0dXMoeyBraW5kOiAnJywgdGV4dDogJycgfSk7CiAgICBpZiAoZm9ybS5uYW1lLnRyaW0oKS5sZW5ndGggPCAyKSByZXR1cm4gc2V0U3RhdHVzKHsga2luZDogJ2VycicsIHRleHQ6ICfQo9C60LDQttC40YLQtSDQuNC80Y8gKNC80LjQvdC40LzRg9C8IDIg0YHQuNC80LLQvtC70LApJyB9KTsKICAgIGlmIChmb3JtLnBob25lLnJlcGxhY2UoL1xEL2csICcnKS5sZW5ndGggIT09IDExKSByZXR1cm4gc2V0U3RhdHVzKHsga2luZDogJ2VycicsIHRleHQ6ICfQktCy0LXQtNC40YLQtSDQutC+0YDRgNC10LrRgtC90YvQuSDRgtC10LvQtdGE0L7QvScgfSk7CiAgICBpZiAoIS9eW15cc0BdK0BbXlxzQF0rXC5bXlxzQF17Mix9JC8udGVzdChmb3JtLmVtYWlsLnRyaW0oKSkpIHJldHVybiBzZXRTdGF0dXMoeyBraW5kOiAnZXJyJywgdGV4dDogJ9CS0LLQtdC00LjRgtC1INC60L7RgNGA0LXQutGC0L3Ri9C5IGUtbWFpbCcgfSk7CiAgICBpZiAoIWZvcm0uY29uc2VudCkgcmV0dXJuIHNldFN0YXR1cyh7IGtpbmQ6ICdlcnInLCB0ZXh0OiAn0J3QtdC+0LHRhdC+0LTQuNC80L4g0YHQvtCz0LvQsNGB0LjQtSDQvdCwINC+0LHRgNCw0LHQvtGC0LrRgyDQv9C10YDRgdC+0L3QsNC70YzQvdGL0YUg0LTQsNC90L3Ri9GFJyB9KTsKCiAgICBzZXRTZW5kaW5nKHRydWUpOwogICAgdHJ5IHsKICAgICAgY29uc3QgcmVzID0gYXdhaXQgZmV0Y2goJy9sYXMtdmVnYXMvYXBpL2xlYWQnLCB7CiAgICAgICAgbWV0aG9kOiAnUE9TVCcsCiAgICAgICAgaGVhZGVyczogeyAnQ29udGVudC1UeXBlJzogJ2FwcGxpY2F0aW9uL2pzb24nIH0sCiAgICAgICAgYm9keTogSlNPTi5zdHJpbmdpZnkoZm9ybSksCiAgICAgIH0pOwogICAgICBjb25zdCBkYXRhID0gYXdhaXQgcmVzLmpzb24oKTsKICAgICAgaWYgKHJlcy5vayAmJiBkYXRhLnN1Y2Nlc3MpIHsKICAgICAgICBzZXRGb3JtKHsgbmFtZTogJycsIHBob25lOiAnJywgZW1haWw6ICcnLCBjb21wYW55OiAnJywgc2VydmljZTogU0VSVklDRV9PUFRJT05TWzBdLCBtZXNzYWdlOiAnJywgY29uc2VudDogZmFsc2UgfSk7CiAgICAgICAgc2V0U3RhdHVzKHsga2luZDogJ29rJywgdGV4dDogJ9CX0LDRj9Cy0LrQsCDQvtGC0L/RgNCw0LLQu9C10L3QsCEg0JrQvtC/0LjRjyDQv9C40YHRjNC80LAg0L7RgtC/0YDQsNCy0LvQtdC90LAg0L3QsCAnICsgZGF0YS5zZW50VG8gKyAnLiDQnNGLINGB0LLRj9C20LXQvNGB0Y8g0YEg0LLQsNC80Lgg0LIg0LHQu9C40LbQsNC50YjQtdC1INCy0YDQtdC80Y8uJyB9KTsKICAgICAgfSBlbHNlIHsKICAgICAgICBzZXRTdGF0dXMoeyBraW5kOiAnZXJyJywgdGV4dDogZGF0YS5lcnJvciA/ICfQntGI0LjQsdC60LA6ICcgKyBkYXRhLmVycm9yIDogJ9Ce0YjQuNCx0LrQsCDQvtGC0L/RgNCw0LLQutC4LiDQn9C+0L/RgNC+0LHRg9C50YLQtSDQv9C+0LfQttC1INC40LvQuCDQv9C+0LfQstC+0L3QuNGC0LUg0L3QsNC8LicgfSk7CiAgICAgIH0KICAgIH0gY2F0Y2ggKGVycikgewogICAgICBzZXRTdGF0dXMoeyBraW5kOiAnZXJyJywgdGV4dDogJ9Ce0YjQuNCx0LrQsCDRgdC10YLQuC4g0J/QvtC/0YDQvtCx0YPQudGC0LUg0L/QvtC30LbQtSDQuNC70Lgg0L/QvtC30LLQvtC90LjRgtC1INC90LDQvC4nIH0pOwogICAgfSBmaW5hbGx5IHsKICAgICAgc2V0U2VuZGluZyhmYWxzZSk7CiAgICB9CiAgfTsKCiAgcmV0dXJuICgKICAgIDxkaXYgY2xhc3NOYW1lPSJwYWdlIj4KICAgICAgey8qINCf0LvQsNGI0LrQsCDRgdC+0LPQu9Cw0YHQuNGPINC90LAg0L7QsdGA0LDQsdC+0YLQutGDINC00LDQvdC90YvRhSDQuCBjb29raWVzICgxNTIt0KTQlykgKi99CiAgICAgIDxkaXYgaWQ9ImNvbnNlbnQtYmFubmVyIiBjbGFzc05hbWU9ImNvbnNlbnQtYmFubmVyIiByb2xlPSJkaWFsb2ciIGFyaWEtbGFiZWw9ItCh0L7Qs9C70LDRgdC40LUg0L3QsCDQvtCx0YDQsNCx0L7RgtC60YMg0L/QtdGA0YHQvtC90LDQu9GM0L3Ri9GFINC00LDQvdC90YvRhSI+CiAgICAgICAgPGRpdiBjbGFzc05hbWU9ImNvbnNlbnQtaW5uZXIiPgogICAgICAgICAgPHA+CiAgICAgICAgICAgINCc0Ysg0LjRgdC/0L7Qu9GM0LfRg9C10Lwg0YTQsNC50LvRiyBjb29raWUg0Lgg0L7QsdGA0LDQsdCw0YLRi9Cy0LDQtdC8INC/0LXRgNGB0L7QvdCw0LvRjNC90YvQtSDQtNCw0L3QvdGL0LUgKNC40LzRjywg0YLQtdC70LXRhNC+0L0sIGUtbWFpbCksCiAgICAgICAgICAgINC60L7RgtC+0YDRi9C1INCy0Ysg0L7RgdGC0LDQstC70Y/QtdGC0LUg0LIg0YTQvtGA0LzQsNGFINGB0LDQudGC0LAsINCyINGB0L7QvtGC0LLQtdGC0YHRgtCy0LjQuCDRgXsnICd9CiAgICAgICAgICAgIDxhIGhyZWY9e1BSSVZBQ1lfSFJFRn0gdGFyZ2V0PSJfYmxhbmsiPtCf0L7Qu9C40YLQuNC60L7QuSDQvtCx0YDQsNCx0L7RgtC60Lgg0L/QtdGA0YHQvtC90LDQu9GM0L3Ri9GFINC00LDQvdC90YvRhTwvYT57JyAnfQogICAgICAgICAgICDQuCDQpNC10LTQtdGA0LDQu9GM0L3Ri9C8INC30LDQutC+0L3QvtC8IOKEljE1Mi3QpNCXIMKr0J4g0L/QtdGA0YHQvtC90LDQu9GM0L3Ri9GFINC00LDQvdC90YvRhcK7LiDQn9GA0L7QtNC+0LvQttCw0Y8g0L/QvtC70YzQt9C+0LLQsNGC0YzRgdGPINGB0LDQudGC0L7QvAogICAgICAgICAgICDQuNC70Lgg0L7RgtC/0YDQsNCy0LvRj9GPINC30LDRj9Cy0LrRgywg0LLRiyA8c3Ryb25nPtC00LDRkdGC0LUg0YHQvtCz0LvQsNGB0LjQtSDQvdCwINC+0LHRgNCw0LHQvtGC0LrRgyDRgdCy0L7QuNGFINC/0LXRgNGB0L7QvdCw0LvRjNC90YvRhSDQtNCw0L3QvdGL0YU8L3N0cm9uZz4uCiAgICAgICAgICA8L3A+CiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iY29uc2VudC1hY3Rpb25zIj4KICAgICAgICAgICAgPGJ1dHRvbiBpZD0iY29uc2VudC1hY2NlcHQiIGNsYXNzTmFtZT0iYnRuIGJ0bi1wcmltYXJ5Ij7Qn9GA0LjQvdGP0YLRjCDQuCDQt9Cw0LrRgNGL0YLRjDwvYnV0dG9uPgogICAgICAgICAgICA8YnV0dG9uIGlkPSJjb25zZW50LWRlY2xpbmUiIGNsYXNzTmFtZT0iYnRuIGJ0bi1naG9zdCI+0KLQvtC70YzQutC+INC90LXQvtCx0YXQvtC00LjQvNC+0LU8L2J1dHRvbj4KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvZGl2PgogICAgICA8L2Rpdj4KCiAgICAgIDxoZWFkZXIgY2xhc3NOYW1lPSJoZWFkZXIiPgogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJjb250YWluZXIgaGVhZGVyLWlubmVyIj4KICAgICAgICAgIDxhIGhyZWY9Ii9sYXMtdmVnYXMvIiBjbGFzc05hbWU9ImxvZ28iPgogICAgICAgICAgICA8aW1nIHNyYz0iL2xhcy12ZWdhcy9pbWFnZXMvXy5qcGVnIiBhbHQ9ItCR0KPQpdCT0JDQm9Ci0JXQoNCgIDI3IiBjbGFzc05hbWU9ImxvZ28taW1nIiAvPgogICAgICAgICAgICA8c3Bhbj7QkdCj0KXQk9CQ0JvQotCV0KDQoCZuYnNwOzI3PC9zcGFuPgogICAgICAgICAgPC9hPgogICAgICAgICAgPG5hdiBjbGFzc05hbWU9Im5hdiIgaWQ9Im5hdiI+CiAgICAgICAgICAgIHtOQVYubWFwKChbaCwgbF0pID0+IDxhIGtleT17aH0gaHJlZj17aH0+e2x9PC9hPil9CiAgICAgICAgICA8L25hdj4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJoZWFkZXItYWN0aW9ucyI+CiAgICAgICAgICAgIDxhIGhyZWY9e1BIT05FX0hSRUZ9IGNsYXNzTmFtZT0iaGVhZGVyLXBob25lIj57UEhPTkV9PC9hPgogICAgICAgICAgICA8YSBocmVmPSIjcmVxdWVzdCIgY2xhc3NOYW1lPSJidG4gYnRuLXByaW1hcnkgYnRuLXNtIj7QntGB0YLQsNCy0LjRgtGMINC30LDRj9Cy0LrRgzwvYT4KICAgICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9ImJ1cmdlciIgaWQ9ImJ1cmdlciIgYXJpYS1sYWJlbD0i0JzQtdC90Y4iPuKYsDwvYnV0dG9uPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CiAgICAgIDwvaGVhZGVyPgoKICAgICAgPG1haW4+CiAgICAgICAgPHNlY3Rpb24gY2xhc3NOYW1lPSJoZXJvIj4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJjb250YWluZXIgaGVyby1pbm5lciI+CiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJoZXJvLXRleHQiPgogICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0iYmFkZ2UiPtCl0LDQsdCw0YDQvtCy0YHQuiDCtyDQlNCw0LvRjNC90LjQuSDQktC+0YHRgtC+0Logwrcg0L7QvdC70LDQudC9PC9zcGFuPgogICAgICAgICAgICAgIDxoMT7QkdGD0YXQs9Cw0LvRgtC10YDQuNGPINC/0L7QtCDQutC70Y7RhyA8YnIgLz7QtNC70Y8g0LLQsNGI0LXQs9C+INCx0LjQt9C90LXRgdCwPC9oMT4KICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9ImxlYWQiPgogICAgICAgICAgICAgICAg0JHQtdGA0ZHQvCDQvdCwINGB0LXQsdGPINC+0YLRh9GR0YLQvdC+0YHRgtGMLCDQvdCw0LvQvtCz0Lgg0Lgg0LfQsNGA0L/Qu9Cw0YLRgy4g0J/QtdGA0LLQsNGPINCy0YHRgtGA0LXRh9CwIOKAlCDQsdC10YHQv9C70LDRgtC90L4sCiAgICAgICAgICAgICAgICDRgtC+0YfQvdGD0Y4g0YbQtdC90YMg0L3QsNC30YvQstCw0LXQvCDQtNC+INC90LDRh9Cw0LvQsCDRgNCw0LHQvtGC0YssINCx0LXQtyDRgdC60YDRi9GC0YvRhSDQv9C70LDRgtC10LbQtdC5LgogICAgICAgICAgICAgIDwvcD4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iaGVyby1jdGEiPgogICAgICAgICAgICAgICAgPGEgaHJlZj0iI3JlcXVlc3QiIGNsYXNzTmFtZT0iYnRuIGJ0bi1wcmltYXJ5IGJ0bi1sZyI+0J/QvtC70YPRh9C40YLRjCDRgNCw0YHRh9GR0YIg0YHRgtC+0LjQvNC+0YHRgtC4PC9hPgogICAgICAgICAgICAgICAgPGEgaHJlZj0iI3ByaWNpbmciIGNsYXNzTmFtZT0iYnRuIGJ0bi1naG9zdCBidG4tbGciPtCh0LzQvtGC0YDQtdGC0Ywg0YLQsNGA0LjRhNGLPC9hPgogICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgIDx1bCBjbGFzc05hbWU9Imhlcm8tcG9pbnRzIj4KICAgICAgICAgICAgICAgIDxsaT7Qn9C10YDQstCw0Y8g0LLRgdGC0YDQtdGH0LAg4oCUINCx0LXRgdC/0LvQsNGC0L3QvjwvbGk+CiAgICAgICAgICAgICAgICA8bGk+0J3Rg9C70LXQstCw0Y8g0L7RgtGH0ZHRgtC90L7RgdGC0Ywg4oCUIDUwMCDigr08L2xpPgogICAgICAgICAgICAgICAgPGxpPtCl0LDQsdCw0YDQvtCy0YHQuiDQuCDQlNCw0LvRjNC90LjQuSDQktC+0YHRgtC+0Lo8L2xpPgogICAgICAgICAgICAgIDwvdWw+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iaGVyby1zdGF0cyI+CiAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9InN0YXQiPjxiPjUwMCDigr08L2I+PHNwYW4+0L3Rg9C70LXQstCw0Y8g0L7RgtGH0ZHRgtC90L7RgdGC0Yw8L3NwYW4+PC9kaXY+CiAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9InN0YXQiPjxiPtCR0LXRgdC/0LvQsNGC0L3QvjwvYj48c3Bhbj7Qv9C10YDQstCw0Y8g0LLRgdGC0YDQtdGH0LA8L3NwYW4+PC9kaXY+CiAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9InN0YXQiPjxiPtCl0LDQsdCw0YDQvtCy0YHQujwvYj48c3Bhbj7QuCDQstC10YHRjCDQlNCw0LvRjNC90LjQuSDQktC+0YHRgtC+0Lo8L3NwYW4+PC9kaXY+CiAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9InN0YXQiPjxiPtCY0J8g0Lgg0J7QntCePC9iPjxzcGFuPtCy0YHQtSDRgdC40YHRgtC10LzRiyDQvdCw0LvQvtCz0L7QvtCx0LvQvtC20LXQvdC40Y88L3NwYW4+PC9kaXY+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9zZWN0aW9uPgoKICAgICAgICA8c2VjdGlvbiBjbGFzc05hbWU9InNlY3Rpb24iIGlkPSJzZXJ2aWNlcyI+CiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iY29udGFpbmVyIj4KICAgICAgICAgICAgPGgyPtCd0LDRiNC4INGD0YHQu9GD0LPQuDwvaDI+CiAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0ic2VjdGlvbi1zdWIiPtCR0YPRhdCz0LDQu9GC0LXRgNGB0LrQvtC1LCDQvdCw0LvQvtCz0L7QstC+0LUg0Lgg0LrQsNC00YDQvtCy0L7QtSDRgdC+0L/RgNC+0LLQvtC20LTQtdC90LjQtSDQtNC70Y8g0JjQnyDQuCDQntCe0J48L3A+CiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJjYXJkcyI+CiAgICAgICAgICAgICAge1NFUlZJQ0VTLm1hcCgoW3QsIGRdKSA9PiAoCiAgICAgICAgICAgICAgICA8YXJ0aWNsZSBjbGFzc05hbWU9ImNhcmQiIGtleT17dH0+CiAgICAgICAgICAgICAgICAgIDxoMz57dH08L2gzPgogICAgICAgICAgICAgICAgICA8cD57ZH08L3A+CiAgICAgICAgICAgICAgICA8L2FydGljbGU+CiAgICAgICAgICAgICAgKSl9CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9zZWN0aW9uPgoKICAgICAgICA8c2VjdGlvbiBjbGFzc05hbWU9InNlY3Rpb24gc2VjdGlvbi1hbHQiIGlkPSJwcmljaW5nIj4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJjb250YWluZXIiPgogICAgICAgICAgICA8aDI+0KLQsNGA0LjRhNGLPC9oMj4KICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJzZWN0aW9uLXN1YiI+0J/RgNC+0LfRgNCw0YfQvdGL0LUg0YbQtdC90Ysg0LHQtdC3INGB0LrRgNGL0YLRi9GFINC/0LvQsNGC0LXQttC10LkuINCY0YLQvtCz0L7QstCw0Y8g0YHRgtC+0LjQvNC+0YHRgtGMINC30LDQstC40YHQuNGCINC+0YIg0L7QsdGK0ZHQvNCwINC30LDQtNCw0Ycg4oCUINC90LDQt9C+0LLRkdC8INGC0L7Rh9C90YPRjiDRhtC10L3RgyDQtNC+INC90LDRh9Cw0LvQsCDRgNCw0LHQvtGC0YsuPC9wPgogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iY2FyZHMgcHJpY2luZy1jYXJkcyI+CiAgICAgICAgICAgICAge1BMQU5TLm1hcCgocCkgPT4gKAogICAgICAgICAgICAgICAgPGFydGljbGUgY2xhc3NOYW1lPXsnY2FyZCBwcmljaW5nLWNhcmQnICsgKHAuZmVhdHVyZWQgPyAnIGZlYXR1cmVkJyA6ICcnKX0ga2V5PXtwLm5hbWV9PgogICAgICAgICAgICAgICAgICB7cC5mZWF0dXJlZCAmJiA8c3BhbiBjbGFzc05hbWU9InJpYmJvbiI+0J/QvtC/0YPQu9GP0YDQvdGL0Lk8L3NwYW4+fQogICAgICAgICAgICAgICAgICA8aDM+e3AubmFtZX08L2gzPgogICAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9InByaWNlIj57cC5wcmljZX17cC5wZXIgJiYgPHNwYW4+e3AucGVyfTwvc3Bhbj59PC9wPgogICAgICAgICAgICAgICAgICA8dWw+e3AucG9pbnRzLm1hcCgocHQpID0+IDxsaSBrZXk9e3B0fT57cHR9PC9saT4pfTwvdWw+CiAgICAgICAgICAgICAgICAgIDxhIGhyZWY9IiNyZXF1ZXN0IiBjbGFzc05hbWU9eydidG4gJyArIChwLmZlYXR1cmVkID8gJ2J0bi1wcmltYXJ5JyA6ICdidG4tZ2hvc3QnKX0gZGF0YS1wbGFuPXtwLm5hbWV9PtCS0YvQsdGA0LDRgtGMPC9hPgogICAgICAgICAgICAgICAgPC9hcnRpY2xlPgogICAgICAgICAgICAgICkpfQogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJwcmljaW5nLW5vdGUiPtCd0YPQttC10L0g0LjQvdC00LjQstC40LTRg9Cw0LvRjNC90YvQuSDRgNCw0YHRh9GR0YI/INCe0YHRgtCw0LLRjNGC0LUg0LfQsNGP0LLQutGDINC40LvQuCDQv9C+0LfQstC+0L3QuNGC0LU6IHtQSE9ORX0uPC9wPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9zZWN0aW9uPgoKICAgICAgICA8c2VjdGlvbiBjbGFzc05hbWU9InNlY3Rpb24iIGlkPSJhYm91dCI+CiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iY29udGFpbmVyIj4KICAgICAgICAgICAgPGgyPtCf0L7Rh9C10LzRgyDQvdCw0Lwg0LTQvtCy0LXRgNGP0Y7RgjwvaDI+CiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmZWF0dXJlcyI+CiAgICAgICAgICAgICAge0ZFQVRVUkVTLm1hcCgoW3QsIGRdKSA9PiAoCiAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmVhdHVyZSIga2V5PXt0fT4KICAgICAgICAgICAgICAgICAgPGgzPnt0fTwvaDM+CiAgICAgICAgICAgICAgICAgIDxwPntkfTwvcD4KICAgICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgICkpfQogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvc2VjdGlvbj4KCiAgICAgICAgPHNlY3Rpb24gY2xhc3NOYW1lPSJzZWN0aW9uIHNlY3Rpb24tYWx0IiBpZD0iZmFxIj4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJjb250YWluZXIgZmFxLWNvbnRhaW5lciI+CiAgICAgICAgICAgIDxoMj7Qp9Cw0YHRgtGL0LUg0LLQvtC/0YDQvtGB0Ys8L2gyPgogICAgICAgICAgICB7RkFRLm1hcCgoW3EsIGFdKSA9PiAoCiAgICAgICAgICAgICAgPGRldGFpbHMgY2xhc3NOYW1lPSJmYXEiIGtleT17cX0+CiAgICAgICAgICAgICAgICA8c3VtbWFyeT57cX08L3N1bW1hcnk+CiAgICAgICAgICAgICAgICA8cD57YX08L3A+CiAgICAgICAgICAgICAgPC9kZXRhaWxzPgogICAgICAgICAgICApKX0KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvc2VjdGlvbj4KCiAgICAgICAgPHNlY3Rpb24gY2xhc3NOYW1lPSJzZWN0aW9uIiBpZD0icmVxdWVzdCI+CiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iY29udGFpbmVyIGZvcm0tY29udGFpbmVyIj4KICAgICAgICAgICAgPGgyPtCe0YHRgtCw0LLRjNGC0LUg0LfQsNGP0LLQutGDPC9oMj4KICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJzZWN0aW9uLXN1YiI+0KDQsNGB0YHRh9C40YLQsNC10Lwg0YHRgtC+0LjQvNC+0YHRgtGMINC4INCx0LXRgdC/0LvQsNGC0L3QviDQv9GA0L7QutC+0L3RgdGD0LvRjNGC0LjRgNGD0LXQvC4g0J7RgdGC0LDQstGM0YLQtSDQt9Cw0Y/QstC60YMg0LjQu9C4INC/0L7Qt9Cy0L7QvdC40YLQtToge1BIT05FfS48L3A+CiAgICAgICAgICAgIDxmb3JtIGNsYXNzTmFtZT0iZm9ybSIgb25TdWJtaXQ9e3N1Ym1pdH0gbm9WYWxpZGF0ZT4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZm9ybS1ncmlkIj4KICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmaWVsZCI+CiAgICAgICAgICAgICAgICAgIDxsYWJlbCBodG1sRm9yPSJuYW1lIj7QktCw0YjQtSDQuNC80Y8gPHNwYW4gY2xhc3NOYW1lPSJyZXEiPio8L3NwYW4+PC9sYWJlbD4KICAgICAgICAgICAgICAgICAgPGlucHV0IHR5cGU9InRleHQiIGlkPSJuYW1lIiB2YWx1ZT17Zm9ybS5uYW1lfSBvbkNoYW5nZT17c2V0KCduYW1lJyl9IHBsYWNlaG9sZGVyPSLQmNCy0LDQvSDQmNCy0LDQvdC+0LIiIC8+CiAgICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmaWVsZCI+CiAgICAgICAgICAgICAgICAgIDxsYWJlbCBodG1sRm9yPSJwaG9uZSI+0KLQtdC70LXRhNC+0L0gPHNwYW4gY2xhc3NOYW1lPSJyZXEiPio8L3NwYW4+PC9sYWJlbD4KICAgICAgICAgICAgICAgICAgPGlucHV0IHR5cGU9InRlbCIgaWQ9InBob25lIiB2YWx1ZT17Zm9ybS5waG9uZX0gb25DaGFuZ2U9e3NldCgncGhvbmUnKX0gcGxhY2Vob2xkZXI9Iis3IChfX18pIF9fXy1fXy1fXyIgYXV0b0NvbXBsZXRlPSJ0ZWwiIC8+CiAgICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmaWVsZCI+CiAgICAgICAgICAgICAgICAgIDxsYWJlbCBodG1sRm9yPSJlbWFpbCI+RS1tYWlsIDxzcGFuIGNsYXNzTmFtZT0icmVxIj4qPC9zcGFuPjwvbGFiZWw+CiAgICAgICAgICAgICAgICAgIDxpbnB1dCB0eXBlPSJlbWFpbCIgaWQ9ImVtYWlsIiB2YWx1ZT17Zm9ybS5lbWFpbH0gb25DaGFuZ2U9e3NldCgnZW1haWwnKX0gcGxhY2Vob2xkZXI9InlvdUBjb21wYW55LnJ1IiBhdXRvQ29tcGxldGU9ImVtYWlsIiAvPgogICAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmllbGQiPgogICAgICAgICAgICAgICAgICA8bGFiZWwgaHRtbEZvcj0iY29tcGFueSI+0JrQvtC80L/QsNC90LjRjyAvINCY0J88L2xhYmVsPgogICAgICAgICAgICAgICAgICA8aW5wdXQgdHlwZT0idGV4dCIgaWQ9ImNvbXBhbnkiIHZhbHVlPXtmb3JtLmNvbXBhbnl9IG9uQ2hhbmdlPXtzZXQoJ2NvbXBhbnknKX0gcGxhY2Vob2xkZXI9ItCe0J7QniDCq9Cg0L7QvNCw0YjQutCwwrsiIC8+CiAgICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmaWVsZCI+CiAgICAgICAgICAgICAgICAgIDxsYWJlbCBodG1sRm9yPSJzZXJ2aWNlIj7QmNC90YLQtdGA0LXRgdGD0Y7RidCw0Y8g0YPRgdC70YPQs9CwPC9sYWJlbD4KICAgICAgICAgICAgICAgICAgPHNlbGVjdCBpZD0ic2VydmljZSIgdmFsdWU9e2Zvcm0uc2VydmljZX0gb25DaGFuZ2U9e3NldCgnc2VydmljZScpfT4KICAgICAgICAgICAgICAgICAgICB7U0VSVklDRV9PUFRJT05TLm1hcCgobykgPT4gPG9wdGlvbiBrZXk9e299PntvfTwvb3B0aW9uPil9CiAgICAgICAgICAgICAgICAgIDwvc2VsZWN0PgogICAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmllbGQiPgogICAgICAgICAgICAgICAgICA8bGFiZWwgaHRtbEZvcj0ibWVzc2FnZSI+0JrQvtC80LzQtdC90YLQsNGA0LjQuTwvbGFiZWw+CiAgICAgICAgICAgICAgICAgIDx0ZXh0YXJlYSBpZD0ibWVzc2FnZSIgcm93cz0iMyIgdmFsdWU9e2Zvcm0ubWVzc2FnZX0gb25DaGFuZ2U9e3NldCgnbWVzc2FnZScpfSBwbGFjZWhvbGRlcj0i0JrQvtGA0L7RgtC60L4g0L7Qv9C40YjQuNGC0LUg0LfQsNC00LDRh9GDIiAvPgogICAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgPGxhYmVsIGNsYXNzTmFtZT0iY2hlY2tib3giPgogICAgICAgICAgICAgICAgPGlucHV0IHR5cGU9ImNoZWNrYm94IiBjaGVja2VkPXtmb3JtLmNvbnNlbnR9IG9uQ2hhbmdlPXtzZXQoJ2NvbnNlbnQnKX0gLz4KICAgICAgICAgICAgICAgIDxzcGFuPgogICAgICAgICAgICAgICAgICDQryDQtNCw0Y4gPGEgaHJlZj17UFJJVkFDWV9IUkVGfSB0YXJnZXQ9Il9ibGFuayI+0YHQvtCz0LvQsNGB0LjQtSDQvdCwINC+0LHRgNCw0LHQvtGC0LrRgyDQvNC+0LjRhSDQv9C10YDRgdC+0L3QsNC70YzQvdGL0YUg0LTQsNC90L3Ri9GFPC9hPiAo0KTQly0xNTIpCiAgICAgICAgICAgICAgICAgINC4INGB0L7Qs9C70LDRgdC10L0g0YEgPGEgaHJlZj17UFJJVkFDWV9IUkVGfSB0YXJnZXQ9Il9ibGFuayI+0L/QvtC70LjRgtC40LrQvtC5INC60L7QvdGE0LjQtNC10L3RhtC40LDQu9GM0L3QvtGB0YLQuDwvYT4uIDxzcGFuIGNsYXNzTmFtZT0icmVxIj4qPC9zcGFuPgogICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgIDwvbGFiZWw+CiAgICAgICAgICAgICAgPGJ1dHRvbiB0eXBlPSJzdWJtaXQiIGNsYXNzTmFtZT0iYnRuIGJ0bi1wcmltYXJ5IGJ0bi1sZyIgZGlzYWJsZWQ9e3NlbmRpbmd9PgogICAgICAgICAgICAgICAge3NlbmRpbmcgPyAn0J7RgtC/0YDQsNCy0LvRj9C10LzigKYnIDogJ9Ce0YLQv9GA0LDQstC40YLRjCDQt9Cw0Y/QstC60YMnfQogICAgICAgICAgICAgIDwvYnV0dG9uPgogICAgICAgICAgICAgIHtzdGF0dXMudGV4dCAmJiAoCiAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT17J2Zvcm0tc3RhdHVzICcgKyBzdGF0dXMua2luZH0gcm9sZT0ic3RhdHVzIj57c3RhdHVzLnRleHR9PC9kaXY+CiAgICAgICAgICAgICAgKX0KICAgICAgICAgICAgPC9mb3JtPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9zZWN0aW9uPgoKICAgICAgICA8c2VjdGlvbiBjbGFzc05hbWU9InNlY3Rpb24gc2VjdGlvbi1hbHQiIGlkPSJjb250YWN0cyI+CiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iY29udGFpbmVyIj4KICAgICAgICAgICAgPGgyPtCa0L7QvdGC0LDQutGC0Ys8L2gyPgogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iY2FyZHMgY29udGFjdC1jYXJkcyI+CiAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImNhcmQiPgogICAgICAgICAgICAgICAgPGgzPtCi0LXQu9C10YTQvtC9PC9oMz4KICAgICAgICAgICAgICAgIDxwPjxhIGhyZWY9e1BIT05FX0hSRUZ9PntQSE9ORX08L2E+PGJyIC8+V2hhdHNBcHA6IDxhIGhyZWY9e1dIQVRTQVBQfSB0YXJnZXQ9Il9ibGFuayIgcmVsPSJub29wZW5lciI+d2EubWUvNzkxNDQwMjc5OTc8L2E+PC9wPgogICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJjYXJkIj4KICAgICAgICAgICAgICAgIDxoMz5FLW1haWw8L2gzPgogICAgICAgICAgICAgICAgPHA+PGEgaHJlZj17J21haWx0bzonICsgRU1BSUx9PntFTUFJTH08L2E+PC9wPgogICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJjYXJkIj4KICAgICAgICAgICAgICAgIDxoMz7QkNC00YDQtdGBPC9oMz4KICAgICAgICAgICAgICAgIDxwPntBRERSRVNTfTwvcD4KICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L3NlY3Rpb24+CiAgICAgIDwvbWFpbj4KCiAgICAgIDxmb290ZXIgY2xhc3NOYW1lPSJmb290ZXIiPgogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJjb250YWluZXIgZm9vdGVyLWlubmVyIj4KICAgICAgICAgIDxkaXY+CiAgICAgICAgICAgIDxiPtCR0KPQpdCT0JDQm9Ci0JXQoNCgIDI3PC9iPjxiciAvPgogICAgICAgICAgICDQkdGD0YXQs9Cw0LvRgtC10YDRgdC60LjQtSDRg9GB0LvRg9Cz0LgsINCl0LDQsdCw0YDQvtCy0YHQujxiciAvPgogICAgICAgICAgICDRg9C7LiDQlNC30LXRgNC20LjQvdGB0LrQvtCz0L4sIDY1LCDQvtGELiAxMzEzCiAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDxkaXY+CiAgICAgICAgICAgIDxhIGhyZWY9e1BIT05FX0hSRUZ9PntQSE9ORX08L2E+PGJyIC8+CiAgICAgICAgICAgIDxhIGhyZWY9eydtYWlsdG86JyArIEVNQUlMfT57RU1BSUx9PC9hPjxiciAvPgogICAgICAgICAgICA8YSBocmVmPXtXSEFUU0FQUH0gdGFyZ2V0PSJfYmxhbmsiIHJlbD0ibm9vcGVuZXIiPldoYXRzQXBwPC9hPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8ZGl2PgogICAgICAgICAgICA8YSBocmVmPXtQUklWQUNZX0hSRUZ9PtCf0L7Qu9C40YLQuNC60LAg0L7QsdGA0LDQsdC+0YLQutC4INCf0JQ8L2E+PGJyIC8+CiAgICAgICAgICAgIDxhIGhyZWY9e1BSSVZBQ1lfSFJFRn0+0KHQvtCz0LvQsNGB0LjQtSDQvdCwINC+0LHRgNCw0LHQvtGC0LrRgyDQn9CUPC9hPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CiAgICAgICAgPGRpdiBjbGFzc05hbWU9ImNvbnRhaW5lciBmb290ZXItYm90dG9tIj4KICAgICAgICAgIMKpIDIwMjYg0JHQo9Cl0JPQkNCb0KLQldCg0KAgMjcuINCS0YHQtSDQv9GA0LDQstCwINC30LDRidC40YnQtdC90YsuINCY0L3RhNC+0YDQvNCw0YbQuNGPINC90LAg0YHQsNC50YLQtSDQvdC1INGP0LLQu9GP0LXRgtGB0Y8g0L/Rg9Cx0LvQuNGH0L3QvtC5INC+0YTQtdGA0YLQvtC5LgogICAgICAgIDwvZGl2PgogICAgICA8L2Zvb3Rlcj4KICAgIDwvZGl2PgogICk7Cn0K
+'use client';
+
+import { useEffect, useState } from 'react';
+
+const PHONE = '+7 914 402-79-97';
+const PHONE_HREF = 'tel:+79144027997';
+const EMAIL = 'fin_direkt@mail.ru';
+const ADDRESS = 'г. Хабаровск, ул. Дзержинского, 65, оф. 1313';
+const WHATSAPP = 'https://wa.me/79144027997';
+
+const NAV = [
+  ['#services', 'Услуги'],
+  ['#pricing', 'Тарифы'],
+  ['#about', 'О нас'],
+  ['#faq', 'Вопросы'],
+  ['#contacts', 'Контакты'],
+];
+
+const SERVICES = [
+  ['Бухгалтерия под ключ', 'Первичные документы, отражение операций, сверки — весь учёт на нашей стороне.'],
+  ['Нулевая отчётность', 'Подготовка и сдача нулевой декларации — быстро и в срок.'],
+  ['Расчёт зарплаты и кадры', 'Расчёт зарплаты, отпускных и больничных, кадровое делопроизводство.'],
+  ['Восстановление учёта', 'Восстановим учёт за любой период, подготовим декларации за прошлые годы.'],
+  ['Консультации', 'Ответим на вопросы по учёту, налогам и отчётности. Первая встреча — бесплатно.'],
+  ['Индивидуальные задачи', 'Опишите вашу ситуацию — предложим решение и назовём точную стоимость.'],
+];
+
+const PLANS = [
+  {
+    name: 'Нулевая отчётность',
+    price: '500 ₽',
+    per: '/декларация',
+    featured: false,
+    points: ['Подготовка нулевой декларации', 'Сдача в налоговую в срок', 'Расчёт и напоминания о налогах'],
+  },
+  {
+    name: 'Бухгалтерия под ключ',
+    price: 'по запросу',
+    per: '',
+    featured: true,
+    points: [
+      'Первичные документы и отражение операций',
+      'Вся отчётность в срок',
+      'Сверки с налоговой',
+      'Расчёт зарплаты (опционально)',
+      'Точная цена фиксируется до начала работы',
+    ],
+  },
+  {
+    name: 'Консультация',
+    price: 'бесплатно',
+    per: '',
+    featured: false,
+    points: ['Первая встреча — бесплатно', 'Разбор вашей ситуации', 'Предложение по ведению учёта', 'Расчёт стоимости на месте'],
+  },
+];
+
+const FEATURES = [
+  ['Начало работы', 'Первая встреча — бесплатно. Назваем точную цену до начала работы, без скрытых платежей. Нулевая отчётность — 500 ₽.'],
+  ['Конфиденциальность', 'Персональные данные обрабатываются строго по 152-ФЗ, политика обработки опубликована на сайте.'],
+  ['Прозрачные цены', 'Стоимость фиксируется до начала работы. Никаких скрытых платежей и доплат по факту.'],
+  ['Всё онлайн', 'Связь по телефону и WhatsApp, работаем с клиентами из Хабаровска и всего Дальнего Востока.'],
+];
+
+const FAQ = [
+  ['Что нужно, чтобы начать работу?', 'Позвоните нам или оставьте заявку на сайте. Первая встреча бесплатная — обсудим задачи и назовём точную стоимость.'],
+  ['Сколько стоит нулевая отчётность?', 'Подготовка и сдача нулевой декларации — 500 ₽.'],
+  ['Можно ли перейти к вам в середине года?', 'Да, достаточно оставить заявку — обсудим текущее состояние учёта и возьмём всё на себя.'],
+  ['Как обеспечивается защита моих данных?', 'Мы обрабатываем персональные данные строго в соответствии с ФЗ-152 «О персональных данных». Политика обработки опубликована на сайте.'],
+];
+
+const SERVICE_OPTIONS = [
+  'Бухгалтерия под ключ',
+  'Нулевая отчётность',
+  'Расчёт зарплаты и кадры',
+  'Восстановление учёта',
+  'Консультации',
+  'Индивидуальные задачи',
+];
+
+const PRIVACY_HREF = '/las-vegas/privacy/';
+
+export default function HomePage() {
+  const [form, setForm] = useState({
+    name: '', phone: '', email: '', company: '',
+    service: SERVICE_OPTIONS[0], message: '', consent: false,
+  });
+  const [status, setStatus] = useState({ kind: '', text: '' });
+  const [sending, setSending] = useState(false);
+
+  useEffect(() => {
+    // Плашка согласия (152-ФЗ + cookie)
+    const banner = document.getElementById('consent-banner');
+    const KEY = 'fp_consent';
+    let saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved) banner.classList.add('hidden');
+    const hide = () => banner.classList.add('hidden');
+    const accept = () => { try { localStorage.setItem(KEY, 'all'); } catch (e) {} hide(); };
+    const decline = () => { try { localStorage.setItem(KEY, 'necessary'); } catch (e) {} hide(); };
+    document.getElementById('consent-accept').addEventListener('click', accept);
+    document.getElementById('consent-decline').addEventListener('click', decline);
+
+    // Мобильное меню
+    const burger = document.getElementById('burger');
+    const nav = document.getElementById('nav');
+    const toggle = () => nav.classList.toggle('open');
+    const closeNav = (e) => { if (e.target.tagName === 'A') nav.classList.remove('open'); };
+    burger.addEventListener('click', toggle);
+    nav.addEventListener('click', closeNav);
+
+    // Маска телефона
+    const phoneInput = document.getElementById('phone');
+    const mask = () => {
+      let d = phoneInput.value.replace(/\D/g, '');
+      if (d[0] === '8') d = '7' + d.slice(1);
+      if (d[0] !== '7') d = '7' + d;
+      d = d.slice(0, 11);
+      let out = '+7';
+      if (d.length > 1) out += ' (' + d.slice(1, 4);
+      if (d.length >= 4) out += ')';
+      if (d.length > 4) out += ' ' + d.slice(4, 7);
+      if (d.length > 7) out += '-' + d.slice(7, 9);
+      if (d.length > 9) out += '-' + d.slice(9, 11);
+      phoneInput.value = out;
+    };
+    phoneInput.addEventListener('input', mask);
+
+    // Кнопки тарифов подставляют услугу в форму
+    const planBtns = Array.from(document.querySelectorAll('[data-plan]'));
+    const onPlan = (e) => {
+      const btn = e.currentTarget;
+      const match = SERVICE_OPTIONS.find((o) => o.indexOf(btn.dataset.plan) !== -1);
+      if (match) setForm((f) => ({ ...f, service: match }));
+    };
+    planBtns.forEach((b) => b.addEventListener('click', onPlan));
+
+    return () => {
+      document.getElementById('consent-accept').removeEventListener('click', accept);
+      document.getElementById('consent-decline').removeEventListener('click', decline);
+      burger.removeEventListener('click', toggle);
+      nav.removeEventListener('click', closeNav);
+      phoneInput.removeEventListener('input', mask);
+      planBtns.forEach((b) => b.removeEventListener('click', onPlan));
+    };
+  }, []);
+
+  const set = (k) => (e) =>
+    setForm((f) => ({ ...f, [k]: k === 'consent' ? e.target.checked : e.target.value }));
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setStatus({ kind: '', text: '' });
+    if (form.name.trim().length < 2) return setStatus({ kind: 'err', text: 'Укажите имя (минимум 2 символа)' });
+    if (form.phone.replace(/\D/g, '').length !== 11) return setStatus({ kind: 'err', text: 'Введите корректный телефон' });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) return setStatus({ kind: 'err', text: 'Введите корректный e-mail' });
+    if (!form.consent) return setStatus({ kind: 'err', text: 'Необходимо согласие на обработку персональных данных' });
+
+    setSending(true);
+    try {
+      const res = await fetch('/las-vegas/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setForm({ name: '', phone: '', email: '', company: '', service: SERVICE_OPTIONS[0], message: '', consent: false });
+        setStatus({ kind: 'ok', text: 'Заявка отправлена! Копия письма отправлена на ' + data.sentTo + '. Мы свяжемся с вами в ближайшее время.' });
+      } else {
+        setStatus({ kind: 'err', text: data.error ? 'Ошибка: ' + data.error : 'Ошибка отправки. Попробуйте позже или позвоните нам.' });
+      }
+    } catch (err) {
+      setStatus({ kind: 'err', text: 'Ошибка сети. Попробуйте позже или позвоните нам.' });
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <div className="page">
+      {/* Плашка согласия на обработку данных и cookies (152-ФЗ) */}
+      <div id="consent-banner" className="consent-banner" role="dialog" aria-label="Согласие на обработку персональных данных">
+        <div className="consent-inner">
+          <p>
+            Мы используем файлы cookie и обрабатываем персональные данные (имя, телефон, e-mail),
+            которые вы оставляете в формах сайта, в соответствии с{' '}
+            <a href={PRIVACY_HREF} target="_blank">Политикой обработки персональных данных</a>{' '}
+            и Федеральным законом №152-ФЗ «О персональных данных». Продолжая пользоваться сайтом
+            или отправляя заявку, вы <strong>даёте согласие на обработку своих персональных данных</strong>.
+          </p>
+          <div className="consent-actions">
+            <button id="consent-accept" className="btn btn-primary">Принять и закрыть</button>
+            <button id="consent-decline" className="btn btn-ghost">Только необходимое</button>
+          </div>
+        </div>
+      </div>
+
+      <header className="header">
+        <div className="container header-inner">
+          <a href="/las-vegas/" className="logo">
+            <img src="/las-vegas/images/_.jpeg" alt="БУХГАЛТЕРР 27" className="logo-img" />
+            <span>БУХГАЛТЕРР&nbsp;27</span>
+          </a>
+          <nav className="nav" id="nav">
+            {NAV.map(([h, l]) => <a key={h} href={h}>{l}</a>)}
+          </nav>
+          <div className="header-actions">
+            <a href={PHONE_HREF} className="header-phone">{PHONE}</a>
+            <a href="#request" className="btn btn-primary btn-sm">Оставить заявку</a>
+            <button className="burger" id="burger" aria-label="Меню">☰</button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="container hero-inner">
+            <div className="hero-text">
+              <span className="badge">Хабаровск · Дальний Восток · онлайн</span>
+              <h1>Бухгалтерия под ключ <br />для вашего бизнеса</h1>
+              <p className="lead">
+                Берём на себя отчётность, налоги и зарплату. Первая встреча — бесплатно,
+                точную цену называем до начала работы, без скрытых платежей.
+              </p>
+              <div className="hero-cta">
+                <a href="#request" className="btn btn-primary btn-lg">Получить расчёт стоимости</a>
+                <a href="#pricing" className="btn btn-ghost btn-lg">Смотреть тарифы</a>
+              </div>
+              <ul className="hero-points">
+                <li>Первая встреча — бесплатно</li>
+                <li>Нулевая отчётность — 500 ₽</li>
+                <li>Хабаровск и Дальний Восток</li>
+              </ul>
+            </div>
+            <div className="hero-stats">
+              <div className="stat"><b>500 ₽</b><span>нулевая отчётность</span></div>
+              <div className="stat"><b>Бесплатно</b><span>первая встреча</span></div>
+              <div className="stat"><b>Хабаровск</b><span>и весь Дальний Восток</span></div>
+              <div className="stat"><b>ИП и ООО</b><span>все системы налогообложения</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section" id="services">
+          <div className="container">
+            <h2>Наши услуги</h2>
+            <p className="section-sub">Бухгалтерское, налоговое и кадровое сопровождение для ИП и ООО</p>
+            <div className="cards">
+              {SERVICES.map(([t, d]) => (
+                <article className="card" key={t}>
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section section-alt" id="pricing">
+          <div className="container">
+            <h2>Тарифы</h2>
+            <p className="section-sub">Прозрачные цены без скрытых платежей. Итоговая стоимость зависит от объёма задач — назовём точную цену до начала работы.</p>
+            <div className="cards pricing-cards">
+              {PLANS.map((p) => (
+                <article className={'card pricing-card' + (p.featured ? ' featured' : '')} key={p.name}>
+                  {p.featured && <span className="ribbon">Популярный</span>}
+                  <h3>{p.name}</h3>
+                  <p className="price">{p.price}{p.per && <span>{p.per}</span>}</p>
+                  <ul>{p.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
+                  <a href="#request" className={'btn ' + (p.featured ? 'btn-primary' : 'btn-ghost')} data-plan={p.name}>Выбрать</a>
+                </article>
+              ))}
+            </div>
+            <p className="pricing-note">Нужен индивидуальный расчёт? Оставьте заявку или позвоните: {PHONE}.</p>
+          </div>
+        </section>
+
+        <section className="section" id="about">
+          <div className="container">
+            <h2>Почему нам доверяют</h2>
+            <div className="features">
+              {FEATURES.map(([t, d]) => (
+                <div className="feature" key={t}>
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section section-alt" id="faq">
+          <div className="container faq-container">
+            <h2>Частые вопросы</h2>
+            {FAQ.map(([q, a]) => (
+              <details className="faq" key={q}>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section className="section" id="request">
+          <div className="container form-container">
+            <h2>Оставьте заявку</h2>
+            <p className="section-sub">Рассчитаем стоимость и бесплатно проконсультируем. Оставьте заявку или позвоните: {PHONE}.</p>
+            <form className="form" onSubmit={submit} noValidate>
+              <div className="form-grid">
+                <div className="field">
+                  <label htmlFor="name">Ваше имя <span className="req">*</span></label>
+                  <input type="text" id="name" value={form.name} onChange={set('name')} placeholder="Иван Иванов" />
+                </div>
+                <div className="field">
+                  <label htmlFor="phone">Телефон <span className="req">*</span></label>
+                  <input type="tel" id="phone" value={form.phone} onChange={set('phone')} placeholder="+7 (___) ___-__-__" autoComplete="tel" />
+                </div>
+                <div className="field">
+                  <label htmlFor="email">E-mail <span className="req">*</span></label>
+                  <input type="email" id="email" value={form.email} onChange={set('email')} placeholder="you@company.ru" autoComplete="email" />
+                </div>
+                <div className="field">
+                  <label htmlFor="company">Компания / ИП</label>
+                  <input type="text" id="company" value={form.company} onChange={set('company')} placeholder="ООО «Ромашка»" />
+                </div>
+                <div className="field">
+                  <label htmlFor="service">Интересующая услуга</label>
+                  <select id="service" value={form.service} onChange={set('service')}>
+                    {SERVICE_OPTIONS.map((o) => <option key={o}>{o}</option>)}
+                  </select>
+                </div>
+                <div className="field">
+                  <label htmlFor="message">Комментарий</label>
+                  <textarea id="message" rows="3" value={form.message} onChange={set('message')} placeholder="Коротко опишите задачу" />
+                </div>
+              </div>
+              <label className="checkbox">
+                <input type="checkbox" checked={form.consent} onChange={set('consent')} />
+                <span>
+                  Я даю <a href={PRIVACY_HREF} target="_blank">согласие на обработку моих персональных данных</a> (ФЗ-152)
+                  и согласен с <a href={PRIVACY_HREF} target="_blank">политикой конфиденциальности</a>. <span className="req">*</span>
+                </span>
+              </label>
+              <button type="submit" className="btn btn-primary btn-lg" disabled={sending}>
+                {sending ? 'Отправляем…' : 'Отправить заявку'}
+              </button>
+              {status.text && (
+                <div className={'form-status ' + status.kind} role="status">{status.text}</div>
+              )}
+            </form>
+          </div>
+        </section>
+
+        <section className="section section-alt" id="contacts">
+          <div className="container">
+            <h2>Контакты</h2>
+            <div className="cards contact-cards">
+              <div className="card">
+                <h3>Телефон</h3>
+                <p><a href={PHONE_HREF}>{PHONE}</a><br />WhatsApp: <a href={WHATSAPP} target="_blank" rel="noopener">wa.me/79144027997</a></p>
+              </div>
+              <div className="card">
+                <h3>E-mail</h3>
+                <p><a href={'mailto:' + EMAIL}>{EMAIL}</a></p>
+              </div>
+              <div className="card">
+                <h3>Адрес</h3>
+                <p>{ADDRESS}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container footer-inner">
+          <div>
+            <b>БУХГАЛТЕРР 27</b><br />
+            Бухгалтерские услуги, Хабаровск<br />
+            ул. Дзержинского, 65, оф. 1313
+          </div>
+          <div>
+            <a href={PHONE_HREF}>{PHONE}</a><br />
+            <a href={'mailto:' + EMAIL}>{EMAIL}</a><br />
+            <a href={WHATSAPP} target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+          <div>
+            <a href={PRIVACY_HREF}>Политика обработки ПД</a><br />
+            <a href={PRIVACY_HREF}>Согласие на обработку ПД</a>
+          </div>
+        </div>
+        <div className="container footer-bottom">
+          © 2026 БУХГАЛТЕРР 27. Все права защищены. Информация на сайте не является публичной офертой.
+        </div>
+      </footer>
+    </div>
+  );
+}
