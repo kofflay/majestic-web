@@ -246,7 +246,7 @@ export default function HomePage() {
               </p>
               <div className="hero-cta">
                 <a href="#contacts" className="btn btn-primary btn-lg btn-shine" onClick={(e) => openModal(e, 'Консультации')}>Получить консультацию</a>
-                <a href="#pricing" className="btn btn-ghost btn-lg btn-shine">Смотреть тарифы</a>
+                <a href="#pricing" className="btn btn-ghost btn-lg">Смотреть тарифы</a>
               </div>
             </div>
           </div>
