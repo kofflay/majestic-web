@@ -221,7 +221,7 @@ export default function HomePage() {
         <section className="hero">
           <div className="container hero-inner">
             <div className="hero-text">
-              <span className="badge">Хабаровск · Дальний Восток · онлайн</span>
+              <span className="badge">онлайн · без визита в офис</span>
               <h1>Бухгалтерия под ключ <br />для вашего бизнеса</h1>
               <p className="lead">
                 Берём на себя отчётность, налоги и зарплату. Точную цену называем
@@ -238,7 +238,6 @@ export default function HomePage() {
             </div>
             <div className="hero-stats">
               <div className="stat"><b>800 ₽</b><span>нулевая отчётность</span></div>
-              <div className="stat"><b>Хабаровск</b><span>и весь Дальний Восток</span></div>
               <div className="stat"><b>ИП и ООО</b><span>все системы налогообложения</span></div>
             </div>
           </div>
