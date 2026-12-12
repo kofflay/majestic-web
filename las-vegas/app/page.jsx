@@ -20,7 +20,6 @@ const LEGAL = {
 const NAV = [
   ['#services', 'Услуги'],
   ['#pricing', 'Тарифы'],
-  ['#faq', 'Вопросы'],
   ['#contacts', 'Контакты'],
 ];
 
@@ -46,13 +45,6 @@ const OPERATION_TIERS = [10, 20, 30, 50, 100, 150, 200].map((max) => ({
 }));
 
 const formatRubles = (amount) => new Intl.NumberFormat('ru-RU').format(amount) + ' ₽';
-const FAQ = [
-  ['Что нужно, чтобы начать работу?', 'Позвоните нам или оставьте заявку на сайте — обсудим задачи и назовём точную стоимость.'],
-  ['Сколько стоит нулевая отчётность?', 'Подготовка и сдача нулевой декларации — 800 ₽.'],
-  ['Можно ли перейти к вам в середине года?', 'Да, достаточно оставить заявку — обсудим текущее состояние учёта и возьмём всё на себя.'],
-  ['Как обеспечивается защита моих данных?', 'Мы обрабатываем персональные данные строго в соответствии с ФЗ-152 «О персональных данных». Политика обработки опубликована на сайте.'],
-];
-
 const SERVICE_OPTIONS = [
   'Бухгалтерия под ключ',
   'Нулевая отчётность',
@@ -76,8 +68,9 @@ export default function HomePage() {
   const [taxSystem, setTaxSystem] = useState('');
   const [operations, setOperations] = useState('');
 
-  const openModal = (e) => {
+  const openModal = (e, service, message = '') => {
     if (e) e.preventDefault();
+    if (service) setForm((f) => ({ ...f, service, message }));
     setModalOpen(true);
   };
 
@@ -235,7 +228,7 @@ export default function HomePage() {
           </nav>
           <div className="header-actions">
             <a href={PHONE_HREF} className="header-phone">{PHONE}</a>
-            <a href="#contacts" className="btn btn-primary btn-sm" onClick={openModal}>Оставить заявку</a>
+            <a href="#contacts" className="btn btn-primary btn-sm btn-shine" onClick={(e) => openModal(e, 'Нулевая отчётность', 'Подготовка и сдача нулевой декларации — 800 ₽.')}>Сдать нулёвку за 800 ₽</a>
             <button className="burger" id="burger" aria-label="Меню">☰</button>
           </div>
         </div>
@@ -247,17 +240,14 @@ export default function HomePage() {
             <div className="hero-text">
               <h1>Бухгалтерия под ключ <br />для вашего бизнеса</h1>
               <p className="lead">
-                Берём на себя отчётность, налоги и зарплату. Точную цену называем
-                до начала работы, без скрытых платежей.
+                Берём на себя отчётность, налоги и зарплату для ИП и ООО на всех
+                системах налогообложения. Точную цену называем до начала работы,
+                без скрытых платежей.
               </p>
               <div className="hero-cta">
-                <a href="#contacts" className="btn btn-primary btn-lg" onClick={openModal}>Получить расчёт стоимости</a>
-                <a href="#pricing" className="btn btn-ghost btn-lg">Смотреть тарифы</a>
+                <a href="#contacts" className="btn btn-primary btn-lg btn-shine" onClick={(e) => openModal(e, 'Консультации')}>Получить консультацию</a>
+                <a href="#pricing" className="btn btn-ghost btn-lg btn-shine">Смотреть тарифы</a>
               </div>
-            </div>
-            <div className="hero-stats">
-              <div className="stat"><b>800 ₽</b><span>нулевая отчётность</span></div>
-              <div className="stat"><b>ИП и ООО</b><span>все системы налогообложения</span></div>
             </div>
           </div>
         </section>
@@ -368,18 +358,6 @@ export default function HomePage() {
                 </table>
               </div>
             </details>
-          </div>
-        </section>
-
-        <section className="section section-alt" id="faq">
-          <div className="container faq-container">
-            <h2>Частые вопросы</h2>
-            {FAQ.map(([q, a]) => (
-              <details className="faq" key={q}>
-                <summary>{q}</summary>
-                <p>{a}</p>
-              </details>
-            ))}
           </div>
         </section>
 
