@@ -299,7 +299,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="tariff-result" aria-live="polite" aria-atomic="true">
+              <div className={'tariff-result' + (!hasValidEstimate ? ' tariff-result--prompt' : '')} aria-live="polite" aria-atomic="true">
                 {!hasValidEstimate ? (
                   <p className="tariff-result__prompt">Выберите систему и укажите число операций, чтобы увидеть расчёт.</p>
                 ) : (
